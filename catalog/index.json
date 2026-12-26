@@ -1,4 +1,74 @@
 {
+  "plot_manhattan": {
+    "example": "examples/plot_manhattan.py",
+    "preview": "examples/images/plot_manhattan.png",
+    "title": "曼哈顿图",
+    "synonyms": "曼哈顿图 manhattan plot",
+    "keywords": "曼哈顿图 CQQ 分组 / 差异 点 标注 曼哈顿图 manhattan plot"
+  },
+  "plot_polar_heatmap": {
+    "example": "examples/plot_polar_heatmap.py",
+    "preview": "examples/images/plot_polar_heatmap.png",
+    "title": "极坐标热图",
+    "synonyms": "环形热图 circos基因热图 个性化极坐标热图 polar heatmap",
+    "keywords": "极坐标热图 QQ+ 矩阵 / 比较 面 矩阵 色彩映射 标注 环形热图 circos基因热图 个性化极坐标热图 polar heatmap"
+  },
+  "plot_nested_circles": {
+    "example": "examples/plot_nested_circles.py",
+    "preview": "examples/images/plot_nested_circles.png",
+    "title": "嵌套圆形图",
+    "synonyms": "嵌套圆形图 层次圆 circle packing",
+    "keywords": "嵌套圆形图 CCQ 汇总 / 构成 面 标注 嵌套圆形图 层次圆 circle packing"
+  },
+  "plot_network": {
+    "example": "examples/plot_network.py",
+    "preview": "examples/images/plot_network.png",
+    "title": "节点链接网络图",
+    "synonyms": "节点链接图 相关性网络图 模块互作网络图 弦图 circos network",
+    "keywords": "节点链接网络图 QQ+ 矩阵 / 关系 点 线 矩阵 标注 节点链接图 相关性网络图 模块互作网络图 弦图 circos network"
+  },
+  "plot_dependence": {
+    "example": "examples/plot_dependence.py",
+    "preview": "examples/images/plot_dependence.png",
+    "title": "单特征依赖图",
+    "synonyms": "SHAP 特征依赖图 dependence plot",
+    "keywords": "单特征依赖图 QQQ、QQ 样本 / 解释 点 色彩映射 标注 SHAP 特征依赖图 dependence plot"
+  },
+  "plot_volcano": {
+    "example": "examples/plot_volcano.py",
+    "preview": "examples/images/plot_volcano.png",
+    "title": "差异分析火山图",
+    "synonyms": "火山图 volcano plot 显著性",
+    "keywords": "差异分析火山图 QQ 样本 / 差异 点 标注 火山图 volcano plot 显著性"
+  },
+  "plot_upset": {
+    "example": "examples/plot_upset.py",
+    "preview": "examples/images/plot_upset.png",
+    "title": "UpSet 集合交集图",
+    "synonyms": "交集图 集合重叠 韦恩图 upset",
+    "keywords": "UpSet 集合交集图 QQ+ 矩阵 / 交集 点 柱 矩阵 标注 交集图 集合重叠 韦恩图 upset"
+  },
+  "plot_sankey": {
+    "example": "examples/plot_sankey.py",
+    "preview": "examples/images/plot_sankey.png",
+    "title": "双列桑基图",
+    "synonyms": "桑基图 流向图 sankey alluvial",
+    "keywords": "双列桑基图 CCQ 汇总 / 构成 面 标注 桑基图 流向图 sankey alluvial"
+  },
+  "plot_interaction_matrix": {
+    "example": "examples/plot_interaction_matrix.py",
+    "preview": "examples/images/plot_interaction_matrix.png",
+    "title": "交互作用强度气泡图",
+    "synonyms": "SHAP 交互作用强度气泡图 interaction strength",
+    "keywords": "交互作用强度气泡图 QQ+ 矩阵 / 交互 点 矩阵 色彩映射 标注 SHAP 交互作用强度气泡图 interaction strength"
+  },
+  "plot_shap_summary": {
+    "example": "examples/plot_shap_summary.py",
+    "preview": "examples/images/plot_shap_summary.png",
+    "title": "SHAP 特征重要性总览图",
+    "synonyms": "SHAP 蜂群图 beeswarm feature importance",
+    "keywords": "SHAP 特征重要性总览图 QQ+ 矩阵 / 解释 点 矩阵 色彩映射 标注 SHAP 蜂群图 beeswarm feature importance"
+  },
   "plot_histogram": {
     "example": "examples/plot_histogram.py",
     "preview": "examples/images/plot_histogram.png",
@@ -451,8 +521,8 @@
     "example": "examples/plot_ternary.py",
     "preview": "examples/images/plot_ternary.png",
     "title": "三元组成",
-    "synonyms": "三元图 三种成分的比例 三组分 三元相图 ternary composition proportions",
-    "keywords": "三元组成 QQQ 组成 / 构成 点 标注 三元图 三种成分的比例 三组分 三元相图 ternary composition proportions"
+    "synonyms": "卡通三元图 分组三元图 三元图 三种成分的比例 三组分 三元相图 ternary composition proportions",
+    "keywords": "三元组成 CQQQ、QQQ 组成 / 构成 点 标注 卡通三元图 分组三元图 三元图 三种成分的比例 三组分 三元相图 ternary composition proportions"
   },
   "plot_trajectory3d": {
     "example": "examples/plot_trajectory3d.py",
@@ -500,8 +570,8 @@
     "example": "examples/plot_dual_axis.py",
     "preview": "examples/images/plot_dual_axis.png",
     "title": "数量与比率",
-    "synonyms": "",
-    "keywords": "数量与比率 QQQ、TQQ 有序 / 趋势 线 双轴 标注 "
+    "synonyms": "双Y轴折线图 双纵轴柱线图",
+    "keywords": "数量与比率 QQQ、TQQ 有序 / 趋势 线 双轴 标注 双Y轴折线图 双纵轴柱线图"
   },
   "plot_correlation": {
     "example": "examples/plot_correlation.py",
@@ -549,8 +619,8 @@
     "example": "examples/plot_map.py",
     "preview": "examples/images/plot_map.png",
     "title": "合成地形",
-    "synonyms": "",
-    "keywords": "合成地形 QQQ 空间 / 地图 面 标注 "
+    "synonyms": "科研地图 地形图 水系图 水文 地质图 交通图 行政区 遗址 矿源 路线 方向箭头 经纬度 投影 图层叠加 文字避让 比例尺 指北针 经纬网 分级设色图 地图裁剪 GeoTIFF GeoJSON Shapefile GeoPackage GIS CSV Excel choropleth map",
+    "keywords": "合成地形 QQQ 空间 / 地图 点 线 面 局部放大 地图投影 分级设色 地理图层 色彩映射 标注 科研地图 地形图 水系图 水文 地质图 交通图 行政区 遗址 矿源 路线 方向箭头 经纬度 投影 图层叠加 文字避让 比例尺 指北针 经纬网 分级设色图 地图裁剪 GeoTIFF GeoJSON Shapefile GeoPackage GIS CSV Excel choropleth map"
   },
   "plot_function": {
     "example": "examples/plot_function.py",
@@ -590,9 +660,9 @@
   "change_imshow": {
     "example": "examples/change_imshow.py",
     "preview": "examples/images/change_imshow.png",
-    "title": "向已有坐标轴添加渐变。新图更推荐统一用 Canvas.gradient。\"\"\"\n\nimport sys\nfrom pathlib import Path\n\nhere = Path(__file__).resolve().parent\nsys.path.insert(0, str(here.parents[1]))\nimport matplotlib\n\nmatplotlib.use(\"Agg\")\nimport matplotlib.pyplot as plt\nfrom plotforge import Canvas, Export, Plotter, Style\n\n# 使用单独的底图工具时，明确关闭自动渐变，避免叠色。\np = Plotter(show=False, style=Style(canvas=Canvas(gradient=None), export=Export(dpi=160, name=\"change_imshow\")))\nfig, ax = plt.subplots(figsize=(8, 4))\nax.plot([0, 1, 2, 3], [2, 5, 4, 7], color=\"#235587\", lw=2)\np.change_imshow(\n    background_color=\"Oranges\",  # Matplotlib 连续色图名称\n    background_transparency=0.17,  # 控制底色与白底的混合比例\n    show_in_one=False,  # 自动沿用当前轴范围，True 时手动给出以下四个边界\n    x_min=None,\n    x_max=None,  # 左、右边界\n    y_min=None,\n    y_max=None,  # 下、上边界\n)\nfrom plotforge.style import decorate\n\ndecorate(fig, p.style, p.family)\npath = here / \"images\" / \"change_imshow.png\"\npath.parent.mkdir(exist_ok=True)\ni = 0\nwhile path.exists():\n    i += 1\n    path = path.with_name(f\"change_imshow_{i}.png\")\nfig.savefig(path, dpi=160, bbox_inches=\"tight\")\nplt.close(fig)\nprint(path)\n",
+    "title": "向已有坐标轴添加渐变。新图更推荐统一用 Canvas.gradient。\"\"\"\n\nimport sys\nfrom pathlib import Path\n\nhere = Path(__file__).resolve().parent\nsys.path.insert(0, str(here.parents[1]))\nimport matplotlib\n\nmatplotlib.use(\"Agg\")\nimport matplotlib.pyplot as plt\nfrom plotforge import Canvas, Export, Plotter, Style\n\n# 使用单独的底图工具时，明确关闭自动渐变，避免叠色。\np = Plotter(\n    show=False, style=Style(canvas=Canvas(gradient=None), export=Export(dpi=240, name=\"change_imshow\"))\n)\nfig, ax = plt.subplots(figsize=(8, 4))\nimport numpy as np\n\ntime = np.linspace(0, 8, 240)\nfor tau, color in [(1.2, \"#b04c32\"), (2.8, \"#176674\"), (5.6, \"#434973\")]:\n    ax.plot(time, 1 - np.exp(-time / tau), color=color, lw=2.2, label=f\"τ = {tau} s\")\nax.set(xlabel=\"Time (s)\", ylabel=\"Fraction\", ylim=(0, 1.05))\nax.legend(loc=\"lower right\", frameon=False)\np.change_imshow(\n    background_color=\"Oranges\",  # Matplotlib 连续色图名称\n    background_transparency=0.17,  # 控制底色与白底的混合比例\n    show_in_one=False,  # 自动沿用当前轴范围，True 时手动给出以下四个边界\n    x_min=None,\n    x_max=None,  # 左、右边界\n    y_min=None,\n    y_max=None,  # 下、上边界\n)\nfrom plotforge.style import decorate\n\ndecorate(fig, p.style, p.family)\npath = here / \"images\" / \"change_imshow.png\"\npath.parent.mkdir(exist_ok=True)\ni = 0\nwhile path.exists():\n    i += 1\n    path = path.with_name(f\"change_imshow_{i}.png\")\nfig.savefig(path, dpi=240, bbox_inches=\"tight\")\nplt.close(fig)\nprint(path)\n",
     "synonyms": "",
-    "keywords": "向已有坐标轴添加渐变。新图更推荐统一用 Canvas.gradient。\"\"\"\n\nimport sys\nfrom pathlib import Path\n\nhere = Path(__file__).resolve().parent\nsys.path.insert(0, str(here.parents[1]))\nimport matplotlib\n\nmatplotlib.use(\"Agg\")\nimport matplotlib.pyplot as plt\nfrom plotforge import Canvas, Export, Plotter, Style\n\n# 使用单独的底图工具时，明确关闭自动渐变，避免叠色。\np = Plotter(show=False, style=Style(canvas=Canvas(gradient=None), export=Export(dpi=160, name=\"change_imshow\")))\nfig, ax = plt.subplots(figsize=(8, 4))\nax.plot([0, 1, 2, 3], [2, 5, 4, 7], color=\"#235587\", lw=2)\np.change_imshow(\n    background_color=\"Oranges\",  # Matplotlib 连续色图名称\n    background_transparency=0.17,  # 控制底色与白底的混合比例\n    show_in_one=False,  # 自动沿用当前轴范围，True 时手动给出以下四个边界\n    x_min=None,\n    x_max=None,  # 左、右边界\n    y_min=None,\n    y_max=None,  # 下、上边界\n)\nfrom plotforge.style import decorate\n\ndecorate(fig, p.style, p.family)\npath = here / \"images\" / \"change_imshow.png\"\npath.parent.mkdir(exist_ok=True)\ni = 0\nwhile path.exists():\n    i += 1\n    path = path.with_name(f\"change_imshow_{i}.png\")\nfig.savefig(path, dpi=160, bbox_inches=\"tight\")\nplt.close(fig)\nprint(path)\n - 图像 / 辅助 辅助 "
+    "keywords": "向已有坐标轴添加渐变。新图更推荐统一用 Canvas.gradient。\"\"\"\n\nimport sys\nfrom pathlib import Path\n\nhere = Path(__file__).resolve().parent\nsys.path.insert(0, str(here.parents[1]))\nimport matplotlib\n\nmatplotlib.use(\"Agg\")\nimport matplotlib.pyplot as plt\nfrom plotforge import Canvas, Export, Plotter, Style\n\n# 使用单独的底图工具时，明确关闭自动渐变，避免叠色。\np = Plotter(\n    show=False, style=Style(canvas=Canvas(gradient=None), export=Export(dpi=240, name=\"change_imshow\"))\n)\nfig, ax = plt.subplots(figsize=(8, 4))\nimport numpy as np\n\ntime = np.linspace(0, 8, 240)\nfor tau, color in [(1.2, \"#b04c32\"), (2.8, \"#176674\"), (5.6, \"#434973\")]:\n    ax.plot(time, 1 - np.exp(-time / tau), color=color, lw=2.2, label=f\"τ = {tau} s\")\nax.set(xlabel=\"Time (s)\", ylabel=\"Fraction\", ylim=(0, 1.05))\nax.legend(loc=\"lower right\", frameon=False)\np.change_imshow(\n    background_color=\"Oranges\",  # Matplotlib 连续色图名称\n    background_transparency=0.17,  # 控制底色与白底的混合比例\n    show_in_one=False,  # 自动沿用当前轴范围，True 时手动给出以下四个边界\n    x_min=None,\n    x_max=None,  # 左、右边界\n    y_min=None,\n    y_max=None,  # 下、上边界\n)\nfrom plotforge.style import decorate\n\ndecorate(fig, p.style, p.family)\npath = here / \"images\" / \"change_imshow.png\"\npath.parent.mkdir(exist_ok=True)\ni = 0\nwhile path.exists():\n    i += 1\n    path = path.with_name(f\"change_imshow_{i}.png\")\nfig.savefig(path, dpi=240, bbox_inches=\"tight\")\nplt.close(fig)\nprint(path)\n - 图像 / 辅助 辅助 "
   },
   "marks": {
     "group": "标注",
@@ -609,14 +679,6 @@
     "title": "表层状态对照",
     "synonyms": "",
     "keywords": "表层状态对照 drawing"
-  },
-  "coating": {
-    "group": "说明图",
-    "example": "examples/drawing/coating.py",
-    "preview": "examples/images/coating.png",
-    "title": "调胶模拟",
-    "synonyms": "",
-    "keywords": "调胶模拟 drawing"
   },
   "flow": {
     "group": "说明图",
@@ -642,14 +704,6 @@
     "synonyms": "",
     "keywords": "导入、剪裁与四角透视 drawing"
   },
-  "milling": {
-    "group": "说明图",
-    "example": "examples/drawing/milling.py",
-    "preview": "examples/images/milling.png",
-    "title": "研磨分级",
-    "synonyms": "",
-    "keywords": "研磨分级 drawing"
-  },
   "mural_2d": {
     "group": "图像",
     "example": "examples/drawing/mural_2d.py",
@@ -657,6 +711,14 @@
     "title": "壁画二维投影与局部放大",
     "synonyms": "",
     "keywords": "壁画二维投影与局部放大 drawing"
+  },
+  "particle_analysis": {
+    "group": "说明图",
+    "example": "examples/drawing/particle_analysis.py",
+    "preview": "examples/images/particle_analysis.png",
+    "title": "颗粒分割与等效圆直径",
+    "synonyms": "粒径分布 等效圆直径 颗粒分级 particle size",
+    "keywords": "颗粒分割与等效圆直径 drawing"
   },
   "process": {
     "group": "说明图",
@@ -666,6 +728,22 @@
     "synonyms": "",
     "keywords": "矿物制样流程 drawing"
   },
+  "reflectance": {
+    "group": "说明图",
+    "example": "examples/drawing/reflectance.py",
+    "preview": "examples/images/reflectance.png",
+    "title": "反射光谱采集光路与测量角",
+    "synonyms": "光谱仪 反射光路 入射角 反射率 optical setup",
+    "keywords": "反射光谱采集光路与测量角 drawing"
+  },
+  "sampling_grid": {
+    "group": "说明图",
+    "example": "examples/drawing/sampling_grid.py",
+    "preview": "examples/images/sampling_grid.png",
+    "title": "考古探方与分层采样布点",
+    "synonyms": "考古 发掘 探方 平面图 网格布点 采样点 excavation sampling",
+    "keywords": "考古探方与分层采样布点 drawing"
+  },
   "section": {
     "group": "说明图",
     "example": "examples/drawing/section.py",
@@ -674,21 +752,13 @@
     "synonyms": "",
     "keywords": "保存方式与层次对照 drawing"
   },
-  "separation": {
+  "stratigraphy": {
     "group": "说明图",
-    "example": "examples/drawing/separation.py",
-    "preview": "examples/images/separation.png",
-    "title": "富集蓝粉",
-    "synonyms": "",
-    "keywords": "富集蓝粉 drawing"
-  },
-  "specimen": {
-    "group": "说明图",
-    "example": "examples/drawing/specimen.py",
-    "preview": "examples/images/specimen.png",
-    "title": "原矿截面",
-    "synonyms": "",
-    "keywords": "原矿截面 drawing"
+    "example": "examples/drawing/stratigraphy.py",
+    "preview": "examples/images/stratigraphy.png",
+    "title": "地层柱状图与粒度剖面",
+    "synonyms": "沉积 地层柱状图 岩芯 粒径 深度 stratigraphic log",
+    "keywords": "地层柱状图与粒度剖面 drawing"
   },
   "surface_image": {
     "group": "图像",
@@ -730,6 +800,30 @@
     "synonyms": "",
     "keywords": "共享轴与局部放大 layouts"
   },
+  "annotated_heatmap": {
+    "group": "组合示例",
+    "example": "examples/recipes/annotated_heatmap.py",
+    "preview": "examples/images/annotated_heatmap.png",
+    "title": "综合类热图与样品分组条",
+    "synonyms": "综合类热图 注释条",
+    "keywords": "综合类热图与样品分组条 recipes"
+  },
+  "anova_groups": {
+    "group": "组合示例",
+    "example": "examples/recipes/anova_groups.py",
+    "preview": "examples/images/anova_groups.png",
+    "title": "多组别方差分析图",
+    "synonyms": "多组别方差分析图 ANOVA",
+    "keywords": "多组别方差分析图 recipes"
+  },
+  "area_rank": {
+    "group": "组合示例",
+    "example": "examples/recipes/area_rank.py",
+    "preview": "examples/images/area_rank.png",
+    "title": "面积走势与末期排名",
+    "synonyms": "个性化面积图 面积排名",
+    "keywords": "面积走势与末期排名 recipes"
+  },
   "broken_axis": {
     "group": "组合示例",
     "example": "examples/recipes/broken_axis.py",
@@ -737,6 +831,54 @@
     "title": "断轴与共享横轴",
     "synonyms": "断轴 断点 折线截断 broken axis",
     "keywords": "断轴与共享横轴 recipes"
+  },
+  "circos_links": {
+    "group": "组合示例",
+    "example": "examples/recipes/circos_links.py",
+    "preview": "examples/images/circos_links.png",
+    "title": "环形连线与分区标注 · Circos",
+    "synonyms": "融合基因circos图 环形连线 弦图 分区",
+    "keywords": "环形连线与分区标注 · Circos recipes"
+  },
+  "circos_tracks": {
+    "group": "组合示例",
+    "example": "examples/recipes/circos_tracks.py",
+    "preview": "examples/images/circos_tracks.png",
+    "title": "多轨环形热图与互作连线",
+    "synonyms": "circos基因热图 基因互作circos图 多轨环形图",
+    "keywords": "多轨环形热图与互作连线 recipes"
+  },
+  "cluster_network": {
+    "group": "组合示例",
+    "example": "examples/recipes/cluster_network.py",
+    "preview": "examples/images/cluster_network.png",
+    "title": "层次聚类网络与模块互作",
+    "synonyms": "模块互作网络图 聚类网络图",
+    "keywords": "层次聚类网络与模块互作 recipes"
+  },
+  "correlation_network": {
+    "group": "组合示例",
+    "example": "examples/recipes/correlation_network.py",
+    "preview": "examples/images/correlation_network.png",
+    "title": "多变量相关性网络图与环形互作",
+    "synonyms": "多基因相关性网络图 相关网络",
+    "keywords": "多变量相关性网络图与环形互作 recipes"
+  },
+  "diagonal_heatmap": {
+    "group": "组合示例",
+    "example": "examples/recipes/diagonal_heatmap.py",
+    "preview": "examples/images/diagonal_heatmap.png",
+    "title": "对角线热图与距离分层",
+    "synonyms": "对角线热图",
+    "keywords": "对角线热图与距离分层 recipes"
+  },
+  "discrete_heatmap": {
+    "group": "组合示例",
+    "example": "examples/recipes/discrete_heatmap.py",
+    "preview": "examples/images/discrete_heatmap.png",
+    "title": "离散型热图与分组注释",
+    "synonyms": "离散型热图",
+    "keywords": "离散型热图与分组注释 recipes"
   },
   "double_axis": {
     "group": "组合示例",
@@ -778,6 +920,14 @@
     "synonyms": "",
     "keywords": "分层结构爆炸图与尺寸 recipes"
   },
+  "group_heatmap": {
+    "group": "组合示例",
+    "example": "examples/recipes/group_heatmap.py",
+    "preview": "examples/images/group_heatmap.png",
+    "title": "多分组相关性热图与共享色标",
+    "synonyms": "多分组相关性热图",
+    "keywords": "多分组相关性热图与共享色标 recipes"
+  },
   "image_comparison": {
     "group": "图像",
     "example": "examples/recipes/image_comparison.py",
@@ -802,6 +952,14 @@
     "synonyms": "SEM图像比例尺和裁剪 比例尺 scale bar microscopy",
     "keywords": "图像比例尺与圆形裁剪 recipes"
   },
+  "interaction_surface": {
+    "group": "组合示例",
+    "example": "examples/recipes/interaction_surface.py",
+    "preview": "examples/images/interaction_surface.png",
+    "title": "双特征交互效应图",
+    "synonyms": "双特征交互效应图 交互曲面 interaction effect",
+    "keywords": "双特征交互效应图 recipes"
+  },
   "layer_structure": {
     "group": "说明图",
     "example": "examples/recipes/layer_structure.py",
@@ -817,6 +975,90 @@
     "title": "局部放大与坐标变换",
     "synonyms": "曲线局部放大 子图 inset zoom",
     "keywords": "局部放大与坐标变换 recipes"
+  },
+  "mantel_heatmap": {
+    "group": "组合示例",
+    "example": "examples/recipes/mantel_heatmap.py",
+    "preview": "examples/images/mantel_heatmap.png",
+    "title": "Mantel 检验热图与距离关联",
+    "synonyms": "Mantel检验热图 曼特尔检验",
+    "keywords": "Mantel 检验热图与距离关联 recipes"
+  },
+  "map_classes": {
+    "group": "组合示例",
+    "example": "examples/recipes/map_classes.py",
+    "preview": "examples/images/map_classes.png",
+    "title": "分级设色图 GeoPackage 与地震计数",
+    "synonyms": "",
+    "keywords": "分级设色图 GeoPackage 与地震计数 recipes"
+  },
+  "map_geology": {
+    "group": "组合示例",
+    "example": "examples/recipes/map_geology.py",
+    "preview": "examples/images/map_geology.png",
+    "title": "地质图 板块边界模型与地震震中",
+    "synonyms": "",
+    "keywords": "地质图 板块边界模型与地震震中 recipes"
+  },
+  "map_kucha": {
+    "group": "组合示例",
+    "example": "examples/recipes/map_kucha.py",
+    "preview": "examples/images/map_kucha.png",
+    "title": "龟兹石窟地质与绿洲图 · 克孜尔、库木吐喇、克孜尔尕哈、森木塞姆",
+    "synonyms": "",
+    "keywords": "龟兹石窟地质与绿洲图 · 克孜尔、库木吐喇、克孜尔尕哈、森木塞姆 recipes",
+    "availability": "external_data",
+    "resource_env": "PLOTFORGE_KUCHA_MAPS",
+    "public_alternative": "map_study_area",
+    "note": "本地研究案例；原始资源及本地预览不随公开安装包分发"
+  },
+  "map_overlay": {
+    "group": "组合示例",
+    "example": "examples/recipes/map_overlay.py",
+    "preview": "examples/images/map_overlay.png",
+    "title": "多图层综合地图与局部放大",
+    "synonyms": "",
+    "keywords": "多图层综合地图与局部放大 recipes"
+  },
+  "map_roads": {
+    "group": "组合示例",
+    "example": "examples/recipes/map_roads.py",
+    "preview": "examples/images/map_roads.png",
+    "title": "交通图 道路线方向箭头及 Shapefile",
+    "synonyms": "",
+    "keywords": "交通图 道路线方向箭头及 Shapefile recipes"
+  },
+  "map_sites": {
+    "group": "组合示例",
+    "example": "examples/recipes/map_sites.py",
+    "preview": "examples/images/map_sites.png",
+    "title": "遗址与矿源 Excel 点位及路线示意",
+    "synonyms": "",
+    "keywords": "遗址与矿源 Excel 点位及路线示意 recipes"
+  },
+  "map_study_area": {
+    "group": "组合示例",
+    "example": "examples/recipes/map_study_area.py",
+    "preview": "examples/images/map_study_area.png",
+    "title": "研究区概况图与区域定位图",
+    "synonyms": "研究区概况图 地理位置图 研究区位置图 study area",
+    "keywords": "研究区概况图与区域定位图 recipes"
+  },
+  "map_terrain": {
+    "group": "组合示例",
+    "example": "examples/recipes/map_terrain.py",
+    "preview": "examples/images/map_terrain.png",
+    "title": "地形图与测地比例尺",
+    "synonyms": "",
+    "keywords": "地形图与测地比例尺 recipes"
+  },
+  "map_water": {
+    "group": "组合示例",
+    "example": "examples/recipes/map_water.py",
+    "preview": "examples/images/map_water.png",
+    "title": "水系图与自定义区域裁剪",
+    "synonyms": "",
+    "keywords": "水系图与自定义区域裁剪 recipes"
   },
   "material_section": {
     "group": "说明图",
@@ -858,6 +1100,14 @@
     "synonyms": "两条曲线交叉点与阈值 交点 crossings intersection threshold",
     "keywords": "多曲线交点与阈值标注 recipes"
   },
+  "paired_box": {
+    "group": "组合示例",
+    "example": "examples/recipes/paired_box.py",
+    "preview": "examples/images/paired_box.png",
+    "title": "配对箱线图与个体轨迹",
+    "synonyms": "配对箱线图",
+    "keywords": "配对箱线图与个体轨迹 recipes"
+  },
   "poster_figure": {
     "group": "组合示例",
     "example": "examples/recipes/poster_figure.py",
@@ -881,6 +1131,22 @@
     "title": "检索、校验与论文折线图",
     "synonyms": "",
     "keywords": "检索、校验与论文折线图 recipes"
+  },
+  "regression_fit": {
+    "group": "组合示例",
+    "example": "examples/recipes/regression_fit.py",
+    "preview": "examples/images/regression_fit.png",
+    "title": "回归拟合图与独立测试集评价",
+    "synonyms": "回归分析全流程 回归拟合图 SHAP 模型解释 regression",
+    "keywords": "回归拟合图与独立测试集评价 recipes"
+  },
+  "sankey_dual": {
+    "group": "组合示例",
+    "example": "examples/recipes/sankey_dual.py",
+    "preview": "examples/images/sankey_dual.png",
+    "title": "桑基图与双 Y 轴折线组图",
+    "synonyms": "桑基图和双Y轴折线图组图 双折线 sankey dual axis",
+    "keywords": "桑基图与双 Y 轴折线组图 recipes"
   },
   "scatter_regression": {
     "group": "组合示例",
@@ -913,6 +1179,30 @@
     "title": "透视贴图、原图定位与表面坐标",
     "synonyms": "照片贴图 透视四角 图像定位 surface texture",
     "keywords": "透视贴图、原图定位与表面坐标 recipes"
+  },
+  "swimmer": {
+    "group": "组合示例",
+    "example": "examples/recipes/swimmer.py",
+    "preview": "examples/images/swimmer.png",
+    "title": "游泳图与事件标记",
+    "synonyms": "游泳图 swimmer plot",
+    "keywords": "游泳图与事件标记 recipes"
+  },
+  "ternary_cartoon": {
+    "group": "组合示例",
+    "example": "examples/recipes/ternary_cartoon.py",
+    "preview": "examples/images/ternary_cartoon.png",
+    "title": "卡通风格三元图与分组百分比刻度",
+    "synonyms": "卡通风格三元图 分组三角图 三组分 cartoon ternary",
+    "keywords": "卡通风格三元图与分组百分比刻度 recipes"
+  },
+  "volcano_panels": {
+    "group": "组合示例",
+    "example": "examples/recipes/volcano_panels.py",
+    "preview": "examples/images/volcano_panels.png",
+    "title": "多组别火山图与共同阈值",
+    "synonyms": "多组别火山图",
+    "keywords": "多组别火山图与共同阈值 recipes"
   },
   "coating_3d": {
     "group": "三维渲染",

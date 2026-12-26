@@ -17,3 +17,8 @@ dist/
 .env.*
 *.pem
 *.key
+
+# Local study data and derived, not-yet-cleared research preview (preserve locally).
+examples/recipes/maps
+examples/images/map_kucha*.png
+examples/prints/map_kucha*.pdf

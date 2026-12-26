@@ -6,5 +6,9 @@ from .charts.relationship.comparison import RelationshipComparison
 from .charts.matrix.comparison import MatrixComparison
 
 
-class Comparison(ComparisonComparison, CompositionComparison, RelationshipComparison, MatrixComparison):
+from .charts.relationship.networks import NetworkCharts
+from .charts.composition.circles import CircleCharts
+
+
+class Comparison(NetworkCharts, CircleCharts, ComparisonComparison, CompositionComparison, RelationshipComparison, MatrixComparison):
     """兼容入口。"""

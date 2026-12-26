@@ -10,22 +10,34 @@ import matplotlib
 
 matplotlib.use("Agg")
 import numpy as np
-from plotforge import Canvas, Export, Frame, Plotter, Style
+from plotforge import Canvas, Export, Frame, Legend, Plotter, Style, Type
 
 # 1. 生成可复现的演示数据，实际使用时替换这一段即可。
-rng = np.random.default_rng(26)
 x = np.arange(1, 11)
 y = np.array([24, 31, 31, 34, 40, 41, 37, 36, 34, 29])
 
-# 2. 渐变从下向上，字体由库统一设置。将 show 改为 True 并改用交互后端即可预览。
+# 2. 调整色序、刻度、网格和文字。色序与输入系列顺序一致。
+palette = ("#225877", "#d06a43", "#239588", "#876297", "#dca138", "#539bba")
 style = Style(
-    canvas=Canvas(gradient="wheat"),  # 画布与背景，size 单位为英寸
-    frame=Frame(direction="in"),  # 主次刻度向内
-    export=Export(dpi=160, name=Path(__file__).stem),  # 示例分辨率，印刷可用 600
+    canvas=Canvas(gradient=None, palette=palette),  # 画布与背景，size 单位为英寸
+    frame=Frame(
+        direction="out",
+        top=False,
+        right=False,
+        length=3.5,
+        border=0.8,
+        color="#4a6270",
+        grid_axis="y",
+        grid_color="#7f99a8",
+        grid_alpha=0.24,
+    ),
+    font=Type(title=16, label=14, tick=12, legend=11, weight="normal", color="#193648"),
+    legend=Legend(frame=False, handle=1.6, spacing=0.6),
+    export=Export(dpi=240, name=Path(__file__).stem),  # 示例分辨率，印刷可用 600
 )
 p = Plotter(
     title="数量与比率",  # 数据集名称，供标题与图例引用
-    x_label="时间序号",  # 横轴名称和单位
+    x_label="批次",  # 横轴名称和单位
     y_label="",  # 纵轴名称和单位
     save_path=here / "images",  # 文件名与脚本一致，遇到重名自动追加编号
     style=style,  # 此实例内各幅图共用的样式
@@ -35,9 +47,12 @@ p = Plotter(
 p.plot_dual_axis(
     x=x,  # 横坐标或网格列坐标，按采样顺序传入
     left=y,  # 左轴柱形系列
-    right=100 * y / y.sum(),  # 右轴折线系列
-    left_label="数量",  # 左纵轴的量名与单位
-    right_label="占比（%）",  # 右纵轴的量名与单位
+    right=np.array([58, 61, 55, 67, 72, 69, 81, 77, 83, 86]),  # 右轴折线系列
+    left_label="抽检量（件）",  # 左纵轴的量名与单位
+    right_label="合格率（%）",  # 右纵轴的量名与单位
+    right_color="#bb512a",
+    bar_width=0.66,
+    alpha=0.85,
 )
 # 4. 查看本次实际写入的位置。
 print(p.saved_paths[-1])

@@ -10,36 +10,33 @@ import matplotlib
 
 matplotlib.use("Agg")
 import numpy as np
-from plotforge import Canvas, Export, Frame, Plotter, Style
+from plotforge import Plotter
 
 # 1. 生成可复现的演示数据，实际使用时替换这一段即可。
-rng = np.random.default_rng(26)
 from io import BytesIO
+from PIL import Image, ImageDraw
+from plotforge import Drawing
 
-from PIL import Image
-
+# 模拟釉面碎片。统计对象是未压缩 RGB 像素，避免 JPEG 改变颜色。
+im = Image.new("RGB", (720, 480), "#216674")
+brush = ImageDraw.Draw(im)
+rng = np.random.default_rng(26)
+for _ in range(750):
+    x, y = rng.uniform((0, 0), im.size)
+    r = rng.uniform(2, 18)
+    brush.ellipse((x - r, y - r, x + r, y + r), fill=rng.choice(["#e6be78", "#afd4c6", "#103e51"]))
 source = BytesIO()
-im = Image.new("RGB", (100, 50), "#235587")
-im.paste("#cf8655", (0, 0, 22, 50))
 im.save(source, format="PNG")
 source.seek(0)
+p = Plotter(show=False)
+rgb, color = p.find_most_color_pixel(image_path=source, print_details=True, show_image=False)
+fraction = sum(count for count, value in im.getcolors() if value == rgb) / (im.width * im.height)
 
-# 2. 渐变从下向上，字体由库统一设置。将 show 改为 True 并改用交互后端即可预览。
-style = Style(
-    canvas=Canvas(gradient="clay"),  # 画布与背景，size 单位为英寸
-    frame=Frame(direction="in"),  # 主次刻度向内
-    export=Export(dpi=160, name=Path(__file__).stem),  # 示例分辨率，印刷可用 600
-)
-p = Plotter(
-    title="主色提取",  # 数据集名称，供标题与图例引用
-    save_path=here / "images",  # 文件名与脚本一致，遇到重名自动追加编号
-    style=style,  # 此实例内各幅图共用的样式
-    show=False,  # 无窗口运行，保留最后一张图
-)
-# 3. 绘制主色提取。完整可选参数见包根目录 PARAMETERS.md。
-p.find_most_color_pixel(
-    image_path=source,  # 图片文件或可读的图片字节流
-    print_details=False,  # 是否打印 RGB 与十六进制色值
-)
-# 4. 查看本次实际写入的位置。
-print(p.saved_paths[-1])
+# 原图与提取结果共用同一版面。
+d = Drawing(780, 340)
+d.image(im, 24, 58, 384, 256, resolution=2)
+d.text(216, 28, "合成釉面纹理", 14)
+d.rect(448, 128, 305, 186, color, corner_radius=8)
+d.text(600, 90, f"{color.upper()}   /   {fraction:.1%}", 19, fontweight="bold")
+d.text(600, 44, f"主色   RGB {rgb}", 14)
+print(d.save(here / "images" / (Path(__file__).stem + ".png"), dpi=240))

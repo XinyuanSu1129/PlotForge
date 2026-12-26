@@ -25,4 +25,4 @@ for i, c in enumerate(("#236282", "#b5513a")):
 fig.ax().set(xlabel="Time (s)", ylabel="Signal")
 
 # PNG 用于图册。如需印刷，可改为 out.with_suffix(".pdf")，位图部分由 dpi 控制。
-print(fig.save(out, dpi=165))
+print(fig.save(out, dpi=230))

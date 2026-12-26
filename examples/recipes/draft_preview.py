@@ -10,10 +10,21 @@ import matplotlib
 matplotlib.use("Agg")
 import plotforge as pf
 from plotforge.drawing import block
-from plotforge.examples.drawing.surface_image import sample
+
+# 正方形编织纹样，比较草稿和正式模式下的平铺质量。
+from PIL import Image, ImageDraw
+
+texture = Image.new("RGB", (320, 320), "#ede0bd")
+brush = ImageDraw.Draw(texture)
+for i in range(8):
+    for j in range(8):
+        x, y = i * 40, j * 40
+        brush.rectangle((x, y, x + 34, y + 34), fill="#24716d" if (i + j) % 2 else "#b74e32")
+        brush.ellipse((x + 11, y + 11, x + 23, y + 23), fill="#f4dfaa")
+
 
 # 先缩小单块纹理，再横向、纵向平铺。合成图仅用于版式验证。
-tile = pf.Photo(sample()).resize(160).tile(3, 2)
+tile = pf.Photo(texture).resize(160).tile(3, 2)
 
 
 def draw(draft):
@@ -31,4 +42,4 @@ fig = pf.Layout(1, 2, width=228, height=84, margin=2, gap=4)
 fig.place(draw(True).preview(dpi=95), 0, 0)
 fig.place(draw(False), 0, 1, dpi=185)
 out = here.parent / "images" / (Path(__file__).stem + ".png")
-print(fig.save(out, dpi=165))
+print(fig.save(out, dpi=230))

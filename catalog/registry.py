@@ -23,6 +23,17 @@ class Chart:
 # Each row describes a data view, not a function signature.
 # 同一方法可以对应多种数据视图。Q+ 表示一个或多个数值变量，QQ+ 表示至少两个。
 _GROUPS = (
+    ("CQQ", "分组", "差异", "区段、非负位置、概率等长", "manhattan"),
+    ("QQ+", "矩阵", "比较", "每行一圈，每列一个扇区", "polar_heatmap"),
+    ("CCQ", "汇总", "构成", "父类、子项和正值等长", "nested_circles"),
+    ("QQ+", "矩阵", "关系", "对称邻接矩阵，正负权重分色", "network"),
+    ("QQQ", "样本", "解释", "双特征与贡献", "dependence"),
+    ("QQ", "样本", "差异", "有符号效应量与 (0,1] 概率等长", "volcano"),
+    ("QQ+", "矩阵", "交集", "每行一个对象，每列一个集合，取值 0 或 1", "upset"),
+    ("CCQ", "汇总", "构成", "起点、终点与正流量等长", "sankey"),
+    ("QQ", "样本", "解释", "特征与贡献等长，可按另一特征着色", "dependence"),
+    ("QQ+", "矩阵", "交互", "非负对称强度矩阵或逐样本对称交互张量", "interaction_matrix"),
+    ("QQ+", "矩阵", "解释", "特征值与同形贡献矩阵", "shap_summary"),
     ("Q", "样本", "分布", "一列连续测量", "histogram distribution kde ecdf qq box violin"),
     ("Q", "样本", "方向", "一列角度", "rose"),
     ("C", "样本", "频数", "每行一个类别，自动计数", "count"),
@@ -56,6 +67,7 @@ _GROUPS = (
     ("CQQ", "有序", "拟合", "组别、横坐标与响应", "fitting_multiple_functional fitting_multiple_according_model"),
     ("QQQ", "样本", "关系", "两个坐标与第三指标", "bubble scatter3d"),
     ("QQQQ", "样本", "关系", "横纵坐标、面积变量与颜色变量", "bubble scatter3d"),
+    ("CQQQ", "组成", "构成", "三个组分与类别标签", "ternary"),
     ("QQQ", "组成", "构成", "同一整体的三个非负组分", "ternary"),
     ("QQQ", "有序", "轨迹", "按观测顺序排列的三个空间坐标", "trajectory3d"),
     ("QQQ", "网格", "标量场", "坐标 x、y 与高度 z", "surface contour wireframe"),
@@ -69,7 +81,7 @@ _GROUPS = (
     ("CQQ+", "矩阵", "降维", "分组标签与至少两个数值特征", "pca_analysis pca_loadings"),
     ("CQQ+", "汇总", "比较", "每个类别的多个数值指标", "grouped_bar stacked_bar"),
     ("CQQQ+", "矩阵", "比较", "组别与至少三项同量纲指标", "radar"),
-    ("QQQ", "空间", "地图", "经度、纬度与栅格值", "map"),
+    ("QQQ", "空间", "地图", "经纬度、栅格或矢量图层", "map"),
     (
         "-",
         "生成",

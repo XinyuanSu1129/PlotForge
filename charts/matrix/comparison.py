@@ -122,3 +122,99 @@ class MatrixComparison(PlotBase):
         self._save(save_path, "plot_contingency.png", dpi)
         self._finish()
         return fig
+
+    @drawing
+    def plot_upset(
+        self, values, *, columns=None, sort=False, show_values=True, point_area=78,
+        line_width=2, bar_width=.65, neutral_color="#d9e3e7",
+        width_height=(9, 5.4), save_path=True, dpi=600,
+    ):
+        """UpSet 交集图。每行一个对象，按完整成员组合计数，全零行独立成列。
+
+        :param values: 对象乘集合的 0/1 或布尔矩阵
+        :param columns: 集合名称，默认采用表头或编号
+        :param sort: 按交集大小降序排列，默认保留首次出现顺序
+        :param show_values: 显示各组合的对象数
+        :param neutral_color: 未加入集合的圆点颜色
+        """
+        from collections import Counter
+
+        data = np.asarray(values, bool)
+        if columns is None:
+            columns = getattr(values, "columns", range(1, data.shape[1] + 1))
+        counts = Counter(map(tuple, data))
+        groups = counts.most_common() if sort else list(counts.items())
+        x = np.arange(len(groups))
+        fig, (top, dots) = plt.subplots(2, sharex=True, figsize=width_height,
+                                        height_ratios=(3, 2), layout="constrained")
+        colors = self.color_palette
+        shades = [colors[max(0, sum(row) - 1) % len(colors)] for row, _ in groups]
+        bars = top.bar(x, [n for _, n in groups], width=bar_width, color=shades)
+        if show_values:
+            top.bar_label(bars, padding=4, fontsize=self.style.font.note)
+        top.set(xlabel=self.style.x.label or "", ylabel=self.y_label or "Count", ylim=(0, max(counts.values()) * 1.18))
+        for i in range(data.shape[1]):
+            if i % 2 == 0:
+                dots.axhspan(i - .5, i + .5, color=neutral_color, alpha=.24, lw=0)
+            dots.scatter(x, np.full(len(x), i), s=point_area, color=neutral_color, linewidths=0)
+        for j, (row, _) in enumerate(groups):
+            y = np.flatnonzero(row)
+            dots.plot([j] * len(y), y, color=shades[j], linewidth=line_width)
+            dots.scatter([j] * len(y), y, color=shades[j], s=point_area, linewidths=0, zorder=3)
+        dots.set_yticks(range(data.shape[1]), [f"{c}   {n}" for c, n in zip(columns, data.sum(axis=0))])
+        dots.set(ylim=(data.shape[1] - .5, -.5), xlim=(-.6, len(x) - .4), xticks=[], xlabel=self.x_label or "")
+        dots._no_grid = True
+        self._save(save_path, "plot_upset.png", dpi)
+        self._finish()
+        return fig
+
+    @drawing
+    def plot_polar_heatmap(
+        self, values, *, rows=None, columns=None, colormap="viridis", colorbar_label="",
+        colorbar_min=None, colorbar_max=None, gap=48, line_width=.8,
+        width_height=(8, 6.5), save_path=True, dpi=600,
+    ):
+        """极坐标热图。行从内向外排列，列顺时针排列。
+
+        :param values: 数值矩阵
+        :param rows: 各圈名称
+        :param columns: 扇区名称
+        :param gap: 留给行名的开口角度，度
+        :param colormap: 色带名称
+        :param colorbar_min: 色标下限
+        :param colorbar_max: 色标上限
+        :param colorbar_label: 颜色条标题
+        :param line_width: 单元格分隔线宽，pt
+        """
+        a = np.asarray(values, float)
+        m, n = a.shape
+        if rows is None:
+            rows = values.index if isinstance(values, pd.DataFrame) else range(1, m + 1)
+        columns = list(columns if columns is not None else getattr(values, "columns", range(1, n + 1)))
+        fig, ax = plt.subplots(figsize=width_height, layout="constrained", subplot_kw=dict(projection="polar"))
+        ax.set_theta_zero_location("N")
+        ax.set_theta_direction(-1)
+        start = np.deg2rad(gap / 2)
+        angles = np.linspace(start, 2 * np.pi - start, n + 1)
+        radii = np.arange(m + 1) + max(2, m * .65)
+        from matplotlib.colors import Normalize
+
+        norm = Normalize(colorbar_min, colorbar_max)
+        norm.autoscale_None(a)
+        mesh = plt.cm.ScalarMappable(norm=norm, cmap=colormap)
+        for radius, row in zip(radii, a):
+            ax.bar(angles[:-1], np.ones(n), bottom=radius, width=np.diff(angles), align="edge",
+                   color=mesh.to_rgba(row), edgecolor="white", linewidth=line_width)
+        ax.set_xticks((angles[1:] + angles[:-1]) / 2, columns)
+        ax.set_yticks([])
+        ax.set_ylim(0, radii[-1])
+        ax.spines["polar"].set_visible(False)
+        ax.grid(False)
+        ax._no_grid = True
+        for row, radius in zip(rows, radii[:-1] + .5):
+            ax.text(0, radius, str(row), ha="center", va="center", fontsize=self.style.font.note,
+                    color=self.style.font.color)
+        fig.colorbar(mesh, ax=ax, shrink=.68, label=colorbar_label, pad=.1)
+        self._save(save_path, "plot_polar_heatmap.png", dpi)
+        self._finish()
+        return fig

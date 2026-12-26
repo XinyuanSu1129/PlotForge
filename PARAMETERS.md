@@ -254,7 +254,10 @@ QQQ 有序 · TQQ 有序 ｜ [图](examples/images/plot_dual_axis.png)
 |参数|默认值|用途|
 |---|---|---|
 |x|<code>_empty</code>|横坐标或网格列坐标，按采样顺序传入|
-|left|<code>_empty</code>|左轴柱形系列|
+|left|<code>_empty</code>|左轴数据|
+|left_kind|bar|bar 柱形，line 双折线|
+|line_width|2|曲线宽度 pt|
+|marker_size|6|标记直径 pt|
 |right|<code>_empty</code>|右轴折线系列|
 |left_label|<code>'Left'</code>|左纵轴的量名与单位|
 |right_label|<code>'Right'</code>|右纵轴的量名与单位|
@@ -697,6 +700,11 @@ QQQ 组成 ｜ [图](examples/images/plot_ternary.png)
 |parts|<code>_empty</code>|每行三个非负组成量|
 |labels|<code>('A', 'B', 'C')</code>|与数据按位置对应的类别名称|
 |divisions|<code>5</code>|每条三角边的等分数|
+|groups|None|每行一个分组标签|
+|cartoon|False|彩底、描边与阴影|
+|show_ticks|False|百分比刻度|
+|marker|o|点标记|
+|line_width|1.3|三角形外框线宽 pt|
 |size|<code>36</code>|散点面积或尺寸变量，折线标记用 pt|
 |alpha|<code>0.8</code>|不透明度，0 全透明，1 不透明|
 |grid_color|<code>'#a6a69b'</code>|三角坐标辅助网线颜色|
@@ -1620,7 +1628,7 @@ QQ 有序 ｜ [图](examples/images/get_plateau.png)
 
 ### [plot_map](examples/plot_map.py) · 合成地形
 
-QQQ 空间 ｜ [图](examples/images/plot_map.png)
+QQQ 空间 ｜ [旧版示意图](examples/images/plot_map.png) ｜ [科研图层协议与可运行示例](docs/MAPS.md)
 
 |参数|默认值|用途|
 |---|---|---|
@@ -1630,11 +1638,19 @@ QQQ 空间 ｜ [图](examples/images/plot_map.png)
 |lon_range|<code>(73, 135)</code>|左右经度范围|
 |lat_range|<code>(18, 54)</code>|上下纬度范围|
 |map_width|<code>18</code>|地图宽度，单位英寸|
-|color_strength|<code>1.5</code>|(float) Natural Earth 底图颜色增强强度，默认为 1.0；数值越大，饱和度和对比度越高、整体颜色越深|
+|color_strength|<code>1.5</code>|(float) Natural Earth 底图颜色增强强度，默认为 1.5；数值越大，饱和度和对比度越高、整体颜色越深|
 |show_china_boundary|<code>False</code>|(bool) 是否使用黑色边界线显示中国大陆和 Taiwan，默认为 False|
 |show_provinces|<code>False</code>|(bool) 是否显示中国省级行政区边界，默认为 False|
 |show_coordinates|<code>False</code>|是否显示经纬度刻度|
-|reinforce_rivers|<code>True</code>|是否加载并绘制河流矢量层|
+|reinforce_rivers|<code>True</code>|旧模式是否加载河流矢量层|
+|layers|None|非空图层列表。每层 source 必填，详见地图协议。以下均为仅限关键字的新选项|
+|target_crs|EPSG:4326|输出 CRS。范围用 WGS84 度|
+|clip|None|面文件、GeoDataFrame 或经纬度顶点|
+|graticule|None|经纬网间隔，度|
+|scale_bar|False|局部测地比例尺|
+|north_arrow|False|真北箭头|
+|avoid_labels|True|点名自动避让|
+|inset|None|放大区域 lon_range、lat_range，可选 bounds|
 
 ## 分类评价
 
@@ -1954,3 +1970,195 @@ x 与 y 是一一对应的有序观测。baseline 默认为 0，positive 和 neg
 labels、before、after 长度相同。stages 默认为前、后，increase 与 decrease 控制方向配色，marker 默认为 o，linewidth 默认为 1.8 pt，fmt 默认为 "{:g}"。width_height 默认为 (7, 4.5) 英寸。数值过于接近时请增高画布或分图。
 
 两种方法均默认 save_path=True、dpi=600，保存目录和分辨率可由实例与 Style.export 统一配置。
+
+## 期刊图型
+
+[完整流程与统计定义](docs/JOURNAL.md)
+
+### [plot_shap_summary](examples/plot_shap_summary.py) · SHAP 特征重要性总览图
+
+[预览](examples/images/plot_shap_summary.png)
+
+|参数|默认值|用途|
+|---|---|---|
+|features|必填|原始特征矩阵|
+|shap_values|必填|同行同列的 SHAP 贡献|
+|columns|None|特征名，默认读取表头|
+|sort|True|按平均绝对贡献降序|
+|point_area|14|点面积 pt²|
+|alpha|0.78|透明度参数，1 为不透明|
+|colormap|coolwarm|色带名称|
+|colorbar_label|Feature value|色标标题|
+|line_width|1|线宽 pt|
+|width_height|[9, 5.5]|画布英寸尺寸，别名 figure_size|
+|save_path|True|保存目录或开关|
+|dpi|600|保存分辨率|
+
+### [plot_interaction_matrix](examples/plot_interaction_matrix.py) · 交互作用强度气泡图
+
+[预览](examples/images/plot_interaction_matrix.png)
+
+|参数|默认值|用途|
+|---|---|---|
+|values|必填|对称非负强度矩阵，或逐样本对称交互张量|
+|columns|None|特征名称|
+|max_point_area|900|最强交互的气泡面积，单位 pt²|
+|colormap|YlGnBu|色带名称|
+|colorbar_label|Mean |interaction||色标标题|
+|show_values|True|显示数值|
+|fmt|{:.2f}|数值格式|
+|width_height|[8, 6]|画布英寸尺寸，别名 figure_size|
+|save_path|True|保存目录或开关|
+|dpi|600|保存分辨率|
+
+### [plot_dependence](examples/plot_dependence.py) · 单特征依赖图
+
+[预览](examples/images/plot_dependence.png)
+
+|参数|默认值|用途|
+|---|---|---|
+|x|必填|特征原值|
+|y|必填|对应的模型贡献|
+|color_values|None|同一样本的另一特征|
+|colormap|viridis|色带名称|
+|colorbar_label||色标标题|
+|point_area|26|点面积 pt²|
+|alpha|0.72|透明度参数，1 为不透明|
+|bins|0|分箱数，0 关闭，空箱断线|
+|line_color|#253954|线条颜色|
+|line_width|2|线宽 pt|
+|width_height|[8, 5]|画布英寸尺寸，别名 figure_size|
+|save_path|True|保存目录或开关|
+|dpi|600|保存分辨率|
+
+### [plot_upset](examples/plot_upset.py) · UpSet 集合交集图
+
+[预览](examples/images/plot_upset.png)
+
+|参数|默认值|用途|
+|---|---|---|
+|values|必填|对象乘集合的 0/1 或布尔矩阵|
+|columns|None|集合名称，默认采用表头或编号|
+|sort|False|按交集大小降序排列，默认保留首次出现顺序|
+|show_values|True|显示各组合的对象数|
+|point_area|78|点面积 pt²|
+|line_width|2|线宽 pt|
+|bar_width|0.65|相对柱宽|
+|neutral_color|#d9e3e7|未加入集合的圆点颜色|
+|width_height|[9, 5.4]|画布英寸尺寸，别名 figure_size|
+|save_path|True|保存目录或开关|
+|dpi|600|保存分辨率|
+
+### [plot_volcano](examples/plot_volcano.py) · 差异分析火山图
+
+[预览](examples/images/plot_volcano.png)
+
+|参数|默认值|用途|
+|---|---|---|
+|effect|必填|有符号效应量，通常为 log2 倍数变化|
+|p_values|必填|原始或校正后的 P 值，须在轴标题注明|
+|labels|None|每点一个标签，空字符串跳过|
+|effect_threshold|1|效应绝对值下限|
+|p_threshold|0.05|P 值上限|
+|point_area|22|点面积 pt²|
+|alpha|0.72|透明度参数，1 为不透明|
+|line_width|1|线宽 pt|
+|line_style|--|线型|
+|line_color|#83929d|线条颜色|
+|neutral_color|#bfcbd0|未同时达到两项阈值的点色|
+|width_height|[8, 5]|画布英寸尺寸，别名 figure_size|
+|save_path|True|保存目录或开关|
+|dpi|600|保存分辨率|
+
+### [plot_sankey](examples/plot_sankey.py) · 双列桑基图
+
+[预览](examples/images/plot_sankey.png)
+
+|参数|默认值|用途|
+|---|---|---|
+|source|必填|每条流的起点类别|
+|target|必填|每条流的终点类别|
+|values|必填|与流对应的正权重，相同路径相加|
+|gap|0.035|节点间距相对于总流量高度的比例|
+|node_width|0.025|节点宽度相对于流带跨度的比例|
+|alpha|0.48|透明度参数，1 为不透明|
+|show_values|True|在节点旁显示总量|
+|width_height|[9, 5]|画布英寸尺寸，别名 figure_size|
+|save_path|True|保存目录或开关|
+|dpi|600|保存分辨率|
+
+### [plot_manhattan](examples/plot_manhattan.py) · 曼哈顿图
+
+[预览](examples/images/plot_manhattan.png)
+
+|参数|默认值|用途|
+|---|---|---|
+|groups|必填|每个点的区段|
+|positions|必填|段内位置，非负|
+|p_values|必填|概率，范围 (0,1]|
+|labels|None|每点标签，空字符串略过|
+|p_threshold|0.05|参考线对应的概率，调用方决定校正方式|
+|point_area|15|点面积，pt²|
+|alpha|0.72|点不透明度|
+|line_color|#bd493e|阈值线与显著点颜色|
+|line_width|1.2|阈值线宽|
+|line_style|--|阈值线型|
+|width_height|[10, 4.8]|画布英寸尺寸，别名 figure_size|
+|save_path|True|保存目录或开关|
+|dpi|600|分辨率|
+
+### [plot_polar_heatmap](examples/plot_polar_heatmap.py) · 极坐标热图
+
+[预览](examples/images/plot_polar_heatmap.png)
+
+|参数|默认值|用途|
+|---|---|---|
+|values|必填|数值矩阵|
+|rows|None|各圈名称|
+|columns|None|扇区名称|
+|colormap|viridis|色带名称|
+|colorbar_label||颜色条标题|
+|colorbar_min|None|色标下限|
+|colorbar_max|None|色标上限|
+|gap|48|留给行名的开口角度，度|
+|line_width|0.8|单元格分隔线宽，pt|
+|width_height|[8, 6.5]|画布英寸尺寸，别名 figure_size|
+|save_path|True|保存目录或开关|
+|dpi|600|分辨率|
+
+### [plot_nested_circles](examples/plot_nested_circles.py) · 嵌套圆形图
+
+[预览](examples/images/plot_nested_circles.png)
+
+|参数|默认值|用途|
+|---|---|---|
+|groups|必填|每项所属的父类别|
+|labels|必填|子项名称|
+|values|必填|每项正数值|
+|show_values|True|标注子项数值|
+|alpha|0.85|子圆不透明度|
+|line_width|1.3|外框线宽，pt|
+|width_height|[9, 6]|画布英寸尺寸，别名 figure_size|
+|save_path|True|保存目录或开关|
+|dpi|600|分辨率|
+
+### [plot_network](examples/plot_network.py) · 节点链接网络图
+
+[预览](examples/images/plot_network.png)
+
+|参数|默认值|用途|
+|---|---|---|
+|values|必填|对称权重矩阵，零表示无边，忽略对角线|
+|labels|None|节点标签|
+|groups|None|节点类别|
+|positions|None|可选二维节点坐标|
+|circular|False|按输入顺序绘制等角度环形色带及弧线|
+|threshold|0|显示边的绝对权重下限|
+|point_area|480|节点面积，pt²|
+|line_width|3|最大线宽，pt|
+|line_color|#268782|正边颜色|
+|negative_color|#db694e|负边颜色|
+|alpha|0.6|边不透明度|
+|width_height|[7, 6]|画布英寸尺寸，别名 figure_size|
+|save_path|True|保存目录或开关|
+|dpi|600|分辨率|

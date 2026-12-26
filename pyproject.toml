@@ -15,16 +15,19 @@ dependencies = [
 [project.optional-dependencies]
 svg = ["resvg-py"]
 render = ["bpy>=4.5,<4.6", "numpy<2"]
-maps = ["rasterio>=1.3", "geopandas>=0.14"]
+maps = ["rasterio>=1.3", "geopandas>=1", "pyogrio>=0.8", "pyproj>=3.4", "shapely>=2", "openpyxl>=3.1.5", "xlrd>=2.0.1", "certifi"]
 test = ["pytest>=7"]
 
 [tool.setuptools]
 include-package-data = false
-packages = ['plotforge', 'plotforge.annotations', 'plotforge.catalog', 'plotforge.charts', 'plotforge.charts.comparison', 'plotforge.charts.composition', 'plotforge.charts.distribution', 'plotforge.charts.fitting', 'plotforge.charts.layouts', 'plotforge.charts.matrix', 'plotforge.charts.relationship', 'plotforge.charts.spatial', 'plotforge.charts.specialized', 'plotforge.charts.statistical', 'plotforge.charts.three_dimensional', 'plotforge.charts.trend', 'plotforge.charts.uncertainty', 'plotforge.core', 'plotforge.data', 'plotforge.drawing', 'plotforge.layouts', 'plotforge.rendering', 'plotforge.styles']
+packages = ['plotforge', 'plotforge.plotforge_maps', 'plotforge.annotations', 'plotforge.catalog', 'plotforge.charts', 'plotforge.charts.comparison', 'plotforge.charts.composition', 'plotforge.charts.distribution', 'plotforge.charts.fitting', 'plotforge.charts.layouts', 'plotforge.charts.matrix', 'plotforge.charts.relationship', 'plotforge.charts.spatial', 'plotforge.charts.specialized', 'plotforge.charts.statistical', 'plotforge.charts.three_dimensional', 'plotforge.charts.trend', 'plotforge.charts.uncertainty', 'plotforge.core', 'plotforge.data', 'plotforge.drawing', 'plotforge.layouts', 'plotforge.rendering', 'plotforge.styles']
 package-dir = {plotforge = "."}
 
 [tool.ruff]
 line-length = 115
 
 [tool.setuptools.package-data]
-plotforge = ["README.md", "AGENTS.md", "catalog.json", "catalog/index.json", "docs/*.md", "examples/*/*.py", "examples/images/*.json", "examples/images/*.svg", "examples/images/*.pdf", "PARAMETERS.md", "examples/*.py", "examples/*.md", "examples/*.html", "examples/images/*.png"]
+plotforge = ["plotforge_maps/*.tif", "plotforge_maps/*.geojson", "plotforge_maps/*.json", "plotforge_maps/*.csv", "README.md", "AGENTS.md", "catalog.json", "catalog/index.json", "docs/*.md", "examples/*/*.py", "examples/data/*.csv", "examples/data/*.json", "examples/images/*.svg", "examples/images/*.pdf", "PARAMETERS.md", "examples/*.py", "examples/*.md", "examples/*.html", "examples/images/*.png"]
+
+[tool.setuptools.exclude-package-data]
+plotforge = ["examples/images/map_kucha*.png", "examples/prints/map_kucha*.pdf"]

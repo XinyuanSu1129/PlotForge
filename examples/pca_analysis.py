@@ -11,20 +11,42 @@ import matplotlib
 matplotlib.use("Agg")
 import numpy as np
 import pandas as pd
-from plotforge import Canvas, Export, Frame, Plotter, Style
+from plotforge import Canvas, Export, Frame, Legend, Plotter, Style, Type
 
 # 1. 生成可复现的演示数据，实际使用时替换这一段即可。
 rng = np.random.default_rng(26)
 g = np.repeat(list("ABC"), 12)
 x = rng.normal(np.repeat([2, 6, 9], 12), 0.8)
 y = rng.normal(np.repeat([5, 3, 7], 12), 0.8)
-df = pd.DataFrame(dict(x=x, y=y, category=g))
+# 四个模拟指标，按样品排成行，类别列不参与降维。
+df = pd.DataFrame(
+    dict(
+        Fe=x,
+        Ca=y,
+        Ti=0.4 * x + 0.7 * y + rng.normal(0, 1, len(x)),
+        Mg=10 - y + rng.normal(0, 1, len(y)),
+        category=g,
+    )
+)
 
-# 2. 渐变从下向上，字体由库统一设置。将 show 改为 True 并改用交互后端即可预览。
+# 2. 调整色序、刻度、网格和文字。色序与输入系列顺序一致。
+palette = ("#225877", "#d06a43", "#239588", "#876297", "#dca138", "#539bba")
 style = Style(
-    canvas=Canvas(gradient="sage"),  # 画布与背景，size 单位为英寸
-    frame=Frame(direction="in"),  # 主次刻度向内
-    export=Export(dpi=160, name=Path(__file__).stem),  # 示例分辨率，印刷可用 600
+    canvas=Canvas(gradient=None, palette=palette),  # 画布与背景，size 单位为英寸
+    frame=Frame(
+        direction="out",
+        top=False,
+        right=False,
+        length=3.5,
+        border=0.8,
+        color="#4a6270",
+        grid_axis="y",
+        grid_color="#7f99a8",
+        grid_alpha=0.24,
+    ),
+    font=Type(title=16, label=14, tick=12, legend=11, weight="normal", color="#193648"),
+    legend=Legend(frame=False, handle=1.6, spacing=0.6),
+    export=Export(dpi=240, name=Path(__file__).stem),  # 示例分辨率，印刷可用 600
 )
 p = Plotter(
     title="主成分得分",  # 数据集名称，供标题与图例引用
@@ -36,6 +58,9 @@ p = Plotter(
 # 3. 绘制主成分得分。完整可选参数见包根目录 PARAMETERS.md。
 p.pca_analysis(
     show_result=False,  # 是否向终端打印详细统计结果
+    draw_ellipse=True,
+    std=1.8,
+    margin_ratio=0.16,
 )
 # 4. 查看本次实际写入的位置。
 print(p.saved_paths[-1])

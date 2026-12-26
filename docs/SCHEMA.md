@@ -1,6 +1,6 @@
 # 面向模型的机器可读参数协议
 
-所有 85 个公开图表/辅助方法均有一个独立协议，与 Python 实际签名同步。无需一次加载整个目录。
+所有 95 个公开图表/辅助方法均有一个独立协议，与 Python 实际签名同步。无需一次加载整个目录。
 
 ```python
 import json
@@ -42,3 +42,7 @@ r.save("figure.png")
 | bubble | size 是数据量，max_point_area 才是显示面积 pt² |
 | regression / mean_ci | confidence_level 使用 0–1 比例；历史 regression confidence 使用百分数 |
 | PCA | 数据中保留 category；其它特征应为数值，方法以零填补缺失特征后标准化。请事先确认该缺失值处理是否适用于研究。 |
+
+## 地图对象
+
+`pf.schema("map", compact=True)["map_layer"]` 给出图层必填项及允许字段。每个对象有独立 source 与样式，输入路线见 input_alternatives。[坐标约定、缓存和运行示例](MAPS.md)。

@@ -9,19 +9,29 @@ sys.path.insert(0, str(here.parents[1]))
 import matplotlib
 
 matplotlib.use("Agg")
-import numpy as np
-from plotforge import Canvas, Export, Frame, Plotter, Style
+from plotforge import Canvas, Export, Frame, Legend, Plotter, Style, Type
 
 # 1. 生成可复现的演示数据，实际使用时替换这一段即可。
-rng = np.random.default_rng(26)
-labels = ["A", "B", "C", "D", "E"]
-values = [18, 35, 21, 15, 11]
+labels = ["调研", "采样", "分析", "建模", "复核"]
 
-# 2. 渐变从下向上，字体由库统一设置。将 show 改为 True 并改用交互后端即可预览。
+# 2. 调整色序、刻度、网格和文字。色序与输入系列顺序一致。
+palette = ("#225877", "#d06a43", "#239588", "#876297", "#dca138", "#539bba")
 style = Style(
-    canvas=Canvas(gradient="sage"),  # 画布与背景，size 单位为英寸
-    frame=Frame(direction="in"),  # 主次刻度向内
-    export=Export(dpi=160, name=Path(__file__).stem),  # 示例分辨率，印刷可用 600
+    canvas=Canvas(gradient=None, palette=palette),  # 画布与背景，size 单位为英寸
+    frame=Frame(
+        direction="out",
+        top=False,
+        right=False,
+        length=3.5,
+        border=0.8,
+        color="#4a6270",
+        grid_axis="x",
+        grid_color="#7f99a8",
+        grid_alpha=0.24,
+    ),
+    font=Type(title=16, label=14, tick=12, legend=11, weight="normal", color="#193648"),
+    legend=Legend(frame=False, handle=1.6, spacing=0.6),
+    export=Export(dpi=240, name=Path(__file__).stem),  # 示例分辨率，印刷可用 600
 )
 p = Plotter(
     title="阶段进度",  # 数据集名称，供标题与图例引用
@@ -38,6 +48,8 @@ p.plot_timeline(
     end=[3, 6, 9, 10, 12],  # 每个阶段的终点
     progress=[1, 1, 0.6, 0.25, 0],  # 各阶段完成比例，介于 0 与 1 之间
     today=7,  # 参考线位置，与起止点同单位
+    height=0.61,
+    remaining="#cedee5",
 )
 # 4. 查看本次实际写入的位置。
 print(p.saved_paths[-1])

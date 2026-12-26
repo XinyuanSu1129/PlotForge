@@ -29,4 +29,4 @@ ax.set(xlabel="Time (s)", ylabel="Response", ylim=(-0.7, 1.15))
 fig.label_all(position=(0.015, 0.98), fontsize=12)
 
 # PNG 用于图册。如需印刷，可改为 out.with_suffix(".pdf")，位图部分由 dpi 控制。
-print(fig.save(out, dpi=165))
+print(fig.save(out, dpi=230))

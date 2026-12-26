@@ -166,3 +166,34 @@ class RelationshipInference(PlotBase):
         self._save(save_path, "plot_regression.png", dpi)
         self._finish()
         return fig
+
+    @drawing
+    def plot_dependence(
+        self, x, y, *, color_values=None, colormap="viridis", colorbar_label="",
+        point_area=26, alpha=.72, bins=0, line_color="#253954", line_width=2,
+        width_height=(8, 5), save_path=True, dpi=600,
+    ):
+        """单特征依赖图。可用第二特征着色，并显式开启等宽分箱中位线。
+
+        :param x: 特征原值
+        :param y: 对应的模型贡献
+        :param color_values: 同一样本的另一特征
+        :param bins: 分箱数，0 关闭，空箱断线
+        """
+        fig, ax = plt.subplots(figsize=width_height, layout="constrained")
+        x, y = np.asarray(x, float), np.asarray(y, float)
+        ax.axhline(0, color=self.style.frame.color, lw=.8, ls="--")
+        colors = dict(color=self.color_palette[0]) if color_values is None else dict(c=color_values, cmap=colormap)
+        dots = ax.scatter(x, y, s=point_area, alpha=alpha, linewidths=0, **colors)
+        if color_values is not None:
+            fig.colorbar(dots, ax=ax, label=colorbar_label)
+        if bins:
+            from scipy.stats import binned_statistic
+
+            medians, edges, _ = binned_statistic(x, y, statistic="median", bins=bins)
+            ax.plot((edges[1:] + edges[:-1]) / 2, medians, color=line_color, lw=line_width, label="分箱中位数")
+            ax.legend()
+        ax.set(xlabel=self.x_label or "Feature", ylabel=self.y_label or "SHAP")
+        self._save(save_path, "plot_dependence.png", dpi)
+        self._finish()
+        return fig

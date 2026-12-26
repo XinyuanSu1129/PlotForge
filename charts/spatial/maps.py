@@ -27,8 +27,18 @@ class SpatialMaps(PlotBase):
         show_provinces: bool = False,
         show_coordinates: bool = False,
         reinforce_rivers: bool = True,
+        *,
+        layers: list[dict] | None = None,
+        target_crs: str = "EPSG:4326",
+        clip=None,
+        graticule: float | None = None,
+        scale_bar: bool = False,
+        north_arrow: bool = False,
+        avoid_labels: bool = True,
+        inset: dict | None = None,
     ) -> None:
         """
+        指定 layers 时从独立图层绘制科研地图。省略 layers 时沿用原有模式。
         绘制基于 Natural Earth 自然地表底图的中国区域地图。可设置经纬度范围、底图颜色强度、图像尺寸，并可选择是否强化河流、
         显示省界、中国大陆与台湾边界以及经纬度坐标
         注意：此方法的绘制与类属性 self.data_dic 无关
@@ -38,13 +48,21 @@ class SpatialMaps(PlotBase):
         and geographic coordinates can be optionally displayed.
         Note: The drawing of this method is independent of the class attribute self.data_dic
 
+        :param layers: 按顺序绘制的图层字典列表，详见 docs/MAPS.md。省略沿用旧模式
+        :param target_crs: 图层模式输出投影，范围仍为 WGS84 经纬度
+        :param clip: 裁剪面文件或 WGS84 多边形顶点
+        :param graticule: 经纬网间隔（度）
+        :param scale_bar: 按图内位置计算测地比例尺
+        :param north_arrow: 标注局部真北方向
+        :param avoid_labels: 自动调整点位文字
+        :param inset: 放大范围 lon_range、lat_range 和可选位置 bounds
         :param map_path: (str) 地图库的基础路径
         :param map_tif: (str) 地图 tif 路径或已裁剪的北向上数组
         :param save_path: (str / bool) 图片保存路径，True 使用 self.save_path，False 不保存
         :param lon_range: (tuple) 经度显示范围，格式为 (min_lon, max_lon)，默认为 (73, 135)
         :param lat_range: (tuple) 纬度显示范围，格式为 (min_lat, max_lat)，默认为 (18, 54)
         :param map_width: (float) 地图宽度，高度将根据经纬度计算得到，默认为 18
-        :param color_strength: (float) Natural Earth 底图颜色增强强度，默认为 1.0；数值越大，饱和度和对比度越高、整体颜色越深
+        :param color_strength: (float) Natural Earth 底图颜色增强强度，默认为 1.5；数值越大，饱和度和对比度越高、整体颜色越深
         :param show_china_boundary: (bool) 是否使用黑色边界线显示中国大陆和 Taiwan，默认为 False
         :param show_provinces: (bool) 是否显示中国省级行政区边界，默认为 False
         :param show_coordinates: (bool) 是否显示经纬度刻度、坐标轴标题及外围边框，默认为 False
@@ -52,6 +70,29 @@ class SpatialMaps(PlotBase):
 
         :return: None
         """
+
+        if layers is not None:
+            from .map_render import render
+
+            render(
+                self,
+                layers,
+                map_path,
+                lon_range,
+                lat_range,
+                map_width,
+                target_crs,
+                clip,
+                graticule,
+                scale_bar,
+                north_arrow,
+                avoid_labels,
+                inset,
+                show_coordinates,
+            )
+            self._save(self._directory(save_path), "map.png", 600)
+            self._finish()
+            return
 
         # GIS 依赖仅在绘制地图时加载，不影响普通统计图。
         if show_china_boundary or show_provinces or reinforce_rivers:

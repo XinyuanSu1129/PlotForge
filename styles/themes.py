@@ -26,6 +26,14 @@ def theme(name="thesis", **overrides):
         poster=Style(canvas=Canvas((16, 10), gradient="auto"), font=Type(32, 26, 21, 20, 19)),
         illustration=Style(canvas=Canvas(gradient="clay"), frame=Frame(grid=False)),
         monochrome=options["grayscale"],
+        journal_inward=Style(canvas=Canvas((7, 4.5), gradient=None,
+            palette=("#197b88", "#c15937", "#74619a", "#d49a39")),
+            frame=Frame(direction="in", top=True, right=True, grid=False),
+            font=Type(title=15, label=12, tick=11, note=10, color="#18374b", weight="normal")),
+        journal_outward=Style(canvas=Canvas((7, 4.5), gradient=None,
+            palette=("#197b88", "#c15937", "#74619a", "#d49a39")),
+            frame=Frame(direction="out", top=False, right=False, grid=False),
+            font=Type(title=15, label=12, tick=11, note=10, color="#18374b", weight="normal")),
     )
     if name not in options:
         raise ValueError(f"可用主题 {tuple(options)}")

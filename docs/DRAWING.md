@@ -104,6 +104,8 @@ PNG 可设透明背景。SVG 和 PDF 保留文字或轮廓的矢量性质，贴�
 - dish 使用 center、width、ratio、depth 调整浅皿，colors、count、size 设置颗粒。mineral 用 width、colors、vein 修改断面与脉络。lens 通过 center、radius、source 放置放大窗和连接线。
 - mortar、sieve 以 center 和 scale 定位，pestle 开关研杵，pitch 设置网距。bottle 以底部中心 origin 定位，level 为液位比例，liquid 为液体颜色。brush 以 tip 为旋转中心，angle 设置方向，paint 设置蘸色。
 - node 用 center、label、width、height、face、edge、size、radius 设置流程节点。箭头通过 d.arrow 单独布置。
-- [原矿截面](../examples/drawing/specimen.py)、[研磨分级](../examples/drawing/milling.py)、[富集蓝粉](../examples/drawing/separation.py)、[调胶模拟](../examples/drawing/coating.py) 均为 320 × 230 画布，组合源码见 [panels.py](../drawing/panels.py)。
+- [完整制样流程](../examples/drawing/process.py) 包含原矿、研磨、分离与调胶，组件源码见 [panels.py](../drawing/panels.py)。
+- [探方布点](../examples/drawing/sampling_grid.py) 用同一倍率绘制网格、坐标与比例尺。[地层柱状图](../examples/drawing/stratigraphy.py) 让岩芯和粒度曲线共享向下增加的深度。
+- [反射光路](../examples/drawing/reflectance.py) 用局部坐标绘制入射角。[颗粒分级](../examples/drawing/particle_analysis.py) 从已知模拟椭圆计算等效直径，未对真实照片进行自动识别。
 
 延伸阅读见 [IMAGING](IMAGING.md) 与 [组合示例](RECIPES.md)。

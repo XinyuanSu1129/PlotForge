@@ -16,6 +16,9 @@ class LayoutsSeries(PlotBase):
         left,
         right,
         *,
+        left_kind="bar",
+        line_width=2,
+        marker_size=6,
         left_label="Left",
         right_label="Right",
         right_color="#ae4438",
@@ -26,11 +29,14 @@ class LayoutsSeries(PlotBase):
         save_path=True,
         dpi=600,
     ):
-        """双纵轴柱线图。两组数据共用横坐标，左右单位独立。
+        """双纵轴柱线或双折线图。两组数据共用横坐标，左右单位独立。
 
         参数说明，默认值见签名。
         :param x: 横坐标或网格列坐标，按采样顺序传入
-        :param left: 左轴柱形系列
+        :param left: 左轴系列
+        :param left_kind: 左轴形状，bar 或 line
+        :param line_width: 曲线线宽，pt
+        :param marker_size: 折线标记直径，pt
         :param right: 右轴折线系列
         :param left_label: 左纵轴的量名与单位
         :param right_label: 右纵轴的量名与单位
@@ -48,11 +54,14 @@ class LayoutsSeries(PlotBase):
         ax = fig.add_subplot(projection="rectilinear")
         ax.set(xlabel=self.x_label or "", ylabel=self.y_label or "")
         color = self.color_palette[0]
-        ax.bar(x, left, width=bar_width, color=color, alpha=alpha)
+        if left_kind == "line":
+            ax.plot(x, left, "s-", color=color, alpha=alpha, lw=line_width, ms=marker_size)
+        else:
+            ax.bar(x, left, width=bar_width, color=color, alpha=alpha)
         ax.set_ylabel(left_label)
         other = ax.twinx()
         other._overlay = True
-        other.plot(x, right, "o-", color=right_color, lw=2)
+        other.plot(x, right, "o-", color=right_color, lw=line_width, ms=marker_size)
         other.set_ylabel(right_label)
         other.tick_params(axis="y", labelcolor=right_color)
         if right_limits:

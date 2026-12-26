@@ -22,14 +22,19 @@ y, x = np.mgrid[-2:2:90j, -2:2:90j]
 for i in (0, 1):
     ax = fig.panel(0, i)
     m = ax.imshow(
-        np.exp(-(x**2 + y**2) * (1 + i)), extent=(-2, 2, -2, 2), vmin=0, vmax=1, cmap="Blues", origin="lower"
+        np.exp(-((x - 0.45 * i) ** 2 + (y + 0.4 * i) ** 2) * (1 + i)),
+        extent=(-2, 2, -2, 2),
+        vmin=0,
+        vmax=1,
+        cmap="viridis",
+        origin="lower",
     )
-fig.label_all()
+fig.label_all(color="white", fontsize=11)
 fig.shared_colorbar(m, (15.8, 1.5, 0.27, 6.2), label="Fraction")
 # 独立的坐标轴可自由嵌在另一个面板上，仍保留矢量曲线。
-small = fig.panel(bounds=(11.9, 1.9, 2.8, 1.35))
+small = fig.panel(bounds=(9.1, 1.85, 2.1, 1.15))
 small.plot(x[45], m.get_array()[45], color="#ad5d40")
 small.set(xticks=[], yticks=[])
 
 # PNG 用于图册。如需印刷，可改为 out.with_suffix(".pdf")，位图部分由 dpi 控制。
-print(fig.save(out, dpi=165))
+print(fig.save(out, dpi=230))

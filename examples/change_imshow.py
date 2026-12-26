@@ -12,9 +12,17 @@ import matplotlib.pyplot as plt
 from plotforge import Canvas, Export, Plotter, Style
 
 # 使用单独的底图工具时，明确关闭自动渐变，避免叠色。
-p = Plotter(show=False, style=Style(canvas=Canvas(gradient=None), export=Export(dpi=160, name="change_imshow")))
+p = Plotter(
+    show=False, style=Style(canvas=Canvas(gradient=None), export=Export(dpi=240, name="change_imshow"))
+)
 fig, ax = plt.subplots(figsize=(8, 4))
-ax.plot([0, 1, 2, 3], [2, 5, 4, 7], color="#235587", lw=2)
+import numpy as np
+
+time = np.linspace(0, 8, 240)
+for tau, color in [(1.2, "#b04c32"), (2.8, "#176674"), (5.6, "#434973")]:
+    ax.plot(time, 1 - np.exp(-time / tau), color=color, lw=2.2, label=f"τ = {tau} s")
+ax.set(xlabel="Time (s)", ylabel="Fraction", ylim=(0, 1.05))
+ax.legend(loc="lower right", frameon=False)
 p.change_imshow(
     background_color="Oranges",  # Matplotlib 连续色图名称
     background_transparency=0.17,  # 控制底色与白底的混合比例
@@ -33,6 +41,6 @@ i = 0
 while path.exists():
     i += 1
     path = path.with_name(f"change_imshow_{i}.png")
-fig.savefig(path, dpi=160, bbox_inches="tight")
+fig.savefig(path, dpi=240, bbox_inches="tight")
 plt.close(fig)
 print(path)

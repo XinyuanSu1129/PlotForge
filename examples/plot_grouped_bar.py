@@ -9,24 +9,35 @@ sys.path.insert(0, str(here.parents[1]))
 import matplotlib
 
 matplotlib.use("Agg")
-import numpy as np
-from plotforge import Canvas, Export, Frame, Plotter, Style
+from plotforge import Canvas, Export, Frame, Legend, Plotter, Style, Type
 
 # 1. 生成可复现的演示数据，实际使用时替换这一段即可。
-rng = np.random.default_rng(26)
-labels = ["A", "B", "C", "D", "E"]
+labels = ["东区", "西区", "南区", "北区", "中区"]
 values = [18, 35, 21, 15, 11]
 
-# 2. 渐变从下向上，字体由库统一设置。将 show 改为 True 并改用交互后端即可预览。
+# 2. 调整色序、刻度、网格和文字。色序与输入系列顺序一致。
+palette = ("#225877", "#d06a43", "#239588", "#876297", "#dca138", "#539bba")
 style = Style(
-    canvas=Canvas(gradient="peach"),  # 画布与背景，size 单位为英寸
-    frame=Frame(direction="in"),  # 主次刻度向内
-    export=Export(dpi=160, name=Path(__file__).stem),  # 示例分辨率，印刷可用 600
+    canvas=Canvas(gradient=None, palette=palette),  # 画布与背景，size 单位为英寸
+    frame=Frame(
+        direction="out",
+        top=False,
+        right=False,
+        length=3.5,
+        border=0.8,
+        color="#4a6270",
+        grid_axis="y",
+        grid_color="#7f99a8",
+        grid_alpha=0.24,
+    ),
+    font=Type(title=16, label=14, tick=12, legend=11, weight="normal", color="#193648"),
+    legend=Legend(frame=False, handle=1.6, spacing=0.6),
+    export=Export(dpi=240, name=Path(__file__).stem),  # 示例分辨率，印刷可用 600
 )
 p = Plotter(
     title="分组柱形",  # 数据集名称，供标题与图例引用
-    x_label="组别",  # 横轴名称和单位
-    y_label="数值",  # 纵轴名称和单位
+    x_label="发掘区",  # 横轴名称和单位
+    y_label="日均出土量（件）",  # 纵轴名称和单位
     save_path=here / "images",  # 文件名与脚本一致，遇到重名自动追加编号
     style=style,  # 此实例内各幅图共用的样式
     show=False,  # 无窗口运行，保留最后一张图
@@ -37,6 +48,9 @@ p.plot_grouped_bar(
     values=[values, [25, 18, 14, 17, 15]],  # 观测值或数值矩阵，分组图中每行一个系列
     series=["2024", "2025"],  # 系列名或按名称组织的系列字典
     width=0.7,  # 图元宽度，圆环用半径比例，柱图用分类间距单位
+    # 每个系列对应一行标准误，列顺序与发掘区一致。
+    errors=[[1, 2, 1, 2, 1], [2, 1, 2, 1, 1]],
+    capsize=4,
 )
 # 4. 查看本次实际写入的位置。
 print(p.saved_paths[-1])

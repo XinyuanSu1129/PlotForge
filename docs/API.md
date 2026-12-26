@@ -6,6 +6,18 @@
 4. `describe("line")` 返回完整方法卡。parameters 返回 signature、arguments、options、notes、aliases、style、config。notes 摘取示例参数行注释，options 收录已声明或源码直接读取的附加选项，底层第三方库的透传参数不穷举。defaults 返回真实 Python 默认值，含函数时不可直接转 JSON。
 5. `validate("step", [1,2], [3,5])` 成功返回 True，失败抛出 TypeError 或 ValueError 等异常。检查签名、列引用、常见长度、坐标范围条件和部分样式约束，不执行统计、拟合、文件读取或底层绘图。统计条件、外部资源和第三方透传参数在正式调用时确认。
 
+## 模型自动修复循环
+`pf.diagnose(method, *args, config=..., style=..., **kwargs)` 不创建图、不拟合，返回可 JSON 序列化对象。成功 `ok=True`；失败 `ok=False`，`error` 包含 method / parameter / expected / actual / suggestion / message / error_type。不能可靠定位的底层错误使用 parameter=null，不猜测原因。继续保留 `pf.validate` 的 True / 抛异常接口；结构化异常 ParameterError 和 ParameterTypeError 仍是 ValueError、TypeError 的子类，可调用 as_dict()。
+
+```python
+report = pf.diagnose("polar_heatmap", [[1,2],[3,4]], colorbar_min=99)
+if not report["ok"]:
+    print(report["error"])
+    print(pf.schema("polar_heatmap", compact=True))
+```
+
+遇到尺寸、颜色、图例等展示参数可依建议修正；真实数据缺失、样本配对、科学阈值或概率下溢须先确认研究口径，不可为了绘图成功而静默填充。外部数据案例用 `pf.example_info(name)` 核对 availability 与 resource_env。
+
 ## 调用约定
 
 2.4 新增 `pf.schema(name, compact=True)` 与 `result.check_quality()`，见[参数协议](SCHEMA.md)、[质检指南](QUALITY.md)和[完整工作流示例](../examples/recipes/model_workflow.py)。
@@ -38,3 +50,5 @@ print(r.axes, r.statistics)
 settings 按字段合并并返回不可变 Style。use_style 返回原设置，可在 finally 里恢复。默认 thesis 沿用内刻度、宋体、Times New Roman 与 sage 渐变。publication 的 auto 根据主色选浅色背景，多曲线用低饱和度的冷暖过渡。可用 contrast_gradient("#984938") 直接生成双色序列。颜色选择是启发式的，仍需检查浅色数据的对比度。
 
 plot 默认关闭弹窗并返回 PlotResult。figures 保存多图，figure、axes、编辑和 save 针对最后一幅图。只返回计算结果且无画布时请读取 statistics。原 Plotter 的 legacy 返回协议保留。详见 [兼容入口](CLASSIC.md) 和 [参数表](../PARAMETERS.md)。
+
+期刊白底配色提供 journal_inward（四边框、内刻度）与 journal_outward（外刻度），原有 journal 和其他主题保持不变。

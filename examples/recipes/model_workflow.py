@@ -1,10 +1,13 @@
 """模型完整绘图工作流：查找、参数协议、预检、绘图、验图、修复、导出。"""
+
 from pathlib import Path
 import sys
 import json
+
 here = Path(__file__).resolve().parent
 sys.path.insert(0, str(here.parents[2]))
 import matplotlib
+
 matplotlib.use("Agg")
 import plotforge as pf
 import numpy as np
@@ -15,20 +18,24 @@ name = pf.search("年度变化趋势", variables="QQ")[0]
 contract = pf.schema(name, compact=True)
 print("selected:", name, json.dumps(contract["data_shapes"], ensure_ascii=False))
 x = np.arange(2018, 2025)
-y = [12,18,15,23,27,25,32]
-cfg = pf.settings(preset="publication", canvas={"size":(7,4)},
-                  x={"label":"Year", "step":1}, y={"label":"Count","limits":(0,40)},
-                  frame={"direction":"in","grid":False})
-style = {"line_color":"#487c87", "line_width":2, "marker":"o", "marker_size":5}
-assert pf.validate(name,x,y,config=cfg,style=style)
-r = pf.plot(name,x,y,config=cfg,style=style)
+y = [12, 18, 15, 23, 27, 25, 32]
+cfg = pf.settings(
+    preset="publication",
+    canvas={"size": (7, 4)},
+    x={"label": "Year", "step": 1},
+    y={"label": "Count", "limits": (0, 40)},
+    frame={"direction": "in", "grid": False},
+)
+style = {"line_color": "#487c87", "line_width": 2, "marker": "o", "marker_size": 5}
+assert pf.validate(name, x, y, config=cfg, style=style)
+r = pf.plot(name, x, y, config=cfg, style=style)
 # 故意让两条标注重叠，然后通过质检诊断定位。只移动注释，不改变观测值。
-r.add_text((2021,31),"Synthetic series",name="caption",font_size=12)
-r.add_text((2021,31),"Peak: 32",name="peak",font_size=12)
+r.add_text((2021, 31), "Synthetic series", name="caption", font_size=12)
+r.add_text((2021, 31), "Peak: 32", name="peak", font_size=12)
 first = r.check_quality()
-assert any(i["code"]=="text_overlap" for i in first["issues"])
-r.move("peak",dx=2,dy=5,unit="data")
+assert any(i["code"] == "text_overlap" for i in first["issues"])
+r.move("peak", dx=2, dy=5, unit="data")
 final = r.check_quality()
-print("before:",first["counts"],"after:",final["counts"])
+print("before:", first["counts"], "after:", final["counts"])
 assert final["ok"], final["issues"]
-print(r.save(out,dpi=165))
+print(r.save(out, dpi=230))

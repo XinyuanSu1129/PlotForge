@@ -2,9 +2,13 @@
 
 [打开离线图册](examples/gallery.html) · [按数据选图](examples/README.md) · [参数手册](PARAMETERS.md)
 
+[科研地图与七个可运行示例](docs/MAPS.md) · 在源码根目录安装可选依赖 `python3 -m pip install '.[maps]'`。
+
 ## 2.4.0 快速开始
 
-模型首次使用请读 [AGENTS.md](AGENTS.md)，常用 [统一命名表](docs/PARAMETER_NAMES.md)。2.4 新增所有 85 个数据图/辅助方法的结构化参数协议，以及非破坏式绘图布局质检。
+[期刊图例](docs/JOURNAL.md) 包含回归分析与 SHAP、桑基图与双 Y 轴折线、卡通三元图和研究区概况。
+
+模型首次使用请读 [AGENTS.md](AGENTS.md)，常用 [统一命名表](docs/PARAMETER_NAMES.md)。2.4 新增所有 95 个数据图/辅助方法的结构化参数协议，以及非破坏式绘图布局质检。
 
 在源码父目录直接导入（目录名应为小写 plotforge），或执行 `python3 -m pip install ./plotforge`。GitHub 克隆后也可在项目根目录执行 `python3 -m pip install .`。请准备 Times New Roman 和宋体。普通二维绘图不启动三维后端。
 
@@ -16,7 +20,7 @@ print(pf.schema("line", compact=True)) # JSON 可序列化的单方法协议
 print(pf.example_paths("line"))       # 脚本与效果图
 x, y = [0, 1, 2, 3], [1, 4, 2, 3]
 cfg = pf.settings(preset="publication", x={"label": "Time (s)"}, y={"limits": (0, 5)})
-pf.validate("line", x, y, config=cfg)
+assert pf.diagnose("line", x, y, config=cfg)["ok"]  # 失败可读 error 的参数、实际值、期望与建议
 r = pf.line(x, y, config=cfg, style={"line_color": "#984938", "marker": "o"})
 r.add_circle((1, 4), 9, mode="points", name="peak")
 r.add_text((1, 4), "峰值", offset=(0, 18))
@@ -47,9 +51,9 @@ r.save("figure.pdf")
 |图后编辑、交点、避让|PlotResult、Figure|[编辑与坐标](docs/EDITING.md) · [避让](examples/recipes/scatter_regression.py)|
 |物理排版、共享图例和色标|Layout|[版面参数](docs/LAYOUT.md) · [混排](examples/recipes/mixed_layout.py)|
 |校正照片、记录步骤|Photo|[图像与组合](docs/IMAGING.md) · [原图对照](examples/recipes/image_comparison.py)|
-|论文、海报和说明图组合|23 个组合示例|[按任务找脚本和成图](docs/RECIPES.md) · [草稿对照](examples/recipes/draft_preview.py)|
+|论文、海报和说明图组合|50 个组合示例|[按任务找脚本和成图](docs/RECIPES.md) · [草稿对照](examples/recipes/draft_preview.py)|
 
-可在 [133 项离线图册](examples/gallery.html) 里按用途筛选。从 [精简索引](catalog/index.json) 读取示例路径，从 [详细方法卡](catalog.json) 查看 84 个绘图方法和 1 个背景工具。保留原来的 [Plotter 用法、安装和测试说明](docs/CLASSIC.md)。
+可在 [170 项离线图册](examples/gallery.html) 里按用途筛选。从 [精简索引](catalog/index.json) 读取示例路径，从 [详细方法卡](catalog.json) 查看 94 个绘图与辅助方法和 1 个背景工具。保留原来的 [Plotter 用法、安装和测试说明](docs/CLASSIC.md)。
 
 ## 先确定数据结构
 
@@ -87,4 +91,9 @@ print([(r.method, r.meaning) for r in CATALOG if r.purpose=="拟合"])
 
 ## 维护
 
-图型按用途放在 charts，数据协议在 data，通用样式在 styles，编辑与返回对象在 core，标注在 annotations，布局在 layouts，说明图和照片在 drawing。新增组合示例后，从源码父目录运行 `python3 -m plotforge.catalog.build` 刷新索引和图册，再运行 `python3 -m pytest -q plotforge/tests`。
+图型按用途放在 charts，数据协议在 data，通用样式在 styles，编辑与返回对象在 core，标注在 annotations，布局在 layouts，说明图和照片在 drawing。新增图型或组合示例后，从源码父目录运行 `python3 -m plotforge.catalog.build` 刷新索引和图册，再运行 `python3 -m pytest -q plotforge/tests`。
+
+[25 个期刊图表的 Python 案例对照](docs/JOURNAL_CASES.md) · [网络与矩阵等参数](PARAMETERS.md) · [离线图册](examples/gallery.html)
+
+## 模型友好错误与可复现性
+`pf.diagnose` 可直接读取结构化报错；`pf.validate` 仍保持 True / 抛异常。外部示例先通过 `pf.example_info` 检查资源，避免假设存在私有地图目录。期刊预设 journal_inward 和 journal_outward 保持相同配色、不同刻度风格。详情见 [API](docs/API.md)。

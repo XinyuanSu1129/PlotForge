@@ -110,3 +110,73 @@ class CompositionComparison(PlotBase):
         self._save(save_path, "plot_funnel.png", dpi)
         self._finish()
         return fig
+
+    @drawing
+    def plot_sankey(
+        self, source, target, values, *, gap=0.035, node_width=0.025,
+        alpha=0.48, show_values=True, width_height=(9, 5), save_path=True, dpi=600,
+    ):
+        """双列桑基图。按首次出现排列节点，带宽与流量成正比，颜色跟随来源。
+
+        :param source: 每条流的起点类别
+        :param target: 每条流的终点类别
+        :param values: 与流对应的正权重，相同路径相加
+        :param gap: 节点间距相对于总流量高度的比例
+        :param node_width: 节点宽度相对于流带跨度的比例
+        :param show_values: 在节点旁显示总量
+        """
+        fig, ax = plt.subplots(figsize=width_height, layout="constrained")
+        sankey_on(ax, source, target, values, style=self.style, palette=self.color_palette,
+                  gap=gap, node_width=node_width, alpha=alpha, show_values=show_values)
+        self._save(save_path, "plot_sankey.png", dpi)
+        self._finish()
+        return fig
+
+
+def sankey_on(ax, source, target, values, *, style, palette=None, gap=.035,
+              node_width=.025, alpha=.48, show_values=True):
+    """在组合图已有坐标轴中绘制已校验的流量数据。"""
+    import numpy as np
+
+    left = dict.fromkeys(source, 0.0)
+    right = dict.fromkeys(target, 0.0)
+    flows = {}
+    weights = np.asarray(values, float)
+    for a, b, w in zip(source, target, weights):
+        left[a] += w
+        right[b] += w
+        flows[a, b] = flows.get((a, b), 0) + w
+
+    total = weights.sum()
+    height = 1 + gap * (max(len(left), len(right)) - 1)
+    palette = style.canvas.palette if palette is None else palette
+    cursors = []
+    for side, nodes in enumerate((left, right)):
+        y = (height - 1 - gap * (len(nodes) - 1)) / 2
+        cursor = {}
+        for i, (name, weight) in enumerate(nodes.items()):
+            cursor[name] = y
+            h = weight / total
+            color = palette[i % len(palette)] if not side else style.font.color
+            ax.bar(side, h, bottom=y, width=node_width * (1 if side else -1),
+                   align="edge", color=color)
+            text = f"{name}   {weight:g}" if show_values else str(name)
+            ax.text(side + (1 if side else -1) * (node_width + .025), y + h / 2,
+                    text, ha="left" if side else "right", va="center",
+                    fontsize=style.font.tick, color=style.font.color)
+            y += h + gap
+        cursors.append(cursor)
+    # 两端分别按对侧节点顺序堆叠，平滑插值保持每一条带的厚度。
+    x = np.linspace(0, 1, 200)
+    blend = x * x * (3 - 2 * x)
+    for i, a in enumerate(left):
+        for b in right:
+            if (a, b) not in flows:
+                continue
+            h = flows[a, b] / total
+            y = cursors[0][a] * (1 - blend) + cursors[1][b] * blend
+            ax.fill_between(x, y, y + h, color=palette[i % len(palette)], alpha=alpha, linewidth=0)
+            cursors[0][a] += h
+            cursors[1][b] += h
+    ax.set(xlim=(-node_width, 1 + node_width), ylim=(height + .02, -.02))
+    ax.set_axis_off()

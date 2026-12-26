@@ -16,25 +16,28 @@ from .registry import CATALOG, _recommend
 from dataclasses import asdict
 
 _geometry = {
-    "点": "scatter scatter3d strip scatter_category scatter_mark_index bubble bubble_matrix pca_analysis pca_loadings jointdistribution get_point_normal residuals bland_altman qq ternary",
-    "线": "line area slope regression inset panels dual_axis step stem rolling errorbar mean_ci band stackarea trajectory3d density2d contour ecdf kde distribution ridge radar function roc_curve precision_recall dendrogram_clustering agglomerative_clustering",
-    "面": "area band mean_ci stackarea pie donut funnel radar density2d kde violin raincloud ridge distribution contour hexbin rose map",
-    "柱": "bars grouped_bar stacked_bar histogram waterfall pareto count timeline rose",
-    "矩阵": "heatmap correlation contingency confusion 2d_histogram bubble_matrix",
+    "点": "network manhattan volcano dependence upset shap_summary interaction_matrix map scatter scatter3d strip scatter_category scatter_mark_index bubble bubble_matrix pca_analysis pca_loadings jointdistribution get_point_normal residuals bland_altman qq ternary",
+    "线": "network map line area slope regression inset panels dual_axis step stem rolling errorbar mean_ci band stackarea trajectory3d density2d contour ecdf kde distribution ridge radar function roc_curve precision_recall dendrogram_clustering agglomerative_clustering",
+    "面": "nested_circles polar_heatmap sankey area band mean_ci stackarea pie donut funnel radar density2d kde violin raincloud ridge distribution contour hexbin rose map",
+    "柱": "upset bars grouped_bar stacked_bar histogram waterfall pareto count timeline rose",
+    "矩阵": "network polar_heatmap shap_summary upset interaction_matrix heatmap correlation contingency confusion 2d_histogram bubble_matrix",
     "区间": "errorbar mean_ci band box forest dumbbell lollipop violin raincloud",
     "矢量": "stream quiver",
     "曲面": "surface wireframe",
     "辅助": "change_imshow find_most_color_pixel",
 }
 _extra = {
-    "局部放大": "inset",
+    "局部放大": "inset map",
+    "地图投影": "map",
+    "分级设色": "map",
+    "地理图层": "map",
     "双轴": "dual_axis pareto",
     "分面": "panels",
     "峰值标注": "line scatter",
     "误差棒": "errorbar forest",
     "置信区间": "regression mean_ci",
     "回归": "regression",
-    "色彩映射": "heatmap bubble_matrix contour surface hexbin",
+    "色彩映射": "polar_heatmap shap_summary interaction_matrix dependence map heatmap bubble_matrix contour surface hexbin",
     "堆叠": "stackarea stacked_bar",
     "三维": "scatter3d trajectory3d surface wireframe",
 }
@@ -224,3 +227,15 @@ def example_paths(method):
 
     item = _index()[method if method in _index() else resolve(method)]
     return {k: Path(__file__).resolve().parents[1] / item[k] for k in ("example", "preview")}
+
+
+def example_info(method):
+    """Example metadata including external dependencies and optional preview status."""
+    from ..core.api import resolve
+    name = method if method in _index() else resolve(method)
+    item = _index()[name]
+    paths = example_paths(name)
+    return dict(name=name, availability=item.get("availability", "bundled"),
+                resource_env=item.get("resource_env"), public_alternative=item.get("public_alternative"),
+                note=item.get("note"), example=str(paths["example"]), preview=str(paths["preview"]),
+                preview_available=paths["preview"].is_file())

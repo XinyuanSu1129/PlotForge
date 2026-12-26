@@ -18,9 +18,12 @@ fig = pf.Layout(2, 2, width=242, height=158, gap=5, margin=4, style=pf.theme("jo
 for i, key in enumerate(("publication", "poster", "illustration", "monochrome")):
     s = pf.settings(preset=key, title=key, x=dict(label="Time (s)"), y=dict(label="Signal"))
     chart = pf.line(
-        [0, 1, 2, 3, 4], [1, 2, 5, 4, 3], config=s, style=dict(color=s.canvas.palette[0], linewidth=2, marker="o")
+        range(11),
+        [1, 1.2, 2.5, 5, 7, 6.4, 4, 3.1, 2.6, 2.3, 2.2],
+        config=s,
+        style=dict(color=s.canvas.palette[0], linewidth=2, marker="o"),
     )
-    fig.place(chart, i // 2, i % 2, dpi=110)
+    fig.place(chart, i // 2, i % 2, dpi=210)
 
 # PNG 用于图册。如需印刷，可改为 out.with_suffix(".pdf")，位图部分由 dpi 控制。
-print(fig.save(out, dpi=165))
+print(fig.save(out, dpi=230))

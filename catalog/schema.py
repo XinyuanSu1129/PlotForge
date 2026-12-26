@@ -24,6 +24,16 @@ def _shapes(names, **shapes):
 
 
 _sh = _shapes
+_sh("plot_manhattan", groups="(N,)", positions="(N,)", p_values="(N,)", labels="(N,) or None")
+_sh("plot_polar_heatmap", values="(R,C)", rows="(R,) or None", columns="(C,) or None")
+_sh("plot_nested_circles", groups="(N,)", labels="(N,)", values="(N,)")
+_sh("plot_network", values="(P,P)", labels="(P,) or None", groups="(P,) or None", positions="(P,2) or None")
+_sh("plot_volcano", effect="(N,)", p_values="(N,)", labels="(N,) or None")
+_sh("plot_upset", values="(N,P)", columns="(P,) or None")
+_sh("plot_sankey", source="(N,)", target="(N,)", values="(N,)")
+_sh("plot_dependence", x="(N,)", y="(N,)", color_values="(N,) or None")
+_sh("plot_interaction_matrix", values="(P,P) or (N,P,P)", columns="(P,) or None")
+_sh("plot_shap_summary", features="(N,P)", shap_values="(N,P)", columns="(P,) or None")
 _sh("plot_histogram plot_kde plot_ecdf", values="(N,)", weights="(N,) or None")
 _sh("plot_distribution", data_dic="each DataFrame (N,1) numeric; optional category column removed")
 _sh("plot_qq", data_dic="each DataFrame (N,P); one column selected by column_index")
@@ -66,7 +76,7 @@ _sh("plot_panels", x="(N,)", values="(S,N); row=panel", titles="(S,) or None", e
 _sh("fitting_multiple_functional fitting_multiple_according_model", data_dic="each DataFrame (S,N); row=curve; column=x numeric or specify x_list", x_list="(N,) or None", content_list="(S,) or None")
 _sh("plot_bubble", x="(N,)", y="(N,)", size="(N,)", hue="(N,) or None", labels="(N,) or None")
 _sh("plot_scatter3d", x="(N,)", y="(N,)", z="(N,)", hue="(N,) or None", size="scalar or (N,)")
-_sh("plot_ternary", parts="(N,3); nonnegative, row sum>0", labels="(3,)")
+_sh("plot_ternary", parts="(N,3); nonnegative, row sum>0", labels="(3,)", groups="(N,) or None")
 _sh("plot_trajectory3d", x="(N,)", y="(N,)", z="(N,)")
 _sh("plot_surface plot_contour plot_wireframe", x="(C,) or (R,C)", y="(R,) or (R,C)", z="(R,C); row=y, column=x")
 _sh("plot_quiver plot_stream", x="(C,) or (R,C)", y="(R,) or (R,C)", u="(R,C); row=y, column=x", v="(R,C); row=y, column=x")
@@ -76,7 +86,7 @@ _sh("dendrogram_clustering", data_dic="single DataFrame (N,P); numeric observati
 _sh("agglomerative_clustering", data_dic="single DataFrame (N,2) numeric x/y; category excluded if present")
 _sh("pca_analysis pca_loadings", data_dic="single DataFrame (N,P+1); P>=2 numeric features plus category column")
 _sh("plot_radar", labels="(N,)", series="mapping[series_name, array(N,)]")
-_sh("plot_map", map_tif="(R,C), north-to-south rows | GeoTIFF path | None", lon_range="(2,)", lat_range="(2,)")
+_sh("plot_map", layers="nonempty list[map_layer]; see map_layer", clip="polygon path | GeoDataFrame | (N,2) lon/lat ring", inset="{lon_range, lat_range, bounds?: [left,bottom,width,height] in axes fractions}", map_tif="(R,C), north-to-south rows | GeoTIFF path | None", lon_range="(2,)", lat_range="(2,)")
 _sh("plot_function", function="callable x vector -> y vector", x_range="(2,)")
 _sh("calculate_std", interval_symmetric="(2,)", probability="scalar")
 _sh("calculate_probability", mean="scalar", interval="(2,)", std="scalar")
@@ -97,6 +107,16 @@ def _rules(names, expression, phase="backend"):
         _RULES.setdefault(n, []).append(_rule(expression, phase))
 
 
+_rules("plot_shap_summary", "特征值与同形贡献矩阵", "preflight")
+_rules("plot_interaction_matrix", "非负对称强度矩阵或逐样本对称交互张量", "preflight")
+_rules("plot_dependence", "特征与贡献等长，可按另一特征着色", "preflight")
+_rules("plot_sankey", "起点、终点与正流量等长", "preflight")
+_rules("plot_upset", "每行一个对象，每列一个集合，取值 0 或 1", "preflight")
+_rules("plot_volcano", "有符号效应量与 (0,1] 概率等长", "preflight")
+_rules("plot_network", "对称邻接矩阵，正负权重分色", "preflight")
+_rules("plot_nested_circles", "父类、子项和正值等长", "preflight")
+_rules("plot_polar_heatmap", "每行一圈，每列一个扇区", "preflight")
+_rules("plot_manhattan", "区段、非负位置、概率等长", "preflight")
 _rules("plot_strip", "Use a mapping from group name to one-dimensional numeric observations; group lengths may differ.", "method/backend")
 _rules("plot_dumbbell", "labels, before and after are equally long paired observations.", "preflight")
 _rules("plot_jointdistribution", "Choose two data columns using x_input/y_input; category (when specified) names the grouping column.", "method/backend")
@@ -154,7 +174,7 @@ _rules("dendrogram_clustering agglomerative_clustering", "Use numeric features; 
 _rules("pca_analysis pca_loadings", "Category column required; at least two usable numeric features and observations for PCA(n_components=2). Missing feature values replaced with zero by implementation.", "method/backend")
 _rules("plot_radar", "Indicators should share consistent scale; series lengths match labels.", "scientific/backend")
 _rules("plot_map", "lon_range and lat_range ascending; map_width > 0.", "method")
-_rules("plot_map", "File raster requires rasterio; vector layers need geopandas and the corresponding shapefiles. NumPy raster can work without GIS packages if all vector layers off.", "backend")
+_rules("plot_map", "layers requires maps extra; map_tif ndarray with reinforce_rivers=False needs no GIS. Do not mix layers with legacy basemap flags.", "backend")
 _rules("plot_function", "function and x_range needed; function callable on NumPy vector.", "method/backend")
 _rules("calculate_std", "interval endpoints sum within 0.0001 of zero; probability should satisfy 0 < p < 1 for finite positive normal standard deviation.", "method/scientific")
 _rules("calculate_probability", "Use std > 0 and ordered interval bounds for meaningful normally distributed probability.", "scientific")
@@ -169,6 +189,13 @@ def _unit(names, **pairs):
     for n in names.split():
         _UNITS.setdefault(n, {}).update(pairs)
 
+_unit("plot_upset plot_volcano plot_shap_summary plot_dependence", point_area="pt^2", line_width="pt")
+_unit("plot_interaction_matrix", max_point_area="pt^2")
+_unit("plot_sankey", gap="fraction of total flow height", node_width="fraction of horizontal span")
+_unit("plot_dual_axis", line_width="pt", marker_size="pt")
+_unit("plot_ternary", line_width="pt")
+_unit("plot_manhattan plot_network", point_area="pt^2")
+_unit("plot_polar_heatmap", gap="degree")
 _unit("plot_rose", angles="degree if degrees=True; radian otherwise", gap="fraction of angular bin width")
 _unit("plot_regression", confidence="percent")
 _unit("plot_mean_ci", confidence="fraction")
@@ -191,7 +218,7 @@ _unit("plot_rolling", spread="standard-deviation multiples", window="observation
 _unit("get_peak", x_threshold="sample fraction", y_threshold="relative amplitude fraction")
 _unit("get_plateau", x_threshold="x data units", y_threshold="relative amplitude fraction")
 _unit("find_data_peaks", distance="samples", width="samples", prominence="y data units", height="y data units", threshold="y data units")
-_unit("plot_map", lon_range="degree longitude", lat_range="degree latitude", map_width="inch")
+_unit("plot_map", graticule="degree", lon_range="degree longitude", lat_range="degree latitude", map_width="inch")
 _unit("calculate_std", probability="fraction", interval_symmetric="data units")
 _unit("calculate_probability get_point_normal", mean="data units", std="data units")
 _unit("calculate_probability", interval="data units")
@@ -276,7 +303,7 @@ def _type(key, param, shape):
         return "path | binary IO"
     if key == "map_tif":
         return "numpy.ndarray | path | None"
-    if key in {"groups", "standard_dic"}:
+    if key in {"groups", "standard_dic"} and not (shape and shape.startswith("(")):
         return "mapping"
     if shape and shape.startswith("("):
         return "array-like"
@@ -320,6 +347,8 @@ def _parameter_rule(method, key, default):
     result = []
     if key in {"linewidth", "line_width", "marker_size", "point_size", "markersize"}:
         result.append({"kind": "range", "minimum": 0, "enforced_by": "preflight for numeric values"})
+    if method == "plot_dual_axis" and key == "left_kind":
+        result.append({"kind": "enum", "values": ["bar", "line"], "enforced_by": "preflight"})
     if method == "plot_mean_ci" and key == "confidence":
         result.append({"kind": "range", "exclusiveMinimum": 0, "exclusiveMaximum": 1, "enforced_by": "preflight"})
     if method in {"plot_histogram", "plot_stem"} and key == "orientation":
@@ -393,9 +422,9 @@ def method_protocol(method, func, *, options, example, preview, notes=None):
                 {"parameters":["x","y"],"shape":"two aligned vectors or two named columns when data=DataFrame"},
                 {"parameters":["data_df"],"shape":shapes["data_df"]}
             ])
-    elif method in {"plot_bubble_matrix","plot_ternary"}:
+    elif method in {"plot_bubble_matrix","plot_ternary","plot_upset","plot_interaction_matrix","plot_network","plot_polar_heatmap"}:
         inputs = [
-            {"parameters":["values" if method=="plot_bubble_matrix" else "parts"],"shape":"see data_shapes"},
+            {"parameters":["parts" if method=="plot_ternary" else "values"],"shape":"see data_shapes"},
             {"parameters":["data"],"shape":"DataFrame in matrix form; explicit labels via method parameters"},
         ]
     elif method in {"plot_raincloud","plot_strip"}:
@@ -407,7 +436,18 @@ def method_protocol(method, func, *, options, example, preview, notes=None):
         inputs = [{"parameters":[k for k,p in parameters.items() if p["required"]],"shape":"see data_shapes"}]
     if method == "plot_function":
         inputs = [{"parameters":["function","x_range"],"shape":"callable plus (min,max) numeric range"}]
+    extra = {}
+    if method == "plot_map":
+        from ..charts.spatial.map_inputs import FIELDS
+        inputs = [
+            {"parameters":["layers"],"shape":"nonempty list of layer objects; WGS84 lon_range/lat_range"},
+            {"parameters":["map_tif"],"shape":"north-up array or legacy TIFF"},
+            {"parameters":["map_path"],"shape":"legacy Natural Earth directory"},
+        ]
+        extra = {"map_layer":{"required":["source"],"fields":dict(FIELDS,kind=list(FIELDS["kind"])),
+                 "guide":"docs/MAPS.md","example":"examples/recipes/map_overlay.py"}}
     return {
+        **extra,
         "schema_version": 1,
         "method": method,
         "call": "Plotter.change_imshow(...) on current axes" if method == "change_imshow" else "pf.plot(method, ...)",

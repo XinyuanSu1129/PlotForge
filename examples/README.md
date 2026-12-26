@@ -1,6 +1,6 @@
 # 按数据选择图型
 
-[23 个组合示例](../docs/RECIPES.md) · [模型完整工作流](recipes/model_workflow.py) · [结构化参数协议](../docs/SCHEMA.md) · [自动验图](../docs/QUALITY.md) · [检索与预检](../docs/API.md) · [按名编辑](../docs/EDITING.md) · [毫米排版](../docs/LAYOUT.md) · [照片与纹理](../docs/IMAGING.md)
+[组合示例](../docs/RECIPES.md) · [模型完整工作流](recipes/model_workflow.py) · [结构化参数协议](../docs/SCHEMA.md) · [自动验图](../docs/QUALITY.md) · [检索与预检](../docs/API.md) · [按名编辑](../docs/EDITING.md) · [毫米排版](../docs/LAYOUT.md) · [照片与纹理](../docs/IMAGING.md)
 
 [三维渲染示例索引](../docs/RENDERING.md#示例索引) · [二维壁画](drawing/mural_2d.py) · [三维壁画](rendering/mural_3d.py) · [无标注版本](images/mural_3d_clean.png)
 
@@ -10,6 +10,19 @@
 Q 表示数值，C 表示分类，T 表示时间。+ 表示最后一个 Q 可重复。编码顺序不影响检索。点击名称看示例，点击预览看图。
 
 变量指观测的属性。多次重复、每组样本数量、编号、误差棒的线宽均不增加变量数。估计值与事先算好的误差作为两列输入时分别计数。横坐标与一批重复响应仍按两个变量计。这里只列适用的数据结构，具体传入宽表、向量还是字典见示例。
+
+## 按参数和数据浏览
+
+[25 个期刊案例 Python 对照表](../docs/JOURNAL_CASES.md)
+
+[期刊图例及数据定义](../docs/JOURNAL.md) · [回归拟合](recipes/regression_fit.py) · [双特征交互](recipes/interaction_surface.py) · [桑基与双折线](recipes/sankey_dual.py) · [卡通三元图](recipes/ternary_cartoon.py) · [研究区概况](recipes/map_study_area.py)
+
+在 [离线图册](gallery.html) 输入参数名，展开卡片查看脚本中的关键字。图片、代码和数据均使用相对路径。运行示例时请保留目录结构，重复导出会自动编号。
+
+- [模拟试件强度 CSV](data/strength.csv) 每列是一组独立试件，每组 80 条、单位 MPa。行号不表示配对。比较 [箱线](plot_box.py)、[小提琴](plot_violin.py)、[雨云](plot_raincloud.py)、[条带](plot_strip.py) 和 [山脊](plot_ridge.py) 图。配方 B 混合了两个分布。
+- [分组柱图](plot_grouped_bar.py) 输入标准误矩阵，[显著性比较](recipes/significance.py) 从模拟重复测量值计算标准误和独立样本 Welch 检验。图中统计量仅用于演示。
+- 自由绘图可从 [探方](drawing/sampling_grid.py)、[地层](drawing/stratigraphy.py)、[反射光路](drawing/reflectance.py) 和 [颗粒分级](drawing/particle_analysis.py) 开始。制样各步骤仍可在 [完整流程](drawing/process.py) 中查看。
+- 除标明来源的地图等资料，图册数据和纹理为模拟示例。龟兹地图是本地研究案例，需外置资源；公开包不含本地预览。路径与替代示例见 [地图文档](../docs/MAPS.md)。
 
 ## 无观测列
 
@@ -37,6 +50,13 @@ Q 表示数值，C 表示分类，T 表示时间。+ 表示最后一个 Q 可重
 |CQ|汇总|构成|类别与非负数量|[样本组成](plot_pie.py) [图](images/plot_pie.png)、[样本构成](plot_donut.py) [图](images/plot_donut.png)、[逐级筛选](plot_funnel.py) [图](images/plot_funnel.png)|
 |CQ|有序|变化|有序阶段与增减量|[阶段增减](plot_waterfall.py) [图](images/plot_waterfall.png)|
 |CQ|配对|评价|二分类真实标签与正类得分|[受试者工作特征](plot_roc_curve.py) [图](images/plot_roc_curve.png)、[精确率与召回率](plot_precision_recall.py) [图](images/plot_precision_recall.png)|
+|QQ+|矩阵|解释|特征值与同形贡献矩阵|[SHAP 特征重要性总览图](plot_shap_summary.py) [图](images/plot_shap_summary.png)|
+|QQ+|矩阵|交互|非负对称强度矩阵或逐样本对称交互张量|[交互作用强度气泡图](plot_interaction_matrix.py) [图](images/plot_interaction_matrix.png)|
+|QQ|样本|解释|特征与贡献等长，可按另一特征着色|[单特征依赖图](plot_dependence.py) [图](images/plot_dependence.png)|
+|QQ+|矩阵|交集|每行一个对象，每列一个集合，取值 0 或 1|[UpSet 集合交集图](plot_upset.py) [图](images/plot_upset.png)|
+|QQ|样本|差异|有符号效应量与 (0,1] 概率等长|[差异分析火山图](plot_volcano.py) [图](images/plot_volcano.png)|
+|QQ+|矩阵|比较|每行一圈，每列一个扇区|[极坐标热图](plot_polar_heatmap.py) [图](images/plot_polar_heatmap.png)|
+|QQ+|矩阵|关系|对称邻接矩阵，正负权重分色|[节点链接网络图](plot_network.py) [图](images/plot_network.png)|
 |QQ|样本|关系|同一观测的两个连续指标|[观测散点](plot_scatter.py) [图](images/plot_scatter.png)、[二维频数](plot_2d_histogram.py) [图](images/plot_2d_histogram.png)、[六边形分箱](plot_hexbin.py) [图](images/plot_hexbin.png)、[二维核密度](plot_density2d.py) [图](images/plot_density2d.png)、[线性回归与置信带](plot_regression.py) [图](images/plot_regression.png)|
 |QQ|样本|拟合|数值自变量与响应值|[二次拟合](polynomial_fitting.py) [图](images/polynomial_fitting.png)、[指数衰减拟合](univariate_fitting.py) [图](images/univariate_fitting.png)|
 |QQ|配对|一致性|两种方法对同一样本的测量结果|[配对一致性](plot_bland_altman.py) [图](images/plot_bland_altman.png)|
@@ -55,8 +75,11 @@ Q 表示数值，C 表示分类，T 表示时间。+ 表示最后一个 Q 可重
 |QQQ|区间|不确定性|横坐标、估计值和对称误差|[年度测量与误差](plot_errorbar.py) [图](images/plot_errorbar.png)|
 |TQQ|区间|不确定性|时间、估计值和对称误差|[年度测量与误差](plot_errorbar.py) [图](images/plot_errorbar.png)|
 |CQQ|区间|进度|阶段与数值起止位置|[阶段进度](plot_timeline.py) [图](images/plot_timeline.png)|
+|CQQ|分组|差异|区段、非负位置、概率等长|[曼哈顿图](plot_manhattan.py) [图](images/plot_manhattan.png)|
 |CQQ|配对|比较|类别与成对数值|[两期斜率](plot_slope.py) [图](images/plot_slope.png)、[配对比较](plot_dumbbell.py) [图](images/plot_dumbbell.png)|
 |CQQ|分组|关系|分组标签与两个连续指标|[分类散点](plot_scatter_category.py) [图](images/plot_scatter_category.png)、[样本编号](plot_scatter_mark_index.py) [图](images/plot_scatter_mark_index.png)、[联合分布](plot_jointdistribution.py) [图](images/plot_jointdistribution.png)|
+|CCQ|汇总|构成|起点、终点与正流量等长|[双列桑基图](plot_sankey.py) [图](images/plot_sankey.png)|
+|CCQ|汇总|构成|父类、子项和正值等长|[嵌套圆形图](plot_nested_circles.py) [图](images/plot_nested_circles.png)|
 |CCQ|汇总|比较|两类交叉维度与一个汇总量|[分组柱形](plot_grouped_bar.py) [图](images/plot_grouped_bar.png)、[堆叠柱形](plot_stacked_bar.py) [图](images/plot_stacked_bar.png)、[系列对比](plot_bars.py) [图](images/plot_bars.png)、[五个时段的研究方向](plot_bubble_matrix.py) [图](images/plot_bubble_matrix.png)、[测量矩阵](plot_heatmap.py) [图](images/plot_heatmap.png)|
 |CTQ|汇总|比较|类别、时间与指标值|[五个时段的研究方向](plot_bubble_matrix.py) [图](images/plot_bubble_matrix.png)、[分组柱形](plot_grouped_bar.py) [图](images/plot_grouped_bar.png)、[堆叠柱形](plot_stacked_bar.py) [图](images/plot_stacked_bar.png)、[分组面积](plot_stackarea.py) [图](images/plot_stackarea.png)、[四组测量](plot_panels.py) [图](images/plot_panels.png)|
 |CQQ|重复|拟合|组别、横坐标和重复响应|[分组均值拟合](fitting_multiple_functional_after_fetching.py) [图](images/fitting_multiple_functional_after_fetching.png)|

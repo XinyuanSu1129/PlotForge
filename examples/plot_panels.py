@@ -10,19 +10,31 @@ import matplotlib
 
 matplotlib.use("Agg")
 import numpy as np
-from plotforge import Canvas, Export, Frame, Plotter, Style
+from plotforge import Canvas, Export, Frame, Legend, Plotter, Style, Type
 
 # 1. 生成可复现的演示数据，实际使用时替换这一段即可。
-rng = np.random.default_rng(26)
 x = np.arange(1, 11)
 y = np.array([24, 31, 31, 34, 40, 41, 37, 36, 34, 29])
 values = np.array([y, 50 - y, np.sqrt(y), y * 0.6])
 
-# 2. 渐变从下向上，字体由库统一设置。将 show 改为 True 并改用交互后端即可预览。
+# 2. 调整色序、刻度、网格和文字。色序与输入系列顺序一致。
+palette = ("#225877", "#d06a43", "#239588", "#876297", "#dca138", "#539bba")
 style = Style(
-    canvas=Canvas(gradient="clay"),  # 画布与背景，size 单位为英寸
-    frame=Frame(direction="in"),  # 主次刻度向内
-    export=Export(dpi=160, name=Path(__file__).stem),  # 示例分辨率，印刷可用 600
+    canvas=Canvas(gradient=None, palette=palette),  # 画布与背景，size 单位为英寸
+    frame=Frame(
+        direction="out",
+        top=False,
+        right=False,
+        length=3.5,
+        border=0.8,
+        color="#4a6270",
+        grid_axis="y",
+        grid_color="#7f99a8",
+        grid_alpha=0.24,
+    ),
+    font=Type(title=16, label=14, tick=12, legend=11, weight="normal", color="#193648"),
+    legend=Legend(frame=False, handle=1.6, spacing=0.6),
+    export=Export(dpi=240, name=Path(__file__).stem),  # 示例分辨率，印刷可用 600
 )
 p = Plotter(
     title="四组测量",  # 数据集名称，供标题与图例引用
@@ -39,6 +51,9 @@ p.plot_panels(
     errors=0.04 * values,  # 与数据同形的误差数组
     titles=["A", "B", "C", "D"],  # 各面板标题，按先行后列排列
     columns=2,  # 子图列数或矩阵列标签，曲面图中为列采样上限
+    marker="o",
+    capsize=3,
+    sharex=True,
 )
 # 4. 查看本次实际写入的位置。
 print(p.saved_paths[-1])

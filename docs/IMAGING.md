@@ -2,7 +2,7 @@
 
 ## 照片工作流
 
-Photo(source) 接收路径、Pillow 图像或 uint8 数组。按 EXIF 校正方向，在副本上按顺序操作。每步返回自身，.image 为当前 RGBA 图像，.history 为处理记录。save_history(path) 保存 JSON，已有文件不覆盖。记录用于核查参数，不包含图像或校准依据。
+Photo(source) 接收路径、Pillow 图像或 uint8 数组。按 EXIF 校正方向，在副本上按顺序操作。每步返回自身，.image 为当前 RGBA 图像，.history 为处理记录。save_history(path) 保存 JSON，已有文件不覆盖。记录用于核查参数，不包含图像或校准依据。 示例 image_comparison 的处理记录保存在 examples/data，与 examples/images 中生成图片按同名（含自动编号）对应。
 
 |方法|参数与约定|
 |---|---|

@@ -24,4 +24,4 @@ fig.add_text((0.05, 0.93), "A", coordinates="axes", name="id", fontweight="bold"
 fig.move("id", dx=1, unit="mm")
 
 # PNG 用于图册。如需印刷，可改为 out.with_suffix(".pdf")，位图部分由 dpi 控制。
-print(fig.save(out, dpi=165))
+print(fig.save(out, dpi=230))

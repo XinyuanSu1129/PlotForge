@@ -34,4 +34,4 @@ for i, text in enumerate(("原始方向", "倾斜与旋转", "水平镜像")):
         fig.arrow((255 + i * 290, 162), (335 + i * 290, 162))
 
 # PNG 用于图册。如需印刷，可改为 out.with_suffix(".pdf")，位图部分由 dpi 控制。
-print(fig.save(out, dpi=165))
+print(fig.save(out, dpi=230))

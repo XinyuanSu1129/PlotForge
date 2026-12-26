@@ -27,4 +27,4 @@ labels = [fig.add_text((x[i], y[i]), str(i + 1), fontsize=10, offset=(0, 6)) for
 print(fig.avoid_overlap(labels, avoid_data=True, keep_inside=True, max_iterations=30))
 
 # PNG 用于图册。如需印刷，可改为 out.with_suffix(".pdf")，位图部分由 dpi 控制。
-print(fig.save(out, dpi=165))
+print(fig.save(out, dpi=230))

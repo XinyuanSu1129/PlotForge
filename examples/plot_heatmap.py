@@ -11,22 +11,40 @@ import matplotlib
 matplotlib.use("Agg")
 import numpy as np
 import pandas as pd
-from plotforge import Canvas, Export, Frame, Plotter, Style
+from plotforge import Canvas, Export, Frame, Legend, Plotter, Style, Type
 
 # 1. 生成可复现的演示数据，实际使用时替换这一段即可。
 rng = np.random.default_rng(26)
-df = pd.DataFrame(rng.normal([2, 3, 5, 6, 7, 9], 0.65, (5, 6)), columns=[1, 2, 3, 4, 5, 6])
+# 同一批样品沿深度的含水率（%），行是测点，列是深度。
+depth = np.arange(5, 55, 5)
+water = 4 + 12 * np.exp(-(((depth - np.arange(8)[:, None] * 4 - 8) / 12) ** 2))
+df = pd.DataFrame(
+    water + rng.normal(0, 0.55, water.shape), columns=depth, index=[f"S{i:02}" for i in range(1, 9)]
+)
 
-# 2. 渐变从下向上，字体由库统一设置。将 show 改为 True 并改用交互后端即可预览。
+# 2. 调整色序、刻度、网格和文字。色序与输入系列顺序一致。
+palette = ("#225877", "#d06a43", "#239588", "#876297", "#dca138", "#539bba")
 style = Style(
-    canvas=Canvas(size=(8.5, 5), gradient="clay"),  # 画布与背景，size 单位为英寸
-    frame=Frame(direction="in"),  # 主次刻度向内
-    export=Export(dpi=160, name=Path(__file__).stem),  # 示例分辨率，印刷可用 600
+    canvas=Canvas(size=(8.5, 5), gradient=None, palette=palette),  # 画布与背景，size 单位为英寸
+    frame=Frame(
+        direction="out",
+        top=False,
+        right=False,
+        length=3.5,
+        border=0.8,
+        color="#4a6270",
+        grid_axis="y",
+        grid_color="#7f99a8",
+        grid_alpha=0.24,
+    ),
+    font=Type(title=16, label=14, tick=12, legend=11, weight="normal", color="#193648"),
+    legend=Legend(frame=False, handle=1.6, spacing=0.6),
+    export=Export(dpi=240, name=Path(__file__).stem),  # 示例分辨率，印刷可用 600
 )
 p = Plotter(
     title="测量矩阵",  # 数据集名称，供标题与图例引用
-    x_label="批次",  # 横轴名称和单位
-    y_label="样本",  # 纵轴名称和单位
+    x_label="深度（cm）",  # 横轴名称和单位
+    y_label="测点  /  含水率（%）",  # 纵轴名称和单位
     data_df=df.round(1),  # 单张表格，各列为测量变量
     save_path=here / "images",  # 文件名与脚本一致，遇到重名自动追加编号
     style=style,  # 此实例内各幅图共用的样式

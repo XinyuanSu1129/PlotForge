@@ -1,0 +1,79 @@
+{
+  "states.geojson": {
+    "source": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_1_states_provinces.geojson",
+    "version": "sha256:22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5",
+    "crs": "EPSG:4326",
+    "license": "Public domain • Natural Earth https://www.naturalearthdata.com/about/terms-of-use/",
+    "sha256": "d60e9382c36997ad09bcc7362583ccb0331b8fefd4ef907219a539c3bea04228"
+  },
+  "cities.csv": {
+    "source": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places_simple.geojson",
+    "version": "sha256:fd3fa867a320cbd5c5b6bb5bc550afeec2939fb2cef688e508007282a55ac42f",
+    "crs": "EPSG:4326",
+    "license": "Public domain • Natural Earth https://www.naturalearthdata.com/about/terms-of-use/",
+    "sha256": "8d6d234df3434c0eb2c38a9c46b748ef8692f129cb99f2550d1bd1147c5c156e"
+  },
+  "rivers.geojson": {
+    "source": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_rivers_lake_centerlines.geojson",
+    "version": "sha256:bb854a900ecbd3b408df46d5e16e3e0f974ba55993f9d8b5c26e855273c0905a",
+    "crs": "EPSG:4326",
+    "license": "Public domain • Natural Earth https://www.naturalearthdata.com/about/terms-of-use/",
+    "sha256": "13fdd07daba4eb31ce2ebab9a4378053d9248f5844cbbc2f42de72872367633c"
+  },
+  "lakes.geojson": {
+    "source": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson",
+    "version": "sha256:2d036f53dedec578001c5c30c2959ee7d4eebc1306900fa4367c49929ec8f2d9",
+    "crs": "EPSG:4326",
+    "license": "Public domain • Natural Earth https://www.naturalearthdata.com/about/terms-of-use/",
+    "sha256": "fef133e522f28f1a6e871b333da03312d19940a7cfc48fd736ddd80ba486440c"
+  },
+  "roads.geojson": {
+    "source": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_roads.zip",
+    "version": "sha256:880b235383a1e1ccf33f4ea6f82b6755a2ffbce07e3974e412b43e88fe954ae9",
+    "crs": "EPSG:4326",
+    "license": "Public domain • Natural Earth https://www.naturalearthdata.com/about/terms-of-use/",
+    "sha256": "f15c354f4953a48a0485bb86c4dd4b67712fd536c634a6d32f5acf5089e1c7f2"
+  },
+  "ne_10m_roads.zip": {
+    "source": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_roads.zip",
+    "version": "5.0.0",
+    "crs": "EPSG:4326",
+    "license": "Public domain • Natural Earth https://www.naturalearthdata.com/about/terms-of-use/",
+    "sha256": "880b235383a1e1ccf33f4ea6f82b6755a2ffbce07e3974e412b43e88fe954ae9"
+  },
+  "plates.geojson": {
+    "source": "https://raw.githubusercontent.com/fraxen/tectonicplates/master/GeoJSON/PB2002_boundaries.json",
+    "version": "sha256:42b3e0876a7e40f133e958ba7ab85f8851b5c693a046fbc3b138e7751863d92a",
+    "crs": "EPSG:4326",
+    "license": "ODC-By 1.0 https://opendatacommons.org/licenses/by/1.0/ • Bird 2003 doi:10.1029/2001GC000252, Hugo Ahlenius/Nordpil, csterling",
+    "sha256": "5d6bcbfc3fe8c43235ca09d3eb3dd352f055ee65bd00c04c1eaf34d9e39fff34"
+  },
+  "terrain.tif": {
+    "source": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/6/10/24.png",
+    "version": "sha256:998f368ff48d20cfda14bf2e9eb2754e16cbb695e388fe90e5026ee9d015449c",
+    "crs": "EPSG:3857",
+    "license": "Tilezen / Mapzen terrain • mixed open sources, see https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+    "sha256": "acd7ac310a9d45fd6cb8d097096b3ace299e9bfe91479f9115bdb0a44af75115"
+  },
+  "ne_10m_rivers_lake_centerlines.zip": {
+    "source": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_rivers_lake_centerlines.zip",
+    "version": "5.0.0",
+    "crs": "EPSG:4326",
+    "license": "Public domain • Natural Earth https://www.naturalearthdata.com/about/terms-of-use/",
+    "sha256": "ded71b01870855ccfe19b51f2ec14c9bb48fae23c0e9f3c11974d426433b5c38"
+  },
+  "ne_10m_populated_places_simple.zip": {
+    "source": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_populated_places_simple.zip",
+    "version": "5.1.2",
+    "crs": "EPSG:4326",
+    "license": "Public domain • Natural Earth https://www.naturalearthdata.com/about/terms-of-use/",
+    "sha256": "2963ee08f7743f13f37d5243acd77a2f7a510e26a36c7e04b920f1b381f2b251"
+  },
+  "earthquakes.csv": {
+    "source": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/1.0_month.geojson",
+    "version": "2026-12-26T14:11:45+00:00",
+    "crs": "EPSG:4326",
+    "license": "USGS earthquake feed • US Government public domain, retain network event IDs https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+    "sha256": "ad0cab5c8d65e9b2d2a644e45a051439783f32f4a1d72f8b85453a522173af40"
+  }
+}

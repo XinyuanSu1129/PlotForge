@@ -46,8 +46,8 @@ class CompositionSeries(PlotBase):
             if np.any(a < 0) or np.any(a.sum(axis=0) == 0):
                 raise ValueError("占比要求非负且每列合计大于零")
             a = a / a.sum(axis=0)
-        ax.stackplot(x, a, labels=labels or (), baseline=baseline, alpha=alpha, colors=self.color_palette)
-        if labels:
+        ax.stackplot(x, a, labels=() if labels is None else labels, baseline=baseline, alpha=alpha, colors=self.color_palette)
+        if labels is not None and len(labels):
             ax.legend()
         self._save(save_path, "plot_stackarea.png", dpi)
         self._finish()

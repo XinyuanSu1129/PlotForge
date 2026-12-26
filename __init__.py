@@ -53,9 +53,10 @@ from .layouts import Figure
 from .drawing import Drawing, Layer
 
 __version__ = "2.4.0"
-from .core.api import plot, line, scatter, settings, validate, parameters, defaults, schema
+from .core.api import plot, line, scatter, settings, validate, diagnose, parameters, defaults, schema
 from .core.quality import check_quality
-from .catalog.search import search, example_paths
+from .data.errors import ParameterError, ParameterTypeError
+from .catalog.search import search, example_paths, example_info
 from .styles.themes import use_style, contrast_gradient
 
 from .layouts.grid import Layout
@@ -68,7 +69,7 @@ __all__ = [
     "Maps", "Extras", "Metrics", "CATALOG", "Chart", "recommend", "variables",
     "theme", "LineStyle", "MarkerStyle", "ScatterStyle", "FillStyle", "BarStyle", "ErrorbarStyle",
     "FitStyle", "ColorbarStyle", "PlotResult", "Figure", "Drawing", "Layer", "describe",
-    "plot", "line", "scatter", "settings", "validate", "parameters", "defaults", "schema", "check_quality",
-    "search", "example_paths", "use_style", "contrast_gradient", "Layout", "Photo",
+    "plot", "line", "scatter", "settings", "validate", "diagnose", "ParameterError", "ParameterTypeError", "parameters", "defaults", "schema", "check_quality",
+    "search", "example_paths", "example_info", "use_style", "contrast_gradient", "Layout", "Photo",
 ]
 # fmt: on
