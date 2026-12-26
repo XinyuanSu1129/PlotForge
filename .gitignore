@@ -1,0 +1,19 @@
+# Local metadata and temporary artifacts
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.idea/
+.vscode/
+.venv/
+venv/
+.plotforge_render/
+build/
+dist/
+*.egg-info/
+.env
+.env.*
+*.pem
+*.key

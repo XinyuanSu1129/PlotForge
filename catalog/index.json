@@ -1,0 +1,981 @@
+{
+  "plot_histogram": {
+    "example": "examples/plot_histogram.py",
+    "preview": "examples/images/plot_histogram.png",
+    "title": "频数直方",
+    "synonyms": "直方图",
+    "keywords": "频数直方 Q 样本 / 分布 柱 标注 直方图"
+  },
+  "plot_distribution": {
+    "example": "examples/plot_distribution.py",
+    "preview": "examples/images/plot_distribution.png",
+    "title": "样本分布",
+    "synonyms": "",
+    "keywords": "样本分布 Q 样本 / 分布 线 面 标注 "
+  },
+  "plot_kde": {
+    "example": "examples/plot_kde.py",
+    "preview": "examples/images/plot_kde.png",
+    "title": "核密度估计",
+    "synonyms": "",
+    "keywords": "核密度估计 Q 样本 / 分布 线 面 标注 "
+  },
+  "plot_ecdf": {
+    "example": "examples/plot_ecdf.py",
+    "preview": "examples/images/plot_ecdf.png",
+    "title": "经验累积分布",
+    "synonyms": "累计概率分布 经验累积分布 cumulative probability ECDF",
+    "keywords": "经验累积分布 Q 样本 / 分布 线 标注 累计概率分布 经验累积分布 cumulative probability ECDF"
+  },
+  "plot_qq": {
+    "example": "examples/plot_qq.py",
+    "preview": "examples/images/plot_qq.png",
+    "title": "正态分位比较",
+    "synonyms": "",
+    "keywords": "正态分位比较 Q 样本 / 分布 点 标注 "
+  },
+  "plot_box": {
+    "example": "examples/plot_box.py",
+    "preview": "examples/images/plot_box.png",
+    "title": "分组箱线",
+    "synonyms": "箱线图",
+    "keywords": "分组箱线 Q、CQ 样本 / 分布、分组 / 分布 区间 标注 箱线图"
+  },
+  "plot_violin": {
+    "example": "examples/plot_violin.py",
+    "preview": "examples/images/plot_violin.png",
+    "title": "分组小提琴",
+    "synonyms": "小提琴图",
+    "keywords": "分组小提琴 Q、CQ 样本 / 分布、分组 / 分布 面 区间 标注 小提琴图"
+  },
+  "plot_rose": {
+    "example": "examples/plot_rose.py",
+    "preview": "examples/images/plot_rose.png",
+    "title": "方位分布",
+    "synonyms": "",
+    "keywords": "方位分布 Q 样本 / 方向 面 柱 标注 "
+  },
+  "plot_count": {
+    "example": "examples/plot_count.py",
+    "preview": "examples/images/plot_count.png",
+    "title": "分类频数",
+    "synonyms": "",
+    "keywords": "分类频数 C 样本 / 频数 柱 标注 "
+  },
+  "plot_contingency": {
+    "example": "examples/plot_contingency.py",
+    "preview": "examples/images/plot_contingency.png",
+    "title": "分类列联",
+    "synonyms": "",
+    "keywords": "分类列联 CC 配对 / 频数 矩阵 标注 "
+  },
+  "plot_confusion": {
+    "example": "examples/plot_confusion.py",
+    "preview": "examples/images/plot_confusion.png",
+    "title": "分类结果",
+    "synonyms": "预测分类混淆矩阵 confusion matrix classifier",
+    "keywords": "分类结果 CC 配对 / 评价 矩阵 标注 预测分类混淆矩阵 confusion matrix classifier"
+  },
+  "plot_ridge": {
+    "example": "examples/plot_ridge.py",
+    "preview": "examples/images/plot_ridge.png",
+    "title": "组间密度",
+    "synonyms": "",
+    "keywords": "组间密度 CQ 分组 / 分布 线 面 标注 "
+  },
+  "plot_raincloud": {
+    "example": "examples/plot_raincloud.py",
+    "preview": "examples/images/plot_raincloud.png",
+    "title": "雨云分布",
+    "synonyms": "雨云图 分组测量值的分布 raincloud grouped distribution",
+    "keywords": "雨云分布 CQ 分组 / 分布 面 区间 标注 雨云图 分组测量值的分布 raincloud grouped distribution"
+  },
+  "plot_strip": {
+    "example": "examples/plot_strip.py",
+    "preview": "examples/images/plot_strip.png",
+    "title": "分组散点",
+    "synonyms": "",
+    "keywords": "分组散点 CQ 分组 / 分布 点 标注 "
+  },
+  "plot_bars": {
+    "example": "examples/plot_bars.py",
+    "preview": "examples/images/plot_bars.png",
+    "title": "系列对比",
+    "synonyms": "柱状图",
+    "keywords": "系列对比 CQ、CCQ 汇总 / 比较 柱 标注 柱状图"
+  },
+  "plot_lollipop": {
+    "example": "examples/plot_lollipop.py",
+    "preview": "examples/images/plot_lollipop.png",
+    "title": "分类排序",
+    "synonyms": "",
+    "keywords": "分类排序 CQ 汇总 / 比较 区间 标注 "
+  },
+  "plot_pareto": {
+    "example": "examples/plot_pareto.py",
+    "preview": "examples/images/plot_pareto.png",
+    "title": "帕累托分析",
+    "synonyms": "",
+    "keywords": "帕累托分析 CQ 汇总 / 比较 柱 双轴 标注 "
+  },
+  "plot_pie": {
+    "example": "examples/plot_pie.py",
+    "preview": "examples/images/plot_pie.png",
+    "title": "样本组成",
+    "synonyms": "",
+    "keywords": "样本组成 CQ 汇总 / 构成 面 标注 "
+  },
+  "plot_donut": {
+    "example": "examples/plot_donut.py",
+    "preview": "examples/images/plot_donut.png",
+    "title": "样本构成",
+    "synonyms": "环形图 donut doughnut",
+    "keywords": "样本构成 CQ 汇总 / 构成 面 标注 环形图 donut doughnut"
+  },
+  "plot_funnel": {
+    "example": "examples/plot_funnel.py",
+    "preview": "examples/images/plot_funnel.png",
+    "title": "逐级筛选",
+    "synonyms": "",
+    "keywords": "逐级筛选 CQ 汇总 / 构成 面 标注 "
+  },
+  "plot_waterfall": {
+    "example": "examples/plot_waterfall.py",
+    "preview": "examples/images/plot_waterfall.png",
+    "title": "阶段增减",
+    "synonyms": "瀑布图 waterfall",
+    "keywords": "阶段增减 CQ 有序 / 变化 柱 标注 瀑布图 waterfall"
+  },
+  "plot_roc_curve": {
+    "example": "examples/plot_roc_curve.py",
+    "preview": "examples/images/plot_roc_curve.png",
+    "title": "受试者工作特征",
+    "synonyms": "receiver operating characteristic ROC curve 受试者工作特征",
+    "keywords": "受试者工作特征 CQ 配对 / 评价 线 标注 receiver operating characteristic ROC curve 受试者工作特征"
+  },
+  "plot_precision_recall": {
+    "example": "examples/plot_precision_recall.py",
+    "preview": "examples/images/plot_precision_recall.png",
+    "title": "精确率与召回率",
+    "synonyms": "precision recall PR curve 精确率召回率",
+    "keywords": "精确率与召回率 CQ 配对 / 评价 线 标注 precision recall PR curve 精确率召回率"
+  },
+  "plot_scatter": {
+    "example": "examples/plot_scatter.py",
+    "preview": "examples/images/plot_scatter.png",
+    "title": "观测散点",
+    "synonyms": "散点图",
+    "keywords": "观测散点 QQ、TQ 样本 / 关系、有序 / 趋势 点 峰值标注 标注 散点图"
+  },
+  "plot_2d_histogram": {
+    "example": "examples/plot_2d_histogram.py",
+    "preview": "examples/images/plot_2d_histogram.png",
+    "title": "二维频数",
+    "synonyms": "",
+    "keywords": "二维频数 QQ 样本 / 关系 矩阵 标注 "
+  },
+  "plot_hexbin": {
+    "example": "examples/plot_hexbin.py",
+    "preview": "examples/images/plot_hexbin.png",
+    "title": "六边形分箱",
+    "synonyms": "",
+    "keywords": "六边形分箱 QQ 样本 / 关系 面 色彩映射 标注 "
+  },
+  "plot_density2d": {
+    "example": "examples/plot_density2d.py",
+    "preview": "examples/images/plot_density2d.png",
+    "title": "二维核密度",
+    "synonyms": "二维核密度 2d density KDE",
+    "keywords": "二维核密度 QQ 样本 / 关系 线 面 标注 二维核密度 2d density KDE"
+  },
+  "plot_regression": {
+    "example": "examples/plot_regression.py",
+    "preview": "examples/images/plot_regression.png",
+    "title": "线性回归与置信带",
+    "synonyms": "散点回归拟合 scatter regression linear fitting",
+    "keywords": "线性回归与置信带 QQ 样本 / 关系 线 置信区间 回归 标注 散点回归拟合 scatter regression linear fitting"
+  },
+  "polynomial_fitting": {
+    "example": "examples/polynomial_fitting.py",
+    "preview": "examples/images/polynomial_fitting.png",
+    "title": "二次拟合",
+    "synonyms": "",
+    "keywords": "二次拟合 QQ 样本 / 拟合 线 标注 "
+  },
+  "univariate_fitting": {
+    "example": "examples/univariate_fitting.py",
+    "preview": "examples/images/univariate_fitting.png",
+    "title": "指数衰减拟合",
+    "synonyms": "",
+    "keywords": "指数衰减拟合 QQ 样本 / 拟合 线 标注 "
+  },
+  "plot_bland_altman": {
+    "example": "examples/plot_bland_altman.py",
+    "preview": "examples/images/plot_bland_altman.png",
+    "title": "配对一致性",
+    "synonyms": "配对测量一致性 Bland Altman agreement method comparison",
+    "keywords": "配对一致性 QQ 配对 / 一致性 点 标注 配对测量一致性 Bland Altman agreement method comparison"
+  },
+  "plot_residuals": {
+    "example": "examples/plot_residuals.py",
+    "preview": "examples/images/plot_residuals.png",
+    "title": "预测残差",
+    "synonyms": "",
+    "keywords": "预测残差 QQ 配对 / 评价 点 标注 "
+  },
+  "plot_line": {
+    "example": "examples/plot_line.py",
+    "preview": "examples/images/plot_line.png",
+    "title": "年度变化",
+    "synonyms": "折线图 多组曲线 年度变化趋势 时间序列 line chart trend spectrum 光谱峰值标注",
+    "keywords": "年度变化 QQ、TQ 有序 / 趋势 线 峰值标注 标注 折线图 多组曲线 年度变化趋势 时间序列 line chart trend spectrum 光谱峰值标注"
+  },
+  "plot_step": {
+    "example": "examples/plot_step.py",
+    "preview": "examples/images/plot_step.png",
+    "title": "阶梯响应",
+    "synonyms": "",
+    "keywords": "阶梯响应 QQ、TQ 有序 / 趋势 线 标注 "
+  },
+  "plot_stem": {
+    "example": "examples/plot_stem.py",
+    "preview": "examples/images/plot_stem.png",
+    "title": "离散采样",
+    "synonyms": "",
+    "keywords": "离散采样 QQ 有序 / 趋势 线 标注 "
+  },
+  "plot_rolling": {
+    "example": "examples/plot_rolling.py",
+    "preview": "examples/images/plot_rolling.png",
+    "title": "滚动统计",
+    "synonyms": "",
+    "keywords": "滚动统计 QQ、TQ 有序 / 趋势 线 标注 "
+  },
+  "plot_inset": {
+    "example": "examples/plot_inset.py",
+    "preview": "examples/images/plot_inset.png",
+    "title": "局部放大",
+    "synonyms": "",
+    "keywords": "局部放大 QQ 有序 / 趋势 线 局部放大 标注 "
+  },
+  "plot_area": {
+    "example": "examples/plot_area.py",
+    "preview": "examples/images/plot_area.png",
+    "title": "正负偏差面积",
+    "synonyms": "",
+    "keywords": "正负偏差面积 QQ、TQ 有序 / 趋势 线 面 标注 "
+  },
+  "get_peak": {
+    "example": "examples/get_peak.py",
+    "preview": "examples/images/get_peak.png",
+    "title": "上升段峰值",
+    "synonyms": "",
+    "keywords": "上升段峰值 QQ 有序 / 特征 线 标注 "
+  },
+  "find_data_peaks": {
+    "example": "examples/find_data_peaks.py",
+    "preview": "examples/images/find_data_peaks.png",
+    "title": "显著峰位",
+    "synonyms": "",
+    "keywords": "显著峰位 QQ 有序 / 特征 线 标注 "
+  },
+  "get_plateau": {
+    "example": "examples/get_plateau.py",
+    "preview": "examples/images/get_plateau.png",
+    "title": "稳定区间",
+    "synonyms": "",
+    "keywords": "稳定区间 QQ 有序 / 特征 线 标注 "
+  },
+  "peak_deconvolution": {
+    "example": "examples/peak_deconvolution.py",
+    "preview": "examples/images/peak_deconvolution.png",
+    "title": "双峰分量",
+    "synonyms": "",
+    "keywords": "双峰分量 QQ 有序 / 特征 线 标注 "
+  },
+  "plot_mean_ci": {
+    "example": "examples/plot_mean_ci.py",
+    "preview": "examples/images/plot_mean_ci.png",
+    "title": "重复观测均值与 95% 置信区间",
+    "synonyms": "时间序列均值及误差带 重复测量置信区间 多组曲线置信区间 mean confidence interval replicate",
+    "keywords": "重复观测均值与 95% 置信区间 QQ、TQ 重复 / 不确定性 线 面 区间 置信区间 标注 时间序列均值及误差带 重复测量置信区间 多组曲线置信区间 mean confidence interval replicate"
+  },
+  "fitting_functional_after_fetching": {
+    "example": "examples/fitting_functional_after_fetching.py",
+    "preview": "examples/images/fitting_functional_after_fetching.png",
+    "title": "均值拟合",
+    "synonyms": "",
+    "keywords": "均值拟合 QQ 重复 / 不确定性 线 标注 "
+  },
+  "plot_errorbar": {
+    "example": "examples/plot_errorbar.py",
+    "preview": "examples/images/plot_errorbar.png",
+    "title": "年度测量与误差",
+    "synonyms": "误差棒 error bars asymmetric error",
+    "keywords": "年度测量与误差 QQQ、TQQ 区间 / 不确定性 线 区间 误差棒 标注 误差棒 error bars asymmetric error"
+  },
+  "plot_band": {
+    "example": "examples/plot_band.py",
+    "preview": "examples/images/plot_band.png",
+    "title": "测量上下界",
+    "synonyms": "带误差带的折线图 阴影区间",
+    "keywords": "测量上下界 QQQQ、TQQQ 区间 / 不确定性 线 面 区间 标注 带误差带的折线图 阴影区间"
+  },
+  "plot_forest": {
+    "example": "examples/plot_forest.py",
+    "preview": "examples/images/plot_forest.png",
+    "title": "估计值与区间",
+    "synonyms": "森林图 forest effect size",
+    "keywords": "估计值与区间 CQQQ 区间 / 不确定性 区间 误差棒 标注 森林图 forest effect size"
+  },
+  "plot_timeline": {
+    "example": "examples/plot_timeline.py",
+    "preview": "examples/images/plot_timeline.png",
+    "title": "阶段进度",
+    "synonyms": "",
+    "keywords": "阶段进度 CQQ 区间 / 进度 柱 标注 "
+  },
+  "plot_dumbbell": {
+    "example": "examples/plot_dumbbell.py",
+    "preview": "examples/images/plot_dumbbell.png",
+    "title": "配对比较",
+    "synonyms": "哑铃图 配对比较 dumbbell",
+    "keywords": "配对比较 CQQ 配对 / 比较 区间 标注 哑铃图 配对比较 dumbbell"
+  },
+  "plot_slope": {
+    "example": "examples/plot_slope.py",
+    "preview": "examples/images/plot_slope.png",
+    "title": "两期斜率图",
+    "synonyms": "",
+    "keywords": "两期斜率图 CQQ 配对 / 比较 线 标注 "
+  },
+  "plot_scatter_category": {
+    "example": "examples/plot_scatter_category.py",
+    "preview": "examples/images/plot_scatter_category.png",
+    "title": "分类散点",
+    "synonyms": "",
+    "keywords": "分类散点 CQQ 分组 / 关系 点 标注 "
+  },
+  "plot_scatter_mark_index": {
+    "example": "examples/plot_scatter_mark_index.py",
+    "preview": "examples/images/plot_scatter_mark_index.png",
+    "title": "样本编号",
+    "synonyms": "",
+    "keywords": "样本编号 CQQ 分组 / 关系 点 标注 "
+  },
+  "plot_jointdistribution": {
+    "example": "examples/plot_jointdistribution.py",
+    "preview": "examples/images/plot_jointdistribution.png",
+    "title": "联合分布",
+    "synonyms": "",
+    "keywords": "联合分布 CQQ 分组 / 关系 点 标注 "
+  },
+  "plot_grouped_bar": {
+    "example": "examples/plot_grouped_bar.py",
+    "preview": "examples/images/plot_grouped_bar.png",
+    "title": "分组柱形",
+    "synonyms": "分组柱状图 grouped bar",
+    "keywords": "分组柱形 CCQ、CTQ、CQQ+ 汇总 / 比较 柱 标注 分组柱状图 grouped bar"
+  },
+  "plot_stacked_bar": {
+    "example": "examples/plot_stacked_bar.py",
+    "preview": "examples/images/plot_stacked_bar.png",
+    "title": "堆叠柱形",
+    "synonyms": "堆叠柱状图 stacked bar",
+    "keywords": "堆叠柱形 CCQ、CTQ、CQQ+ 汇总 / 比较 柱 堆叠 标注 堆叠柱状图 stacked bar"
+  },
+  "plot_bubble_matrix": {
+    "example": "examples/plot_bubble_matrix.py",
+    "preview": "examples/images/plot_bubble_matrix.png",
+    "title": "五个时段的研究方向",
+    "synonyms": "气泡矩阵 研究主题年度发文数量 bubble matrix",
+    "keywords": "五个时段的研究方向 CCQ、CTQ 汇总 / 比较 点 矩阵 色彩映射 标注 气泡矩阵 研究主题年度发文数量 bubble matrix"
+  },
+  "plot_heatmap": {
+    "example": "examples/plot_heatmap.py",
+    "preview": "examples/images/plot_heatmap.png",
+    "title": "测量矩阵",
+    "synonyms": "热力图",
+    "keywords": "测量矩阵 CCQ、QQ+ 汇总 / 比较、矩阵 / 相关 矩阵 色彩映射 标注 热力图"
+  },
+  "plot_stackarea": {
+    "example": "examples/plot_stackarea.py",
+    "preview": "examples/images/plot_stackarea.png",
+    "title": "分组面积",
+    "synonyms": "",
+    "keywords": "分组面积 CTQ、QQQ+、TQQ+ 汇总 / 比较、有序 / 趋势 线 面 堆叠 标注 "
+  },
+  "plot_panels": {
+    "example": "examples/plot_panels.py",
+    "preview": "examples/images/plot_panels.png",
+    "title": "四组测量",
+    "synonyms": "",
+    "keywords": "四组测量 CTQ、QQQ+、TQQ+ 汇总 / 比较、有序 / 趋势 线 分面 标注 "
+  },
+  "fitting_multiple_functional_after_fetching": {
+    "example": "examples/fitting_multiple_functional_after_fetching.py",
+    "preview": "examples/images/fitting_multiple_functional_after_fetching.png",
+    "title": "分组均值拟合",
+    "synonyms": "",
+    "keywords": "分组均值拟合 CQQ 重复 / 拟合 线 标注 "
+  },
+  "fitting_multiple_functional": {
+    "example": "examples/fitting_multiple_functional.py",
+    "preview": "examples/images/fitting_multiple_functional.png",
+    "title": "多系列直线拟合",
+    "synonyms": "",
+    "keywords": "多系列直线拟合 CQQ 有序 / 拟合 线 标注 "
+  },
+  "fitting_multiple_according_model": {
+    "example": "examples/fitting_multiple_according_model.py",
+    "preview": "examples/images/fitting_multiple_according_model.png",
+    "title": "多系列回归",
+    "synonyms": "",
+    "keywords": "多系列回归 CQQ 有序 / 拟合 线 标注 "
+  },
+  "plot_bubble": {
+    "example": "examples/plot_bubble.py",
+    "preview": "examples/images/plot_bubble.png",
+    "title": "多变量气泡",
+    "synonyms": "",
+    "keywords": "多变量气泡 QQQ、QQQQ 样本 / 关系 点 标注 "
+  },
+  "plot_scatter3d": {
+    "example": "examples/plot_scatter3d.py",
+    "preview": "examples/images/plot_scatter3d.png",
+    "title": "三维散点",
+    "synonyms": "三维散点 3d scatter",
+    "keywords": "三维散点 QQQ、QQQQ 样本 / 关系 点 三维 标注 三维散点 3d scatter"
+  },
+  "plot_ternary": {
+    "example": "examples/plot_ternary.py",
+    "preview": "examples/images/plot_ternary.png",
+    "title": "三元组成",
+    "synonyms": "三元图 三种成分的比例 三组分 三元相图 ternary composition proportions",
+    "keywords": "三元组成 QQQ 组成 / 构成 点 标注 三元图 三种成分的比例 三组分 三元相图 ternary composition proportions"
+  },
+  "plot_trajectory3d": {
+    "example": "examples/plot_trajectory3d.py",
+    "preview": "examples/images/plot_trajectory3d.png",
+    "title": "螺旋轨迹",
+    "synonyms": "",
+    "keywords": "螺旋轨迹 QQQ 有序 / 轨迹 线 三维 标注 "
+  },
+  "plot_surface": {
+    "example": "examples/plot_surface.py",
+    "preview": "examples/images/plot_surface.png",
+    "title": "三维曲面",
+    "synonyms": "三维曲面 3d surface mesh height",
+    "keywords": "三维曲面 QQQ 网格 / 标量场 曲面 色彩映射 三维 标注 三维曲面 3d surface mesh height"
+  },
+  "plot_contour": {
+    "example": "examples/plot_contour.py",
+    "preview": "examples/images/plot_contour.png",
+    "title": "标量场等值线",
+    "synonyms": "等高线 contour",
+    "keywords": "标量场等值线 QQQ 网格 / 标量场 线 面 色彩映射 标注 等高线 contour"
+  },
+  "plot_wireframe": {
+    "example": "examples/plot_wireframe.py",
+    "preview": "examples/images/plot_wireframe.png",
+    "title": "三维网格",
+    "synonyms": "",
+    "keywords": "三维网格 QQQ 网格 / 标量场 曲面 三维 标注 "
+  },
+  "plot_quiver": {
+    "example": "examples/plot_quiver.py",
+    "preview": "examples/images/plot_quiver.png",
+    "title": "矢量场",
+    "synonyms": "",
+    "keywords": "矢量场 QQQQ 网格 / 向量场 矢量 标注 "
+  },
+  "plot_stream": {
+    "example": "examples/plot_stream.py",
+    "preview": "examples/images/plot_stream.png",
+    "title": "流线场",
+    "synonyms": "",
+    "keywords": "流线场 QQQQ 网格 / 向量场 矢量 标注 "
+  },
+  "plot_dual_axis": {
+    "example": "examples/plot_dual_axis.py",
+    "preview": "examples/images/plot_dual_axis.png",
+    "title": "数量与比率",
+    "synonyms": "",
+    "keywords": "数量与比率 QQQ、TQQ 有序 / 趋势 线 双轴 标注 "
+  },
+  "plot_correlation": {
+    "example": "examples/plot_correlation.py",
+    "preview": "examples/images/plot_correlation.png",
+    "title": "相关矩阵",
+    "synonyms": "相关系数矩阵 相关热图 correlation matrix",
+    "keywords": "相关矩阵 QQ+ 矩阵 / 相关 矩阵 标注 相关系数矩阵 相关热图 correlation matrix"
+  },
+  "dendrogram_clustering": {
+    "example": "examples/dendrogram_clustering.py",
+    "preview": "examples/images/dendrogram_clustering.png",
+    "title": "层次聚类树",
+    "synonyms": "",
+    "keywords": "层次聚类树 QQ+ 矩阵 / 聚类 线 标注 "
+  },
+  "agglomerative_clustering": {
+    "example": "examples/agglomerative_clustering.py",
+    "preview": "examples/images/agglomerative_clustering.png",
+    "title": "凝聚聚类",
+    "synonyms": "",
+    "keywords": "凝聚聚类 QQ+ 矩阵 / 聚类 线 标注 "
+  },
+  "pca_analysis": {
+    "example": "examples/pca_analysis.py",
+    "preview": "examples/images/pca_analysis.png",
+    "title": "主成分得分",
+    "synonyms": "PCA score plot principal component analysis 主成分分析得分图 PCA scores 降维",
+    "keywords": "主成分得分 CQQ+ 矩阵 / 降维 点 标注 PCA score plot principal component analysis 主成分分析得分图 PCA scores 降维"
+  },
+  "pca_loadings": {
+    "example": "examples/pca_loadings.py",
+    "preview": "examples/images/pca_loadings.png",
+    "title": "主成分载荷",
+    "synonyms": "PCA loadings plot 主成分载荷图 loading",
+    "keywords": "主成分载荷 CQQ+ 矩阵 / 降维 点 标注 PCA loadings plot 主成分载荷图 loading"
+  },
+  "plot_radar": {
+    "example": "examples/plot_radar.py",
+    "preview": "examples/images/plot_radar.png",
+    "title": "多指标比较",
+    "synonyms": "",
+    "keywords": "多指标比较 CQQQ+ 矩阵 / 比较 线 面 标注 "
+  },
+  "plot_map": {
+    "example": "examples/plot_map.py",
+    "preview": "examples/images/plot_map.png",
+    "title": "合成地形",
+    "synonyms": "",
+    "keywords": "合成地形 QQQ 空间 / 地图 面 标注 "
+  },
+  "plot_function": {
+    "example": "examples/plot_function.py",
+    "preview": "examples/images/plot_function.png",
+    "title": "阻尼振荡",
+    "synonyms": "",
+    "keywords": "阻尼振荡 - 生成 / 理论 线 标注 "
+  },
+  "calculate_std": {
+    "example": "examples/calculate_std.py",
+    "preview": "examples/images/calculate_std.png",
+    "title": "区间反推标准差",
+    "synonyms": "",
+    "keywords": "区间反推标准差 - 生成 / 理论 线 标注 "
+  },
+  "calculate_probability": {
+    "example": "examples/calculate_probability.py",
+    "preview": "examples/images/calculate_probability.png",
+    "title": "正态区间概率",
+    "synonyms": "",
+    "keywords": "正态区间概率 - 生成 / 理论 线 标注 "
+  },
+  "get_point_normal": {
+    "example": "examples/get_point_normal.py",
+    "preview": "examples/images/get_point_normal.png",
+    "title": "正态抽样",
+    "synonyms": "",
+    "keywords": "正态抽样 - 生成 / 理论 点 标注 "
+  },
+  "find_most_color_pixel": {
+    "example": "examples/find_most_color_pixel.py",
+    "preview": "examples/images/find_most_color_pixel.png",
+    "title": "主色提取",
+    "synonyms": "",
+    "keywords": "主色提取 - 图像 / 辅助 辅助 标注 "
+  },
+  "change_imshow": {
+    "example": "examples/change_imshow.py",
+    "preview": "examples/images/change_imshow.png",
+    "title": "向已有坐标轴添加渐变。新图更推荐统一用 Canvas.gradient。\"\"\"\n\nimport sys\nfrom pathlib import Path\n\nhere = Path(__file__).resolve().parent\nsys.path.insert(0, str(here.parents[1]))\nimport matplotlib\n\nmatplotlib.use(\"Agg\")\nimport matplotlib.pyplot as plt\nfrom plotforge import Canvas, Export, Plotter, Style\n\n# 使用单独的底图工具时，明确关闭自动渐变，避免叠色。\np = Plotter(show=False, style=Style(canvas=Canvas(gradient=None), export=Export(dpi=160, name=\"change_imshow\")))\nfig, ax = plt.subplots(figsize=(8, 4))\nax.plot([0, 1, 2, 3], [2, 5, 4, 7], color=\"#235587\", lw=2)\np.change_imshow(\n    background_color=\"Oranges\",  # Matplotlib 连续色图名称\n    background_transparency=0.17,  # 控制底色与白底的混合比例\n    show_in_one=False,  # 自动沿用当前轴范围，True 时手动给出以下四个边界\n    x_min=None,\n    x_max=None,  # 左、右边界\n    y_min=None,\n    y_max=None,  # 下、上边界\n)\nfrom plotforge.style import decorate\n\ndecorate(fig, p.style, p.family)\npath = here / \"images\" / \"change_imshow.png\"\npath.parent.mkdir(exist_ok=True)\ni = 0\nwhile path.exists():\n    i += 1\n    path = path.with_name(f\"change_imshow_{i}.png\")\nfig.savefig(path, dpi=160, bbox_inches=\"tight\")\nplt.close(fig)\nprint(path)\n",
+    "synonyms": "",
+    "keywords": "向已有坐标轴添加渐变。新图更推荐统一用 Canvas.gradient。\"\"\"\n\nimport sys\nfrom pathlib import Path\n\nhere = Path(__file__).resolve().parent\nsys.path.insert(0, str(here.parents[1]))\nimport matplotlib\n\nmatplotlib.use(\"Agg\")\nimport matplotlib.pyplot as plt\nfrom plotforge import Canvas, Export, Plotter, Style\n\n# 使用单独的底图工具时，明确关闭自动渐变，避免叠色。\np = Plotter(show=False, style=Style(canvas=Canvas(gradient=None), export=Export(dpi=160, name=\"change_imshow\")))\nfig, ax = plt.subplots(figsize=(8, 4))\nax.plot([0, 1, 2, 3], [2, 5, 4, 7], color=\"#235587\", lw=2)\np.change_imshow(\n    background_color=\"Oranges\",  # Matplotlib 连续色图名称\n    background_transparency=0.17,  # 控制底色与白底的混合比例\n    show_in_one=False,  # 自动沿用当前轴范围，True 时手动给出以下四个边界\n    x_min=None,\n    x_max=None,  # 左、右边界\n    y_min=None,\n    y_max=None,  # 下、上边界\n)\nfrom plotforge.style import decorate\n\ndecorate(fig, p.style, p.family)\npath = here / \"images\" / \"change_imshow.png\"\npath.parent.mkdir(exist_ok=True)\ni = 0\nwhile path.exists():\n    i += 1\n    path = path.with_name(f\"change_imshow_{i}.png\")\nfig.savefig(path, dpi=160, bbox_inches=\"tight\")\nplt.close(fig)\nprint(path)\n - 图像 / 辅助 辅助 "
+  },
+  "marks": {
+    "group": "标注",
+    "example": "examples/annotations/marks.py",
+    "preview": "examples/images/marks.png",
+    "title": "自由标注与显著性",
+    "synonyms": "",
+    "keywords": "自由标注与显著性 annotations"
+  },
+  "blocks": {
+    "group": "说明图",
+    "example": "examples/drawing/blocks.py",
+    "preview": "examples/images/blocks.png",
+    "title": "表层状态对照",
+    "synonyms": "",
+    "keywords": "表层状态对照 drawing"
+  },
+  "coating": {
+    "group": "说明图",
+    "example": "examples/drawing/coating.py",
+    "preview": "examples/images/coating.png",
+    "title": "调胶模拟",
+    "synonyms": "",
+    "keywords": "调胶模拟 drawing"
+  },
+  "flow": {
+    "group": "说明图",
+    "example": "examples/drawing/flow.py",
+    "preview": "examples/images/flow.png",
+    "title": "分支流程",
+    "synonyms": "",
+    "keywords": "分支流程 drawing"
+  },
+  "freeform": {
+    "group": "说明图",
+    "example": "examples/drawing/freeform.py",
+    "preview": "examples/images/freeform.png",
+    "title": "自由路径与标注",
+    "synonyms": "",
+    "keywords": "自由路径与标注 drawing"
+  },
+  "image": {
+    "group": "图像",
+    "example": "examples/drawing/image.py",
+    "preview": "examples/images/image.png",
+    "title": "导入、剪裁与四角透视",
+    "synonyms": "",
+    "keywords": "导入、剪裁与四角透视 drawing"
+  },
+  "milling": {
+    "group": "说明图",
+    "example": "examples/drawing/milling.py",
+    "preview": "examples/images/milling.png",
+    "title": "研磨分级",
+    "synonyms": "",
+    "keywords": "研磨分级 drawing"
+  },
+  "mural_2d": {
+    "group": "图像",
+    "example": "examples/drawing/mural_2d.py",
+    "preview": "examples/images/mural_2d.png",
+    "title": "壁画二维投影与局部放大",
+    "synonyms": "",
+    "keywords": "壁画二维投影与局部放大 drawing"
+  },
+  "process": {
+    "group": "说明图",
+    "example": "examples/drawing/process.py",
+    "preview": "examples/images/process.png",
+    "title": "矿物制样流程",
+    "synonyms": "",
+    "keywords": "矿物制样流程 drawing"
+  },
+  "section": {
+    "group": "说明图",
+    "example": "examples/drawing/section.py",
+    "preview": "examples/images/section.png",
+    "title": "保存方式与层次对照",
+    "synonyms": "",
+    "keywords": "保存方式与层次对照 drawing"
+  },
+  "separation": {
+    "group": "说明图",
+    "example": "examples/drawing/separation.py",
+    "preview": "examples/images/separation.png",
+    "title": "富集蓝粉",
+    "synonyms": "",
+    "keywords": "富集蓝粉 drawing"
+  },
+  "specimen": {
+    "group": "说明图",
+    "example": "examples/drawing/specimen.py",
+    "preview": "examples/images/specimen.png",
+    "title": "原矿截面",
+    "synonyms": "",
+    "keywords": "原矿截面 drawing"
+  },
+  "surface_image": {
+    "group": "图像",
+    "example": "examples/drawing/surface_image.py",
+    "preview": "examples/images/surface_image.png",
+    "title": "样块表面贴图与原图定位",
+    "synonyms": "",
+    "keywords": "样块表面贴图与原图定位 drawing"
+  },
+  "axes": {
+    "group": "布局",
+    "example": "examples/layouts/axes.py",
+    "preview": "examples/images/axes.png",
+    "title": "双轴与色标",
+    "synonyms": "",
+    "keywords": "双轴与色标 layouts"
+  },
+  "broken": {
+    "group": "布局",
+    "example": "examples/layouts/broken.py",
+    "preview": "examples/images/broken.png",
+    "title": "断轴与误差棒",
+    "synonyms": "",
+    "keywords": "断轴与误差棒 layouts"
+  },
+  "layers": {
+    "group": "布局",
+    "example": "examples/layouts/layers.py",
+    "preview": "examples/images/layers.png",
+    "title": "拟合与区间叠加",
+    "synonyms": "",
+    "keywords": "拟合与区间叠加 layouts"
+  },
+  "panels": {
+    "group": "布局",
+    "example": "examples/layouts/panels.py",
+    "preview": "examples/images/panels.png",
+    "title": "共享轴与局部放大",
+    "synonyms": "",
+    "keywords": "共享轴与局部放大 layouts"
+  },
+  "broken_axis": {
+    "group": "组合示例",
+    "example": "examples/recipes/broken_axis.py",
+    "preview": "examples/images/broken_axis.png",
+    "title": "断轴与共享横轴",
+    "synonyms": "断轴 断点 折线截断 broken axis",
+    "keywords": "断轴与共享横轴 recipes"
+  },
+  "double_axis": {
+    "group": "组合示例",
+    "example": "examples/recipes/double_axis.py",
+    "preview": "examples/images/double_axis.png",
+    "title": "双纵轴与独立单位",
+    "synonyms": "双纵轴 双Y轴 两种单位 dual y axis twin axis",
+    "keywords": "双纵轴与独立单位 recipes"
+  },
+  "draft_preview": {
+    "group": "说明图",
+    "example": "examples/recipes/draft_preview.py",
+    "preview": "examples/images/draft_preview.png",
+    "title": "草稿、正式输出与平铺纹理",
+    "synonyms": "",
+    "keywords": "草稿、正式输出与平铺纹理 recipes"
+  },
+  "error_band": {
+    "group": "组合示例",
+    "example": "examples/recipes/error_band.py",
+    "preview": "examples/images/error_band.png",
+    "title": "带误差带的多组折线图",
+    "synonyms": "带误差带的多组折线图 多曲线阴影 标准差置信区间 error band",
+    "keywords": "带误差带的多组折线图 recipes"
+  },
+  "experimental_setup": {
+    "group": "说明图",
+    "example": "examples/recipes/experimental_setup.py",
+    "preview": "examples/images/experimental_setup.png",
+    "title": "实验装置组合与引线",
+    "synonyms": "实验装置 实验设备 仪器 schematic apparatus",
+    "keywords": "实验装置组合与引线 recipes"
+  },
+  "exploded_view": {
+    "group": "说明图",
+    "example": "examples/recipes/exploded_view.py",
+    "preview": "examples/images/exploded_view.png",
+    "title": "分层结构爆炸图与尺寸",
+    "synonyms": "",
+    "keywords": "分层结构爆炸图与尺寸 recipes"
+  },
+  "image_comparison": {
+    "group": "图像",
+    "example": "examples/recipes/image_comparison.py",
+    "preview": "examples/images/image_comparison.png",
+    "title": "图像校正、裁剪、蒙版与处理记录",
+    "synonyms": "照片透视校正 原图对照 裁剪 处理记录 perspective correction before after",
+    "keywords": "图像校正、裁剪、蒙版与处理记录 recipes"
+  },
+  "image_magnifier": {
+    "group": "图像",
+    "example": "examples/recipes/image_magnifier.py",
+    "preview": "examples/images/image_magnifier.png",
+    "title": "图像放大镜与像素反查",
+    "synonyms": "照片局部放大窗并连线 放大镜 图像局部 zoom magnifier inset",
+    "keywords": "图像放大镜与像素反查 recipes"
+  },
+  "image_scale_bar": {
+    "group": "图像",
+    "example": "examples/recipes/image_scale_bar.py",
+    "preview": "examples/images/image_scale_bar.png",
+    "title": "图像比例尺与圆形裁剪",
+    "synonyms": "SEM图像比例尺和裁剪 比例尺 scale bar microscopy",
+    "keywords": "图像比例尺与圆形裁剪 recipes"
+  },
+  "layer_structure": {
+    "group": "说明图",
+    "example": "examples/recipes/layer_structure.py",
+    "preview": "examples/images/layer_structure.png",
+    "title": "剖面纹理与材料分层",
+    "synonyms": "材料剖面 层位分层 壁画剖面 layered cross section",
+    "keywords": "剖面纹理与材料分层 recipes"
+  },
+  "local_zoom": {
+    "group": "组合示例",
+    "example": "examples/recipes/local_zoom.py",
+    "preview": "examples/images/local_zoom.png",
+    "title": "局部放大与坐标变换",
+    "synonyms": "曲线局部放大 子图 inset zoom",
+    "keywords": "局部放大与坐标变换 recipes"
+  },
+  "material_section": {
+    "group": "说明图",
+    "example": "examples/recipes/material_section.py",
+    "preview": "examples/images/material_section.png",
+    "title": "二维材质、渐变和表面纹理",
+    "synonyms": "",
+    "keywords": "二维材质、渐变和表面纹理 recipes"
+  },
+  "mixed_layout": {
+    "group": "组合示例",
+    "example": "examples/recipes/mixed_layout.py",
+    "preview": "examples/images/mixed_layout.png",
+    "title": "图片、SVG、三维成图与数据混排",
+    "synonyms": "图片数据图三维图组合 mixed layout",
+    "keywords": "图片、SVG、三维成图与数据混排 recipes"
+  },
+  "model_workflow": {
+    "group": "组合示例",
+    "example": "examples/recipes/model_workflow.py",
+    "preview": "examples/images/model_workflow.png",
+    "title": "模型完整绘图工作流：查找、参数协议、预检、绘图、验图、修复、导出",
+    "synonyms": "",
+    "keywords": "模型完整绘图工作流：查找、参数协议、预检、绘图、验图、修复、导出 recipes"
+  },
+  "multi_panel": {
+    "group": "组合示例",
+    "example": "examples/recipes/multi_panel.py",
+    "preview": "examples/images/multi_panel.png",
+    "title": "毫米网格、跨列与共享图例",
+    "synonyms": "毫米排版 多子图组合 跨列 共享图例 multi panel shared legend",
+    "keywords": "毫米网格、跨列与共享图例 recipes"
+  },
+  "multiple_curves": {
+    "group": "组合示例",
+    "example": "examples/recipes/multiple_curves.py",
+    "preview": "examples/images/multiple_curves.png",
+    "title": "多曲线交点与阈值标注",
+    "synonyms": "两条曲线交叉点与阈值 交点 crossings intersection threshold",
+    "keywords": "多曲线交点与阈值标注 recipes"
+  },
+  "poster_figure": {
+    "group": "组合示例",
+    "example": "examples/recipes/poster_figure.py",
+    "preview": "examples/images/poster_figure.png",
+    "title": "海报与主题对照",
+    "synonyms": "",
+    "keywords": "海报与主题对照 recipes"
+  },
+  "process_diagram": {
+    "group": "说明图",
+    "example": "examples/recipes/process_diagram.py",
+    "preview": "examples/images/process_diagram.png",
+    "title": "流程说明图与等距复制",
+    "synonyms": "流程图 技术路线 流程节点 process flow",
+    "keywords": "流程说明图与等距复制 recipes"
+  },
+  "publication_line": {
+    "group": "组合示例",
+    "example": "examples/recipes/publication_line.py",
+    "preview": "examples/images/publication_line.png",
+    "title": "检索、校验与论文折线图",
+    "synonyms": "",
+    "keywords": "检索、校验与论文折线图 recipes"
+  },
+  "scatter_regression": {
+    "group": "组合示例",
+    "example": "examples/recipes/scatter_regression.py",
+    "preview": "examples/images/scatter_regression.png",
+    "title": "散点回归、拟合方程与文字避让",
+    "synonyms": "",
+    "keywords": "散点回归、拟合方程与文字避让 recipes"
+  },
+  "shared_scale": {
+    "group": "组合示例",
+    "example": "examples/recipes/shared_scale.py",
+    "preview": "examples/images/shared_scale.png",
+    "title": "共享色标与自由嵌套布局",
+    "synonyms": "共享色标 共享颜色条 多子图使用一根颜色条 共用色条 shared colorbar shared scale",
+    "keywords": "共享色标与自由嵌套布局 recipes"
+  },
+  "significance": {
+    "group": "组合示例",
+    "example": "examples/recipes/significance.py",
+    "preview": "examples/images/significance.png",
+    "title": "显著性括号和区间说明",
+    "synonyms": "显著性比较 p值 星号 括号 significance p value",
+    "keywords": "显著性括号和区间说明 recipes"
+  },
+  "surface_texture": {
+    "group": "图像",
+    "example": "examples/recipes/surface_texture.py",
+    "preview": "examples/images/surface_texture.png",
+    "title": "透视贴图、原图定位与表面坐标",
+    "synonyms": "照片贴图 透视四角 图像定位 surface texture",
+    "keywords": "透视贴图、原图定位与表面坐标 recipes"
+  },
+  "coating_3d": {
+    "group": "三维渲染",
+    "example": "examples/rendering/coating_3d.py",
+    "preview": "examples/images/coating_3d.png",
+    "title": "瓶、毛笔与分层样块",
+    "synonyms": "",
+    "keywords": "瓶、毛笔与分层样块 rendering"
+  },
+  "material_3d": {
+    "group": "三维渲染",
+    "example": "examples/rendering/material_3d.py",
+    "preview": "examples/images/material_3d.png",
+    "title": "粗糙度、反射与透射",
+    "synonyms": "",
+    "keywords": "粗糙度、反射与透射 rendering"
+  },
+  "mural_3d": {
+    "group": "三维渲染",
+    "example": "examples/rendering/mural_3d.py",
+    "preview": "examples/images/mural_3d.png",
+    "title": "壁画贴图、原图放大与分层引线",
+    "synonyms": "",
+    "keywords": "壁画贴图、原图放大与分层引线 rendering"
+  },
+  "optics_3d": {
+    "group": "三维渲染",
+    "example": "examples/rendering/optics_3d.py",
+    "preview": "examples/images/optics_3d.png",
+    "title": "透视相机、轮廓与聚光灯",
+    "synonyms": "",
+    "keywords": "透视相机、轮廓与聚光灯 rendering"
+  },
+  "powder_3d": {
+    "group": "三维渲染",
+    "example": "examples/rendering/powder_3d.py",
+    "preview": "examples/images/powder_3d.png",
+    "title": "颗粒与浅皿",
+    "synonyms": "",
+    "keywords": "颗粒与浅皿 rendering"
+  },
+  "solid_3d": {
+    "group": "三维渲染",
+    "example": "examples/rendering/solid_3d.py",
+    "preview": "examples/images/solid_3d.png",
+    "title": "几何体、开孔与尺寸",
+    "synonyms": "",
+    "keywords": "几何体、开孔与尺寸 rendering"
+  },
+  "surface_3d": {
+    "group": "三维渲染",
+    "example": "examples/rendering/surface_3d.py",
+    "preview": "examples/images/surface_3d.png",
+    "title": "网格曲面与自定义面片",
+    "synonyms": "",
+    "keywords": "网格曲面与自定义面片 rendering"
+  },
+  "tools_3d": {
+    "group": "三维渲染",
+    "example": "examples/rendering/tools_3d.py",
+    "preview": "examples/images/tools_3d.png",
+    "title": "研钵、研杵与筛分",
+    "synonyms": "",
+    "keywords": "研钵、研杵与筛分 rendering"
+  }
+}
