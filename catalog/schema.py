@@ -27,10 +27,10 @@ _sh = _shapes
 _sh("plot_manhattan", groups="(N,)", positions="(N,)", p_values="(N,)", labels="(N,) or None")
 _sh("plot_polar_heatmap", values="(R,C)", rows="(R,) or None", columns="(C,) or None")
 _sh("plot_nested_circles", groups="(N,)", labels="(N,)", values="(N,)")
-_sh("plot_network", values="(P,P)", labels="(P,) or None", groups="(P,) or None", positions="(P,2) or None")
+_sh("plot_network", values="(P,P)", labels="(P,) or None", groups="(P,) or None", positions="(P,2) or None", edge_styles="list[{source,target,line_style?,line_color?,line_width?,alpha?}] or None")
 _sh("plot_volcano", effect="(N,)", p_values="(N,)", labels="(N,) or None")
 _sh("plot_upset", values="(N,P)", columns="(P,) or None")
-_sh("plot_sankey", source="(N,)", target="(N,)", values="(N,)")
+_sh("plot_sankey", source="(N,)", target="(N,)", values="(N,)", via="(N,) or (S,N) or None")
 _sh("plot_dependence", x="(N,)", y="(N,)", color_values="(N,) or None")
 _sh("plot_interaction_matrix", values="(P,P) or (N,P,P)", columns="(P,) or None")
 _sh("plot_shap_summary", features="(N,P)", shap_values="(N,P)", columns="(P,) or None")
@@ -110,7 +110,7 @@ def _rules(names, expression, phase="backend"):
 _rules("plot_shap_summary", "特征值与同形贡献矩阵", "preflight")
 _rules("plot_interaction_matrix", "非负对称强度矩阵或逐样本对称交互张量", "preflight")
 _rules("plot_dependence", "特征与贡献等长，可按另一特征着色", "preflight")
-_rules("plot_sankey", "起点、终点与正流量等长", "preflight")
+_rules("plot_sankey", "起点、各中间阶段、终点与正流量等长，每条路径对应一个权重", "preflight")
 _rules("plot_upset", "每行一个对象，每列一个集合，取值 0 或 1", "preflight")
 _rules("plot_volcano", "有符号效应量与 (0,1] 概率等长", "preflight")
 _rules("plot_network", "对称邻接矩阵，正负权重分色", "preflight")
@@ -427,6 +427,12 @@ def method_protocol(method, func, *, options, example, preview, notes=None):
             {"parameters":["parts" if method=="plot_ternary" else "values"],"shape":"see data_shapes"},
             {"parameters":["data"],"shape":"DataFrame in matrix form; explicit labels via method parameters"},
         ]
+    elif method == "plot_sankey":
+        inputs = [
+            {"parameters": ["source", "target", "values"], "shape": "aligned vectors, optional via stages (S,N)"},
+            {"parameters": ["data", "source", "target", "values"],
+             "shape": "named DataFrame columns, optional via column"},
+        ]
     elif method in {"plot_raincloud","plot_strip"}:
         inputs = [
             {"parameters":["groups"],"shape":shapes["groups"]},
@@ -434,6 +440,9 @@ def method_protocol(method, func, *, options, example, preview, notes=None):
         ]
     else:
         inputs = [{"parameters":[k for k,p in parameters.items() if p["required"]],"shape":"see data_shapes"}]
+    if method in ("plot_mosaic",):
+        inputs = [{"parameters":["values"],"shape":shapes["values"]},
+                  {"parameters":["data"],"shape":"DataFrame in matrix form; index and columns are labels"}]
     if method == "plot_function":
         inputs = [{"parameters":["function","x_range"],"shape":"callable plus (min,max) numeric range"}]
     extra = {}
@@ -451,6 +460,10 @@ def method_protocol(method, func, *, options, example, preview, notes=None):
         "schema_version": 1,
         "method": method,
         "call": "Plotter.change_imshow(...) on current axes" if method == "change_imshow" else "pf.plot(method, ...)",
+        "overlay_api": None if method == "change_imshow" else {
+            "keyword": "overlays", "schema": "pf.overlay_schema()", "guide": "docs/OVERLAYS.md",
+            "note": "Optional for methods producing figures; 2D layers, validated at render for panel/coordinate requirements",
+        },
         "example": example,
         "preview": preview,
         "data_shapes": shapes.copy(),
@@ -463,3 +476,10 @@ def method_protocol(method, func, *, options, example, preview, notes=None):
                              if any(p.kind == p.VAR_KEYWORD for p in sig.parameters.values()) else None),
         "notes": "Type reflects a declared annotation, data shape, or default type (not an exhaustive accepted-type list). Required reflects Python signature; input_alternatives describe required data routes. Null unit means not applicable or not established; unverified/conditional defaults are not guessed. Preflight is structural, not proof of statistical suitability.",
     }
+
+# Complete machine-readable array contracts and scientific boundaries for the expansion.
+from .advanced import METHODS as ADVANCED_METHODS
+for _name, _meta in ADVANCED_METHODS.items():
+    SHAPES[_name] = _meta["shapes"].copy()
+    _RULES[_name] = [_rule(expression, phase) for expression, phase in _meta["rules"]]
+    _UNITS[_name] = _meta["units"].copy()

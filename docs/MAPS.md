@@ -4,7 +4,7 @@
 
 ## 从真实样本开始
 
-从源码父目录或已安装环境运行。每个图层可以使用独立文件，`map_path` 是相对路径的基目录。运行完整示例可查看来源注记。
+从源码父目录或已安装环境运行。每个图层可以使用独立文件，`map_path` 是相对路径的基目录。示例将数据来源写入 PNG 的 `Description` 元数据。数据范围、读图说明与署名见下文。
 
 ```python
 import plotforge as pf
@@ -76,3 +76,13 @@ r.save("roads.png")
 
 ## 独立本地研究案例
 [龟兹地图](../examples/recipes/map_kucha.py) 使用外部高精度 DEM、土地覆盖、地质、OSM 图斑及道路等独立资源，不随公开安装包提供原始数据或本地地图预览。设置 `PLOTFORGE_KUCHA_MAPS=/path/to/maps`（目录包含 kucha/ 以及新疆行政区文件）；可设置 `KUCHA_OUT` 另存结果。Doudou 可使用 gitignore 中的 examples/recipes/maps 本地软链接。其他设备缺少资源时，报错将逐项列出所缺文件并建议使用包内可复现的 map_study_area。出版或公开地图前应另外检查地图来源许可与审查要求。
+
+### 龟兹地图读图说明与署名
+
+主图采用 WGS 84 / UTM 44N，地表覆盖反映现代环境。三幅局部图均为北向上，覆盖 650 × 400 米。红线内面积仅对应 OpenStreetMap 标绘的局部图斑，不能作为窟群占地或保护范围。棕线为 10 米等高线，白线为道路。克孜尔世界遗产区为 1,798.48 公顷（UNESCO 1442-025）。森木塞姆石窟分布直径约 800 米，缺少可靠面界，仅标位置。
+
+- 地质与断裂采用 USGS geo3al（1∶500 万）和 CAFD 2023。位置、图斑、道路与区位图来源包括 © OpenStreetMap contributors（ODbL）、Wikidata 和阿里云 DataV。
+- 地表覆盖采用 ESA WorldCover 2021（10 m）。© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.
+- 地形采用 Copernicus DEM GLO-30。Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA, all rights reserved.
+
+脚本在 PNG 的 `Description` 和 PDF 的 `Subject` 中保留来源。转发或排版时若元数据被移除，请在随图说明中保留署名。详细来源见本地资源目录中的 `kucha/SOURCES.md`。

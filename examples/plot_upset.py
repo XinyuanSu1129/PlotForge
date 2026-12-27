@@ -17,6 +17,6 @@ result = pf.plot(
     "upset", values=values, columns=["拉曼", "红外", "XRD", "偏光显微"],
     sort=True, show_values=True, point_area=106, line_width=2.4, bar_width=.63,
     neutral_color="#d5e2e7", figure_size=(8.5, 5.3),
-    config=journal("矿物检出  ·  四种方法的交集", "检出组合（行名旁为检出总数）", "独占组合样品数"),
+    config=journal("矿物检出  ·  四种方法的交集", "检出组合", "独占组合样品数"),
 )
 export(result, __file__)

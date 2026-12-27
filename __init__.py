@@ -31,11 +31,15 @@ from .style import Axis, Canvas, Export, Frame, Legend, Marks, Style, Type
 
 from .charts.trend.area import Area
 from .charts.comparison.slope import Slope
+from .charts.specialized.materials_advanced import MaterialsAdvanced
+from .charts.statistical.advanced import StatisticalAdvanced
+from .charts.spatial.advanced import SpatialAdvanced
 
 
 # fmt: off
 class Plotter(Area, Slope, Series, Comparison, Inference, Fields, Curves, Categories,
-              Distributions, Features, Statistics, Fitting, Maps, Extras, Metrics):
+              Distributions, Features, Statistics, Fitting, Maps, Extras, Metrics,
+              MaterialsAdvanced, StatisticalAdvanced, SpatialAdvanced):
     """统一绘图入口。也可单独使用各图型对应的类。"""
 
 
@@ -55,6 +59,9 @@ from .drawing import Drawing, Layer
 __version__ = "2.4.0"
 from .core.api import plot, line, scatter, settings, validate, diagnose, parameters, defaults, schema
 from .core.quality import check_quality
+from .review import review_image, compare_images
+from .core.overlays import overlay_schema
+from .styles.fonts import families as font_families, font_context, apply_fonts
 from .data.errors import ParameterError, ParameterTypeError
 from .catalog.search import search, example_paths, example_info
 from .styles.themes import use_style, contrast_gradient
@@ -66,10 +73,10 @@ __all__ = [
     "Plotter", "Manager", "Fitter", "Style", "Canvas", "Axis", "Frame",
     "Type", "Legend", "Marks", "Export", "Series", "Comparison", "Inference",
     "Fields", "Curves", "Categories", "Distributions", "Features", "Statistics", "Fitting",
-    "Maps", "Extras", "Metrics", "CATALOG", "Chart", "recommend", "variables",
+    "Maps", "Extras", "Metrics", "MaterialsAdvanced", "StatisticalAdvanced", "SpatialAdvanced", "CATALOG", "Chart", "recommend", "variables",
     "theme", "LineStyle", "MarkerStyle", "ScatterStyle", "FillStyle", "BarStyle", "ErrorbarStyle",
     "FitStyle", "ColorbarStyle", "PlotResult", "Figure", "Drawing", "Layer", "describe",
     "plot", "line", "scatter", "settings", "validate", "diagnose", "ParameterError", "ParameterTypeError", "parameters", "defaults", "schema", "check_quality",
-    "search", "example_paths", "example_info", "use_style", "contrast_gradient", "Layout", "Photo",
+    "search", "example_paths", "example_info", "overlay_schema", "review_image", "compare_images", "font_families", "font_context", "apply_fonts", "use_style", "contrast_gradient", "Layout", "Photo",
 ]
 # fmt: on

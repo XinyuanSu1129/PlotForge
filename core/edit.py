@@ -9,6 +9,7 @@ from ..annotations import Text, Circle, Arrow
 from ..annotations.labels import panels
 from ..annotations.geometry import transform
 from ..styles.config import Canvas, background, families
+from ..styles.fonts import font_context, apply_fonts
 from ..data.naming import keyword_aliases
 
 
@@ -30,7 +31,9 @@ class Editable:
             if out.tight and not getattr(self, "_fixed_size", False):
                 options.update(bbox_inches="tight", pad_inches=out.padding)
             options["transparent"] = out.transparent
-        self.figure.savefig(buf, format="png", dpi=dpi, **options)
+        with font_context(getattr(self.figure, "_plotforge_family", None)):
+            apply_fonts(self.figure)
+            self.figure.savefig(buf, format="png", dpi=dpi, **options)
         with Image.open(buf) as im:
             return im.copy()
 
@@ -109,6 +112,26 @@ class ChartEdit(Editable):
         if hasattr(self, "_prepare"):
             self._prepare()
         return panels(self.figure)[panel] if isinstance(panel, int) else panel
+
+    def add(self, *items, **kwargs):
+        """Lightweight overlays: add("line", x=..., y=...) or add(mark, ...).
+
+        Single string/mapping returns its Artist; legacy mark batches return a list.
+        See pf.overlay_schema() for accepted parameters and coordinate systems.
+        """
+        from .overlays import add_overlay
+        from collections.abc import Mapping
+        if not items:
+            raise TypeError("add 需要 kind 或标注对象；查 pf.overlay_schema()")
+        if isinstance(items[0], str):
+            if len(items) != 1 or "kind" in kwargs:
+                raise TypeError("add(kind, **kwargs) 使用一个图层类型")
+            return add_overlay(self, dict(kind=items[0], **kwargs), path="add")
+        if kwargs:
+            raise TypeError("标注对象或图层字典自身包含参数；或使用 add(kind, **kwargs)")
+        if len(items) == 1 and isinstance(items[0], Mapping):
+            return add_overlay(self, items[0], path="add")
+        return [add_overlay(self, item, path=f"add[{i}]") for i, item in enumerate(items)]
 
     def set_axes(self, panel=0, **kw):
         ax = self._panel(panel)

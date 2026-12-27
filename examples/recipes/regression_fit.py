@@ -49,7 +49,7 @@ def journal(title, xlabel="", ylabel=""):
         title=title + "   /   模拟数据",
         canvas=dict(gradient=None, palette=("#197b88", "#c15937", "#74619a", "#d49a39")),
         x=dict(label=xlabel or None), y=dict(label=ylabel or None),
-        frame=dict(direction="out", top=False, right=False, grid_alpha=.18, grid_axis="y",
+        frame=dict(direction="in", top=True, right=True, grid_alpha=.18, grid_axis="y",
                    border=.75, color="#658493", length=3),
         font=dict(title=15, label=12, tick=11, note=10, color="#18374b", weight="normal"),
         legend=dict(frame=False), export=dict(dpi=300),

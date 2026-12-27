@@ -126,6 +126,18 @@ def columns(name, **values):
                              f"长度 {lengths}", "检查配对关系、筛选掩码或列选择；不要截断或补造观测")
 
 
+def sankey_stages(source, target, via):
+    """每个阶段一列，保留混合类型的类别及原始行顺序。"""
+    if via is None:
+        return source, target
+    middle = np.asarray(via, dtype=object)
+    if (middle.ndim not in (1, 2) or not middle.size
+            or not all(pd.api.types.is_hashable(item) for item in middle.flat)):
+        raise ParameterError("plot_sankey", "via", "(N,) 或 (S,N)", f"shape={middle.shape}",
+                             "单个阶段传一维列，多个阶段按顺序传入等长列")
+    return source, *np.atleast_2d(middle), target
+
+
 def prepare(method, args, kw, style):
     """data=表时仅将数据参数的列名解析为向量。Resolve columns before binding."""
     name = method.__name__
@@ -149,11 +161,17 @@ def prepare(method, args, kw, style):
         kw.update(zip(("x", "y"), args))
         args = ()
     keys = "angles categories first second truth scores changes estimate start end x y z u v values labels lower upper sizes y_true y_pred y_score observed predicted groups xerr yerr before after size samples left right".split()
+    from ..catalog.advanced import METHODS as ADVANCED_METHODS
+    # Only named vector fields are allowed to resolve DataFrame columns.
+    # Matrix, polygon and configuration inputs remain explicit objects.
+    keys.extend(ADVANCED_METHODS.get(name, {}).get("column_fields", ()))
     if name in ("plot_sankey", "plot_volcano", "plot_dependence"):
         keys.extend(["source", "target", "effect", "p_values", "color_values"])
+    if name == "plot_sankey":
+        keys.append("via")
     if name in ("plot_manhattan", "plot_nested_circles"):
         keys.extend(["positions", "p_values"])
-    if name in ("plot_network", "plot_polar_heatmap", "plot_upset", "plot_interaction_matrix") and data is not None:
+    if name in ("plot_network", "plot_polar_heatmap", "plot_upset", "plot_interaction_matrix", "plot_mosaic") and data is not None:
         if args or "values" in kw:
             raise ValueError("请只传入 data 或 values")
         args, data = (data,), None
@@ -204,6 +222,7 @@ def prepare(method, args, kw, style):
     if (
         "x" in bound
         and "y" in bound
+        and name not in ADVANCED_METHODS
         and name
         not in (
             "plot_contour",
@@ -256,6 +275,17 @@ def prepare(method, args, kw, style):
 
         validate_map(bound)
     validate_shapes(name, bound)
+    if name in ADVANCED_METHODS:
+        from importlib import import_module
+        module = import_module(ADVANCED_METHODS[name]["module"], package=__package__)
+        for key in ("line_width", "marker_size", "point_area", "max_point_area", "barb_length"):
+            if key in bound:
+                _finite_scalar(name, key, bound[key], low=0)
+        if "alpha" in bound:
+            _finite_scalar(name, "alpha", bound["alpha"], low=0, high=1)
+        if "point_area" in bound and "max_point_area" in bound and bound["max_point_area"] < bound["point_area"]:
+            raise ParameterError(name, "max_point_area, point_area", "max_point_area >= point_area", repr((bound["max_point_area"], bound["point_area"])), "保持最大标记面积不小于基础面积")
+        module.validate_advanced(name, bound)
     for k in "xyz":
         axis = getattr(style, k)
         if axis.scale == "log" and k in bound and np.any(np.asarray(bound[k]) <= 0):
@@ -325,6 +355,8 @@ def validate_shapes(name, b):
             if b.get("circular") or numeric("positions", b["positions"]).shape != (len(a), 2):
                 raise ValueError("positions 须为 (P,2) 且不能与 circular 同用")
         _finite_scalar(name, "threshold", b.get("threshold", 0), low=0)
+        from .edge_styles import edge_overrides
+        edge_overrides(b["values"], b.get("labels"), b.get("edge_styles"))
     elif name == "plot_polar_heatmap":
         a = numeric("values", b["values"])
         if a.ndim != 2:
@@ -364,7 +396,9 @@ def validate_shapes(name, b):
         if (pos < 0).any():
             raise ParameterError(name, "positions", "非负区段内位置", f"负值位置（从1计）{_examples(pos < 0)}", "核对位置坐标及单位")
     elif name == "plot_sankey":
-        columns(name, source=b["source"], target=b["target"], values=b["values"])
+        stages = sankey_stages(b["source"], b["target"], b.get("via"))
+        middle = {f"via[{i}]": col for i, col in enumerate(stages[1:-1])}
+        columns(name, source=b["source"], **middle, target=b["target"], values=b["values"])
         w = numeric("values", b["values"])
         if (w <= 0).any() or not np.isfinite(w.sum()) or not 0 <= b.get("gap", 0) < 1:
             raise ValueError("values 必须为正且总量有限，gap 应在 [0,1)")

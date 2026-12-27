@@ -4,6 +4,7 @@ from dataclasses import asdict
 import numpy as np
 import matplotlib.pyplot as plt
 from ..styles.config import decorate, families
+from ..styles.fonts import apply_fonts
 from ..styles.themes import FitStyle
 from ..annotations import annotate
 from ..core.result import save
@@ -103,9 +104,6 @@ class Figure(ChartEdit):
     def annotate(self, *marks):
         return annotate(self.figure, *marks)
 
-    def add(self, *marks):
-        return annotate(self.figure, *marks)
-
     def secondary(self, panel=0, *, axis="y"):
         if axis not in ("x", "y"):
             raise ValueError("axis 应为 x 或 y")
@@ -148,6 +146,7 @@ class Figure(ChartEdit):
 
     def _prepare(self):
         decorate(self.figure, self.style, self.family)
+        apply_fonts(self.figure, self.family)
 
     def save(self, path, **kw):
         self._prepare()

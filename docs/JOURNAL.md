@@ -16,11 +16,13 @@
 
 ## 构成、比较与空间
 
-- [双列桑基图](../examples/plot_sankey.py) 使用 source、target 和正流量 values。两端顺序按首次出现，相同路径累加。组合图中先调用 pf.validate 校验流量，再向指定坐标轴绘制。
-- [桑基与双 Y 轴折线](../examples/recipes/sankey_dual.py) 两个面板汇总同一批模拟记录。左轴为件数，右轴为百分数。使用 left_kind="line" 切换双线，默认 "bar" 保持柱线组合。
+- [多阶段桑基图](../examples/plot_sankey.py) 按色层、候选矿物和检测结果展示 184 件模拟样品。每行给出一条完整路径与正权重 `values`，相同路径累加，各列按首次出现排列。流带颜色始终代表起始色层。
+  - 双列图只需 `source`、`target` 和 `values`。示例使用 `data=flows, source="色层", via="候选矿物", target="检测结果", values="样品数"` 增加中间列。
+  - 多个中间阶段按从左到右的顺序传入 `via=[stage1, stage2]`，每个阶段均为与权重等长的序列。不要把相邻阶段的汇总表纵向拼接，否则会重复计算样品。
+- [双 Y 轴图](../examples/plot_dual_axis.py) 默认以柱形和折线分别表示抽检量与合格率。传入 `left_kind="line"` 可切换为双折线。
 - [卡通三元图](../examples/recipes/ternary_cartoon.py) 用 cartoon=True 开启描边与阴影，show_ticks=True 显示百分比。顶点依次为左下、右下、上方，每行独立归一，groups 按首次出现取色。图形样式不移动数据点。
 - [研究区概况](../examples/recipes/map_study_area.py) 采用包内真实区域数据。主图为 UTM 10N，定位图为经纬度坐标。图框经反投影定位，河湖独立着色。地形为区域级 z6 采样，精度不适用于遗址测绘。来源及许可见 [资源清单](../plotforge_maps/manifest.json)。
-- [UpSet 交集](../examples/plot_upset.py) 每行一个对象，列为集合，圆点表示成员。每根柱仅统计完整模式相同的行，全零行也单列。颜色按所含集合数循环，集合总数见行标签。
+- [UpSet 交集](../examples/plot_upset.py) 每行一个对象，列为集合，圆点表示成员。每根柱仅统计完整模式相同的行，全零行也单列。颜色按所含集合数循环，集合总数见行标签，同一对象可以计入多个集合，不能直接相加得到样品数。
 - [火山图](../examples/plot_volcano.py) 使用有符号效应与概率。双侧阈值均含等号，概率须大于零且不超过 1。示例用独立模拟组做 Welch 检验及 BH 校正，绘图函数不自行校正。
 
-除地图外，所有案例使用模拟数据。运行 `pf.schema("shap_summary")` 查询协议，或 `pf.example_paths("sankey_dual")` 找组合脚本。组合示例名不传给 pf.plot。
+除地图外，所有案例使用模拟数据。运行 `pf.schema("shap_summary")` 查询协议，或 `pf.example_paths("interaction_surface")` 找组合脚本。组合示例名不传给 pf.plot。

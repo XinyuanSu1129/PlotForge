@@ -15,9 +15,9 @@ Q 表示数值，C 表示分类，T 表示时间。+ 表示最后一个 Q 可重
 
 [25 个期刊案例 Python 对照表](../docs/JOURNAL_CASES.md)
 
-[期刊图例及数据定义](../docs/JOURNAL.md) · [回归拟合](recipes/regression_fit.py) · [双特征交互](recipes/interaction_surface.py) · [桑基与双折线](recipes/sankey_dual.py) · [卡通三元图](recipes/ternary_cartoon.py) · [研究区概况](recipes/map_study_area.py)
+[期刊图例及数据定义](../docs/JOURNAL.md) · [回归拟合](recipes/regression_fit.py) · [双特征交互](recipes/interaction_surface.py) · [多阶段桑基图](plot_sankey.py) · [双 Y 轴图](plot_dual_axis.py) · [卡通三元图](recipes/ternary_cartoon.py) · [研究区概况](recipes/map_study_area.py)
 
-在 [离线图册](gallery.html) 输入参数名，展开卡片查看脚本中的关键字。图片、代码和数据均使用相对路径。运行示例时请保留目录结构，重复导出会自动编号。
+在 [离线图册](gallery.html) 可按入口和分类筛选。选「pf.plot 方法」找能直接调用的名称，选「示例脚本」找自由绘图、地图或布局代码。输入参数名，展开卡片查看脚本中的关键字。图片、代码和数据均使用相对路径。运行示例时请保留目录结构，重复导出会自动编号。
 
 - [模拟试件强度 CSV](data/strength.csv) 每列是一组独立试件，每组 80 条、单位 MPa。行号不表示配对。比较 [箱线](plot_box.py)、[小提琴](plot_violin.py)、[雨云](plot_raincloud.py)、[条带](plot_strip.py) 和 [山脊](plot_ridge.py) 图。配方 B 混合了两个分布。
 - [分组柱图](plot_grouped_bar.py) 输入标准误矩阵，[显著性比较](recipes/significance.py) 从模拟重复测量值计算标准误和独立样本 Welch 检验。图中统计量仅用于演示。
@@ -78,7 +78,7 @@ Q 表示数值，C 表示分类，T 表示时间。+ 表示最后一个 Q 可重
 |CQQ|分组|差异|区段、非负位置、概率等长|[曼哈顿图](plot_manhattan.py) [图](images/plot_manhattan.png)|
 |CQQ|配对|比较|类别与成对数值|[两期斜率](plot_slope.py) [图](images/plot_slope.png)、[配对比较](plot_dumbbell.py) [图](images/plot_dumbbell.png)|
 |CQQ|分组|关系|分组标签与两个连续指标|[分类散点](plot_scatter_category.py) [图](images/plot_scatter_category.png)、[样本编号](plot_scatter_mark_index.py) [图](images/plot_scatter_mark_index.png)、[联合分布](plot_jointdistribution.py) [图](images/plot_jointdistribution.png)|
-|CCQ|汇总|构成|起点、终点与正流量等长|[双列桑基图](plot_sankey.py) [图](images/plot_sankey.png)|
+|CCQ、CCCQ|汇总|构成|起点、可选中间阶段、终点与正流量等长|[多阶段桑基图](plot_sankey.py) [图](images/plot_sankey.png)|
 |CCQ|汇总|构成|父类、子项和正值等长|[嵌套圆形图](plot_nested_circles.py) [图](images/plot_nested_circles.png)|
 |CCQ|汇总|比较|两类交叉维度与一个汇总量|[分组柱形](plot_grouped_bar.py) [图](images/plot_grouped_bar.png)、[堆叠柱形](plot_stacked_bar.py) [图](images/plot_stacked_bar.png)、[系列对比](plot_bars.py) [图](images/plot_bars.png)、[五个时段的研究方向](plot_bubble_matrix.py) [图](images/plot_bubble_matrix.png)、[测量矩阵](plot_heatmap.py) [图](images/plot_heatmap.png)|
 |CTQ|汇总|比较|类别、时间与指标值|[五个时段的研究方向](plot_bubble_matrix.py) [图](images/plot_bubble_matrix.png)、[分组柱形](plot_grouped_bar.py) [图](images/plot_grouped_bar.png)、[堆叠柱形](plot_stacked_bar.py) [图](images/plot_stacked_bar.png)、[分组面积](plot_stackarea.py) [图](images/plot_stackarea.png)、[四组测量](plot_panels.py) [图](images/plot_panels.png)|
@@ -239,3 +239,46 @@ Q 表示数值，C 表示分类，T 表示时间。+ 表示最后一个 Q 可重
 
 - [偏差面积](plot_area.py)
 - [两期斜率](plot_slope.py)
+
+<!-- BEGIN ADVANCED EXAMPLES -->
+## 科研专项扩展示例
+
+|类型|示例|预览|
+|---|---|---|
+|统计|[泰勒图 · plot_taylor](plot_taylor.py)|[PNG](images/plot_taylor.png)|
+|统计|[概率校准曲线 · plot_calibration](plot_calibration.py)|[PNG](images/plot_calibration.png)|
+|统计|[自相关函数图 · plot_acf](plot_acf.py)|[PNG](images/plot_acf.png)|
+|统计|[Kaplan–Meier 生存曲线 · plot_kaplan_meier](plot_kaplan_meier.py)|[PNG](images/plot_kaplan_meier.png)|
+|统计|[回归影响诊断图 · plot_influence](plot_influence.py)|[PNG](images/plot_influence.png)|
+|统计|[显著性分区漏斗图 · plot_contour_funnel](plot_contour_funnel.py)|[PNG](images/plot_contour_funnel.png)|
+|统计|[函数型箱线图 · plot_functional_boxplot](plot_functional_boxplot.py)|[PNG](images/plot_functional_boxplot.png)|
+|统计|[列联表马赛克图 · plot_mosaic](plot_mosaic.py)|[PNG](images/plot_mosaic.png)|
+|统计|[单样本 SHAP 贡献瀑布图 · plot_shap_waterfall](plot_shap_waterfall.py)|[PNG](images/plot_shap_waterfall.png)|
+|统计|[DET 检测错误权衡曲线 · plot_det](plot_det.py)|[PNG](images/plot_det.png)|
+|空间|[遗址分区采样的欧氏 Voronoi 图 · plot_voronoi](plot_voronoi.py)|[PNG](images/plot_voronoi.png)|
+|空间|[风速等级风玫瑰图 · plot_windrose_speed](plot_windrose_speed.py)|[PNG](images/plot_windrose_speed.png)|
+|空间|[风羽场 · plot_wind_barbs](plot_wind_barbs.py)|[PNG](images/plot_wind_barbs.png)|
+|空间|[气象站填图 · plot_weather_stations](plot_weather_stations.py)|[PNG](images/plot_weather_stations.png)|
+|三维数据图|[多孔材料三维体素（示意掩码，不是显微 CT 实测或形貌重建） · plot_voxels](plot_voxels.py)|[PNG](images/plot_voxels.png)|
+|三维数据图|[不规则采样三角曲面 · plot_trisurface](plot_trisurface.py)|[PNG](images/plot_trisurface.png)|
+|专项分析|[颜料 xy 色度位置比较（合成示例），底图取自 CIE 标准色度轨迹 · plot_chromaticity](plot_chromaticity.py)|[PNG](images/plot_chromaticity.png)|
+|专项分析|[Harris 地层关系：年轻地层在上、早期地层在下 · plot_harris](plot_harris.py)|[PNG](images/plot_harris.png)|
+|专项分析|[同一单位下，矿源参照和模拟样品的元素相对浓度曲线 · plot_geochemical_spider](plot_geochemical_spider.py)|[PNG](images/plot_geochemical_spider.png)|
+|专项分析|[TAS 风格通用分区图 · plot_classification](plot_classification.py)|[PNG](images/plot_classification.png)|
+|专项分析|[下半球等面积极点密度，演示模拟构造面产状的双峰方向 · plot_stereonet](plot_stereonet.py)|[PNG](images/plot_stereonet.png)|
+|专项分析|[外部定义晶向色键渲染示例：演示三角网与逐面颜色输入，非标准晶体 IPF 色键 · plot_ipf_key](plot_ipf_key.py)|[PNG](images/plot_ipf_key.png)|
+|专项分析|[岩盐型理想结构示意：显式晶胞基矢、分数坐标与球面半径，非实测结构参数 · plot_crystal_cell](plot_crystal_cell.py)|[PNG](images/plot_crystal_cell.png)|
+|专项分析|[外部网格可视化：基底上的模拟八边形晶体，不作 Wulff 平衡形貌计算 · plot_crystal_morphology](plot_crystal_morphology.py)|[PNG](images/plot_crystal_morphology.png)|
+|专项分析|[阻抗谱 Nyquist 示例：合成 RC 响应和理想参考曲线，明确 -Im(Z) 轴 · plot_nyquist](plot_nyquist.py)|[PNG](images/plot_nyquist.png)|
+|说明图|[命名锚点与随动连接：移动节点后连接自动更新 · anchor_connections](drawing/anchor_connections.py)|[PNG](images/anchor_connections.png)|
+|说明图|[半径与直径标注 · radial_dimensions](drawing/radial_dimensions.py)|[PNG](images/radial_dimensions.png)|
+|说明图|[薄凸透镜两条近轴主光线，给定参数精确按薄透镜公式求像 · thin_lens](drawing/thin_lens.py)|[PNG](images/thin_lens.png)|
+|说明图|[自动DAG分层与节点分组 · dag_layout](drawing/dag_layout.py)|[PNG](images/dag_layout.png)|
+|说明图|[合成数字时序：时钟、使能、总线、未知/高阻状态 · digital_timing](drawing/digital_timing.py)|[PNG](images/digital_timing.png)|
+|说明图|[RC低通测量概念电路：符号及命名端口，非电路仿真 · analog_circuit](drawing/analog_circuit.py)|[PNG](images/analog_circuit.png)|
+|说明图|[AND、NOT、OR 组合信号示意 · logic_gates](drawing/logic_gates.py)|[PNG](images/logic_gates.png)|
+<!-- END ADVANCED EXAMPLES -->
+
+轻量叠图：[曲线与插图](recipes/lightweight_overlays.py)、[图像与标注](recipes/overlay_image_marks.py)、[逐边样式](recipes/network_edge_styles.py)。
+
+字体与化学式混排：[font_typography](recipes/font_typography.py)。

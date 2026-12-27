@@ -1,6 +1,6 @@
 # 主题和图层
 
-theme(name, **overrides) 返回新的 Style，按组替换。默认 thesis 延用原有渐变和向内刻度。不同期刊请按具体要求设置尺寸。英文字体 Times New Roman，中文用宋体，SVG 将文字转为轮廓，避免跨设备替换字体。
+theme(name, **overrides) 返回新的 Style，按组替换。默认 thesis 延用原有渐变、四边框和向内刻度；标准直角坐标示例使用此风格或 journal_inward。需要外刻度的期刊可显式选择 journal_outward。极坐标、三维、地图、断轴接缝及无坐标说明图按图型保留专用结构。不同期刊请按具体要求设置尺寸。英文字体 Times New Roman，中文用宋体，SVG 将文字转为轮廓，避免跨设备替换字体。
 
 |name|用途|
 |---|---|
@@ -35,6 +35,29 @@ theme(name, **overrides) 返回新的 Style，按组替换。默认 thesis 延�
 |add_hline、add_vline|常量参考线，传 y 或 x|
 |add_circle、add_text|快捷标注，参数见标注手册|
 
-[组合图层](../examples/layouts/layers.py) · [双轴色标](../examples/layouts/axes.py) · [局部放大](../examples/layouts/panels.py) · [断轴](../examples/layouts/broken.py)
+[组合图层](../examples/layouts/layers.py) · [连续色标](../examples/layouts/axes.py) · [双纵轴](../examples/plot_dual_axis.py) · [局部放大](../examples/layouts/panels.py) · [断轴](../examples/layouts/broken.py)
+
+共用横轴、左右单位不同可用 `pf.plot("dual_axis", x, left, right, left_kind="line", right_limits=(0, 100))`。左轴默认柱形，右轴为折线。断轴示例的两个区间共用横轴和相同的误差棒数据。
 
 延伸阅读见 [LAYOUT](LAYOUT.md) 与 [组合示例](RECIPES.md)。
+
+## 字体规范（所有绘图入口默认）
+
+- 中文使用宋体（SimSun / Songti SC），英文、数字、希腊字母及数学式使用 Times New Roman；保留原字号、字重、旋转和颜色。不依赖操作系统默认无衬线字体。缺少指定字体时明确报错，而不是悄悄换成其他字族。
+- macOS Songti.ttc 常规与粗体使用系统字库中的真实字面，而不是误用第一张 Black 字面；仅在 Matplotlib 本地缓存注册需要的字面，不随包分发字体。可用 pf.font_families() 查询实际家族。
+- 化学式 Unicode 上下标如 Pb₃O₄、Cu²⁺ 由真实 Times New Roman 字形缩小并基线移位；同一标签可混排中文，不要求手写 LaTeX。现有数学公式使用 Times New Roman mathtext；中文建议放在数学定界符之外。原始标签字符串与数据不改。
+- PlotResult、Figure、Layout、Drawing、三维 Render、标注、图例、色条、插图与导出统一使用这一规范。在原图绘完后添加原生 Matplotlib Text 也会在 PlotForge 的 preview/save 中重新施加字体规范。已有图片内的像素文字不会被修改。
+- 对完全自定义的 Matplotlib 组合图，使用同一入口，避免直接设置其他字体族：
+
+~~~python
+import plotforge as pf
+import matplotlib.pyplot as plt
+
+with pf.font_context():
+    fig, ax = plt.subplots()
+    ax.text(.5, .5, "中文 Pb₃O₄ / Cu²⁺", ha="center")
+    pf.apply_fonts(fig)
+    fig.savefig("mixed.pdf")
+~~~
+
+[中英混排与公式示例](../examples/recipes/font_typography.py)。PDF 内嵌字体，SVG 默认文字转路径，因此跨电脑打开不依赖目标电脑同名字体。

@@ -54,15 +54,8 @@ cfg = pf.settings(
 )
 pf.validate("map", config=cfg, **options)
 result = pf.plot("map", config=cfg, **options)
-result.axes[0].text(
-    0.5,
-    -0.045,
-    "USGS monthly feed   |   26 Nov – 26 Dec 2026 UTC • complete cells only",
-    ha="center",
-    transform=result.axes[0].transAxes,
-    fontsize=9,
-    color="#425367",
-)
+credits = "USGS monthly feed   |   26 Nov – 26 Dec 2026 UTC • complete cells only"
 print(result.check_quality()["issues"])
-print(result.save(here.parent / "images" / (Path(__file__).stem + ".png")))
+path = here.parent / "images" / (Path(__file__).stem + ".png")
+print(result.save(path, metadata={"Description": credits}))
 folder.cleanup()

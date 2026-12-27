@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 
 from ..styles.config import Style, decorate, families
+from ..styles.fonts import font_rc, apply_fonts
 
 
 from .result import PlotResult
@@ -30,23 +31,13 @@ def drawing(method):
         before = set(plt.get_fignums())
         with plt.rc_context(
             {
-                "font.family": self.font_title["family"],
+                **font_rc(self.family),
                 "axes.unicode_minus": False,
-                "mathtext.fontset": "custom",
-                **{
-                    "mathtext." + k: "Times New Roman" + v
-                    for k, v in {
-                        "rm": "",
-                        "it": ":italic",
-                        "bf": ":bold",
-                        "bfit": ":bold:italic",
-                        "sf": "",
-                        "tt": "",
-                        "cal": "",
-                    }.items()
-                },
-                "mathtext.fallback": None,
-                "pdf.fonttype": 42,
+                # Cartesian baseline independent of external mpl/seaborn styles.
+                "axes.spines.left": True,
+                "axes.spines.right": True,
+                "axes.spines.bottom": True,
+                "axes.spines.top": True,
                 "axes.prop_cycle": plt.cycler(color=self.color_palette),
             }
         ):
@@ -62,6 +53,12 @@ def drawing(method):
                     tuple(self.saved_paths[start:]),
                     self.style.export,
                 )
+                if self.overlays and not self._created:
+                    from ..data.errors import ParameterError
+                    raise ParameterError(method.__name__, "overlays", "产生图形的绘图方法",
+                                         "无图形输出", "仅计算方法不能叠图")
+                if self._created:
+                    self.last_result.elements.update(getattr(self._created[-1], "_plotforge_overlay_elements", {}))
                 return self.last_result if mode == "unified" else raw
             except Exception:
                 for num in set(plt.get_fignums()) - before:
@@ -98,6 +95,7 @@ class PlotBase:
         chinese_font=None,
         colors=None,
         style: Style | None = None,
+        overlays=None,
     ):
         if isinstance(data_dic, pd.DataFrame) and data_df is None:
             data_df, data_dic = data_dic, None
@@ -126,6 +124,8 @@ class PlotBase:
         from ..styles.themes import current_style
 
         self.style = style or current_style()
+        from .overlays import normalize_overlays
+        self.overlays = normalize_overlays(overlays)
         self.family = families(english_font, chinese_font)
         font = self.style.font
         for key, size in [
@@ -161,6 +161,16 @@ class PlotBase:
             zorder=-10,
         )
 
+    def _apply_overlays(self, fig):
+        if not self.overlays or getattr(fig, "_plotforge_overlays_applied", False):
+            return
+        from .overlays import add_overlay
+        result = PlotResult((fig,), {}, None, ())
+        for i, spec in enumerate(self.overlays):
+            add_overlay(result, spec, path=f"overlays[{i}]")
+        fig._plotforge_overlay_elements = result.elements
+        fig._plotforge_overlays_applied = True
+
     def _save(self, directory, filename, dpi):
         if directory is True:
             directory = self.save_path
@@ -171,7 +181,9 @@ class PlotBase:
         out = self.style.export
         stem = Path(out.prefix + (out.name or Path(filename).stem or "Image") + out.suffix).name
         fig = plt.gcf()
+        self._apply_overlays(fig)
         decorate(fig, self.style, self.family)
+        apply_fonts(fig, self.family)
         for fmt in out.formats:
             if fmt not in fig.canvas.get_supported_filetypes():
                 raise ValueError(f"不支持的格式 {fmt}")
@@ -197,7 +209,9 @@ class PlotBase:
     def _finish(self, visible=True):
         self.last_figure = plt.gcf()
         self._created.append(self.last_figure)
+        self._apply_overlays(self.last_figure)
         decorate(self.last_figure, self.style, self.family)
+        apply_fonts(self.last_figure, self.family)
         if visible and self.show:
             plt.show()
         else:

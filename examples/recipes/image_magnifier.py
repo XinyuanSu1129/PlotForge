@@ -39,8 +39,7 @@ with fig.group("photo", origin=(25, 25)):
 fig.transform_group("photo", dx=8)
 point = (815, 430)
 print(layer.pixel(*layer.point(*point)))
-fig.magnifier(source, layer, point, (692, 210), radius=122, span=225)
-fig.text(692, 53, "模拟裂隙", 15)
+fig.magnifier(source, layer, point, (692, 195), radius=122, span=225)
 
 # PNG 用于图册。如需印刷，可改为 out.with_suffix(".pdf")，位图部分由 dpi 控制。
 print(fig.save(out, dpi=230))

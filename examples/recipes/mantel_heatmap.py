@@ -6,7 +6,7 @@ import numpy as np
 
 here = Path(__file__).resolve().parent
 sys.path.insert(0, str(here))
-from regression_fit import pf, journal, export
+from regression_fit import pf, journal
 
 from scipy.spatial.distance import pdist, squareform
 from matplotlib.patches import FancyArrowPatch
@@ -26,7 +26,11 @@ result = pf.Figure(style=journal("环境因子相关与色差距离  ·  Mantel 
 ax = result.ax()
 m = ax.imshow(np.ma.array(np.corrcoef(x.T), mask=np.triu(np.ones((6, 6)), 1)),
               cmap="RdBu_r", vmin=-1, vmax=1)
-for i in range(6):
+# 列名直接标在数值上方，保留未校正 p 的含义。
+positions = (8.4, 9.95, 11.65)
+for x_pos, label in zip(positions, ("因子", "Mantel r", "原始 p")):
+    ax.text(x_pos, -.87, label, ha="center", va="center", fontsize=11, weight="bold")
+for i, name in enumerate(names):
     d = pdist(x[:, [i]])
     d -= d.mean()
     r = dist @ (d / np.linalg.norm(d))
@@ -34,11 +38,13 @@ for i in range(6):
     color = "#bd4d2a" if p < .05 else "#8098a7"
     ax.add_patch(FancyArrowPatch((i+.46, i-.42), (7.5, .3), connectionstyle="arc3,rad=.12",
                                  lw=.8 + abs(r[0])*6, color=color))
-    ax.text(8.3, i, f"{names[i]}   {r[0]:+.2f}    {p:.3f}", color=color, va="center", fontsize=10)
+    for x_pos, value in zip(positions, (name, f"{r[0]:+.2f}", f"{p:.3f}")):
+        ax.text(x_pos, i, value, ha="center", va="center", fontsize=11,
+                color="#a43f24" if p < .05 else "#425f73")
 ax.text(7.5, -.1, "色差", ha="center")
 ax.set_xticks(range(6), names)
 ax.set_yticks(range(6), names)
-ax.set(xlim=(-.5, 11.4), ylim=(5.6, -.65), xlabel="右列依次为因子、Mantel r 和未校正 p  ·  999 次置换")
+ax.set(xlim=(-.5, 12.5), ylim=(5.6, -1.35))
 result.figure.colorbar(m, ax=ax, label="Pearson r", shrink=.78)
 print(result.save(here.parent / "images" / (Path(__file__).stem + ".png")))
 print(pf.check_quality(result.figure)["issues"])

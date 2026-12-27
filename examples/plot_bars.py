@@ -28,9 +28,9 @@ style = Style(
     # 同一批次的三根柱居中对齐刻度。
     x=Axis(ticks=tuple(np.arange(6) + 0.23), labels=tuple(df.columns)),
     frame=Frame(
-        direction="out",
-        top=False,
-        right=False,
+        direction="in",
+        top=True,
+        right=True,
         length=3.5,
         border=0.8,
         color="#4a6270",

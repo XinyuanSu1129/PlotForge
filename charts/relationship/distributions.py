@@ -7,6 +7,7 @@ from matplotlib.ticker import FormatStrFormatter
 from mpl_toolkits.axes_grid1 import make_axes_locatable
 
 from ...core.base import PlotBase, drawing
+from ...styles.config import restore_backend_frame
 
 
 class RelationshipDistributions(PlotBase):
@@ -301,6 +302,10 @@ class RelationshipDistributions(PlotBase):
                 space=0,
                 **kwargs,
             )
+
+            # Seaborn 默认去边框，恢复主图与边际图的科研坐标框。
+            for axis in (g.ax_joint, g.ax_marg_x, g.ax_marg_y):
+                restore_backend_frame(axis, self.style.frame)
 
             # 调整图形大小
             g.fig.set_size_inches(width_height)

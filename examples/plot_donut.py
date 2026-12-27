@@ -20,9 +20,9 @@ palette = ("#6da4c3", "#e88b64", "#65bbad", "#b19ac9", "#eec267")
 style = Style(
     canvas=Canvas(gradient=None, palette=palette),  # 画布与背景，size 单位为英寸
     frame=Frame(
-        direction="out",
-        top=False,
-        right=False,
+        direction="in",
+        top=True,
+        right=True,
         length=3.5,
         border=0.8,
         color="#4a6270",

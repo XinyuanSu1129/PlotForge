@@ -14,6 +14,8 @@ Photo(source) 接收路径、Pillow 图像或 uint8 数组。按 EXIF 校正方�
 |adjust(brightness=1, contrast=1, saturation=1)|仅显式调用才调整，1 保持原值。科研图片请保留原始版本及变更记录|
 |tile(cols,rows)|重复平铺，最多 4096 块、3600 万像素|
 
+[比例尺与裁剪](../examples/recipes/image_scale_bar.py) 使用模拟孔隙截面，假设每像素 0.01 mm，原图 200 像素对应 2 mm。换图时需要重新标定。[局部放大](../examples/recipes/image_magnifier.py) 通过引线对应原图选区和放大窗。
+
 Drawing.image 和 surface_image 返回 ImageLayer。point(x,y) 把输入图像像素映射到画布，pixel(x,y) 反查，uv(u,v) 按目标面比例定位，左上为零。若用 Photo.image 输入，像素指处理后的图片。遮罩和裁剪外的点为外推。先完成分组变换，再在画布根坐标添加 magnifier(source,layer,point,center,radius=55,span=90) 或 scale_bar(layer,start,pixels,label)。放大镜点和 span 用原图像素，圆心和半径用画布单位。比例尺从原图起点向右量取，需自行标定；透视表面上的标尺仅适用于该局部方向。
 
 ## 组件与纹理

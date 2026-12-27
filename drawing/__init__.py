@@ -5,3 +5,5 @@ from .images import ImageLayer
 from .materials import Layer, section, block, texture
 from .components import dish, mineral, lens, mortar, sieve, bottle, brush, node, BLUE, SAND
 from .panels import specimen, milling, separation, coating
+
+from .advanced import Anchor, Connection

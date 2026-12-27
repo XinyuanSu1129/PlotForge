@@ -35,3 +35,5 @@ r.save("signal.svg")
 - preview(dpi=100) 返回 Pillow 图像，提供路径则保存预览。正式导出调用 save。重复写同名图会自动编号。
 
 [科研标注](ANNOTATIONS.md) · [交点](../examples/recipes/multiple_curves.py) · [拟合与避让](../examples/recipes/scatter_regression.py) · [放大图](../examples/recipes/local_zoom.py)
+
+通用 `r.add(kind, **kwargs)` 可添加轻量数据层、图片、插图及任意标注对象。支持保存前声明式添加，见[统一叠图](OVERLAYS.md)。

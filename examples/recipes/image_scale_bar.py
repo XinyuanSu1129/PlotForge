@@ -33,8 +33,7 @@ layer = fig.image(source, 15, 25, 480, 320)
 # 这里假设已标定每像素 0.01 mm，200 像素对应 2 mm。仅演示，不能用于未知尺度的图片。
 fig.scale_bar(layer, (95, 720), 200, "2 mm", color="white", lw=3, offset=11)
 cut = pf.Photo(source).crop((0.28, 0.2, 0.68, 0.8), units="relative").mask()
-fig.image(cut.image, 525, 77, 250, 250)
-fig.text(650, 40, "模拟孔隙截面", 14)
+fig.image(cut.image, 525, 60, 255, 255)
 
 # PNG 用于图册。如需印刷，可改为 out.with_suffix(".pdf")，位图部分由 dpi 控制。
 print(fig.save(out, dpi=230))

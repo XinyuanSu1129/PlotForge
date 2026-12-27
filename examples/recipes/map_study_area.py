@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from regression_fit import pf, export
+from regression_fit import pf
 from plotforge.plotforge_maps import ROOT
 import geopandas as gpd
 import pandas as pd
@@ -78,6 +78,8 @@ with plt.rc_context({"font.family": ax.title.get_fontfamily()}):
                         Line2D([], [], color=ink, ls="--", label="州界"),
                         Rectangle((0, 0), 1, 1, ec="#b52f24", fc="none", label="研究范围")],
                bbox_to_anchor=(.62, .345), loc="upper left", ncol=2, frameon=False, fontsize=11)
-    fig.text(.63, .165, "WGS 84   /   UTM 10N", color=ink, fontsize=11)
-    fig.text(.63, .11, "Natural Earth  ·  Mapzen Terrarium z6\nUSGS  ·  NOAA ETOPO1", color="#456377", fontsize=9)
-export(result, __file__)
+
+credits = "WGS 84 / UTM 10N · Natural Earth · Mapzen Terrarium z6 · USGS · NOAA ETOPO1"
+path = Path(__file__).resolve()
+print(result.check_quality()["issues"])
+print(result.save(path.parents[1] / "images" / f"{path.stem}.png", metadata={"Description": credits}))

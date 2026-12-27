@@ -169,10 +169,12 @@ def _call(method, config, style, kwargs):
     return name, s
 
 
-def validate(method, /, *args, config=None, style=None, **kwargs):
+def validate(method, /, *args, config=None, style=None, overlays=None, **kwargs):
     """仅运行公共校验，不建画布、不拟合。图型专用限制仍在实际绘制时检查。"""
     from .. import Plotter
 
+    from .overlays import normalize_overlays
+    normalize_overlays(overlays)
     name, s = _call(method, config, style, kwargs)
     _, _, bound = prepare(getattr(Plotter, name), args, kwargs, s)
     if "data_dic" in signature(getattr(Plotter, name)).parameters and not any(
@@ -182,12 +184,12 @@ def validate(method, /, *args, config=None, style=None, **kwargs):
     return True
 
 
-def diagnose(method, /, *args, config=None, style=None, **kwargs):
+def diagnose(method, /, *args, config=None, style=None, overlays=None, **kwargs):
     """非绘图预检：返回 JSON 可序列化报告，便于模型读取并修正。
     不猜测缺失科学数据、不执行拟合、不尝试自动修改。未知底层错误不虚构参数。
     """
     try:
-        validate(method, *args, config=config, style=style, **kwargs)
+        validate(method, *args, config=config, style=style, overlays=overlays, **kwargs)
     except (ParameterError, ParameterTypeError) as exc:
         return dict(ok=False, stage="preflight", error=exc.as_dict())
     except (ValueError, TypeError, KeyError, FileNotFoundError, ImportError) as exc:
@@ -236,13 +238,13 @@ def diagnose(method, /, *args, config=None, style=None, **kwargs):
     return dict(ok=True, stage="preflight", method=resolve(method), error=None)
 
 
-def plot(method, /, *args, config=None, style=None, **kwargs):
+def plot(method, /, *args, config=None, style=None, overlays=None, **kwargs):
     """按目录短名绘制。config 管通用参数，style 管图型样式，其余参数按原方法传递。"""
     from .. import Plotter
 
     name, s = _call(method, config, style, kwargs)
     try:
-        return getattr(Plotter(show=False, result="unified", style=s), name)(*args, **kwargs)
+        return getattr(Plotter(show=False, result="unified", style=s, overlays=overlays), name)(*args, **kwargs)
     except (ParameterError, ParameterTypeError):
         raise
     except (ValueError, TypeError) as exc:

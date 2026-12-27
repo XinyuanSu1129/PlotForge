@@ -128,3 +128,38 @@ def test_layer_and_drawing_names():
     assert t2.get_fontsize() == 13
     with pytest.raises(ValueError, match="重复"):
         d.line((0,0),(1,1),lw=1,line_width=2)
+
+
+@pytest.mark.parametrize("query,expected", [
+    ("帮我画一张热图", "plot_heatmap"),
+    ("相关性热图", "plot_correlation"),
+    ("气泡图", "plot_bubble"),
+    ("饼图", "plot_pie"),
+    ("玫瑰图", "plot_rose"),
+    ("雷达图", "plot_radar"),
+    ("箱型图", "plot_box"),
+    ("柱形图", "plot_bars"),
+    ("分面图", "plot_panels"),
+    ("双Ｙ轴", "plot_dual_axis"),
+    ("三列桑基图", "plot_sankey"),
+    ("断轴", "broken"),
+    ("流程图", "flow"),
+    ("反射光路", "reflectance"),
+    ("地层柱状图", "stratigraphy"),
+    ("散点色标", "axes"),
+])
+def test_chart_names(query, expected):
+    assert pf.search(query)[0] == expected
+
+
+def test_search_entry_type_and_group():
+    assert set(pf.search(kind="plot")) == set(pf.recommend()) - {"change_imshow"}
+    assert pf.search(kind="tool") == ("change_imshow",)
+    assert pf.search("panels", kind="plot")[0] == "plot_panels"
+    assert pf.search("panels", kind="example")[0] == "panels"
+    assert pf.search("断轴", kind="example", group="布局")[0] == "broken"
+    assert pf.search("相关性热图", group="矩阵", kind="plot")[0] == "plot_correlation"
+    assert pf.search(variables="G") == pf.search(group="说明图", kind="example")
+    assert not pf.search(variables="G", group="布局")
+    with pytest.raises(ValueError, match="kind"):
+        pf.search(kind="unknown")

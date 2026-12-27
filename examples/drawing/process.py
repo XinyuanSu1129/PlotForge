@@ -8,32 +8,29 @@ sys.path.insert(0, str(here.parents[2]))
 import matplotlib
 
 matplotlib.use("Agg")
-from plotforge import Drawing, Figure, theme
-from plotforge.annotations import *
-from plotforge.drawing import *
+from plotforge import Drawing
+from plotforge.drawing import coating, milling, separation, specimen
 
 # 画布用逻辑单位定位，100 单位对应 1 英寸。固定随机种子使颗粒可复现。
-d = Drawing(1390, 361, seed=26)
-
-# 组件与说明文字分层，可单独替换某一步的绘图函数或标题。
 stages = [
-    (specimen, "原矿截面", "观察矿物共生与包裹关系"),
-    (milling, "研磨分级", "统一研磨与筛分条件"),
-    (separation, "富集蓝粉", "保持相同粒级进行富集"),
-    (coating, "调胶模拟", "统一胶结介质与膜厚"),
+    (specimen, "原矿截面"),
+    (milling, "研磨分级"),
+    (separation, "富集蓝粉"),
+    (coating, "调胶模拟"),
 ]
-for i, (paint, title, note) in enumerate(stages):
-    x = 32 + 340 * i  # 每个面板间距
+step = 340
+d = Drawing(step * len(stages) + 30, 310, seed=26)
+for i, (paint, title) in enumerate(stages):
+    x = 32 + step * i
     with d.group(title, origin=(x, 0)):
-        d.line((0, 338), (315, 338), "#a3bfbc", 0.8)
-        d.line((0, 338), (53, 338), "#16767b", 3)
-        d.text(0, 310, "0" + str(i + 1), 17, "#187277", ha="left", fontweight="bold")
-        d.text(47, 310, title, 17, ha="left", fontweight="bold")
-        with d.group("图形", origin=(0, 74)):
+        d.line((0, 287), (315, 287), "#a3bfbc", 0.8)
+        d.line((0, 287), (53, 287), "#16767b", 3)
+        d.text(0, 259, f"{i + 1:02}", 17, "#187277", ha="left", fontweight="bold")
+        d.text(47, 259, title, 17, ha="left", fontweight="bold")
+        with d.group("图形", origin=(0, 23)):
             paint(d)
-        d.text(158, 39, note, 13, "#395666")
-    if i < 3:
-        d.arrow((x + 310, 184), (x + 342, 184), size=12)
+    if i + 1 < len(stages):
+        d.arrow((x + 310, 133), (x + step + 2, 133), size=12)
 
 # SVG 保留矢量路径适合 PPT，PDF 用于印刷，PNG 用于快速预览。
 for fmt in ("svg", "pdf", "png"):

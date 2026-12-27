@@ -41,15 +41,8 @@ cfg = pf.settings(
 )
 pf.validate("map", config=cfg, **options)
 result = pf.plot("map", config=cfg, **options)
-result.axes[0].text(
-    0.5,
-    -0.045,
-    "Illustrative points and route only • no archaeological claims   |   Natural Earth",
-    ha="center",
-    transform=result.axes[0].transAxes,
-    fontsize=9,
-    color="#425367",
-)
+credits = "Illustrative points and route only • no archaeological claims   |   Natural Earth"
 print(result.check_quality()["issues"])
-print(result.save(here.parent / "images" / (Path(__file__).stem + ".png")))
+path = here.parent / "images" / (Path(__file__).stem + ".png")
+print(result.save(path, metadata={"Description": credits}))
 folder.cleanup()

@@ -31,6 +31,7 @@ _GROUPS = (
     ("QQ", "样本", "差异", "有符号效应量与 (0,1] 概率等长", "volcano"),
     ("QQ+", "矩阵", "交集", "每行一个对象，每列一个集合，取值 0 或 1", "upset"),
     ("CCQ", "汇总", "构成", "起点、终点与正流量等长", "sankey"),
+    ("CCCQ", "汇总", "构成", "起点、中间阶段、终点与正流量等长", "sankey"),
     ("QQ", "样本", "解释", "特征与贡献等长，可按另一特征着色", "dependence"),
     ("QQ+", "矩阵", "交互", "非负对称强度矩阵或逐样本对称交互张量", "interaction_matrix"),
     ("QQ+", "矩阵", "解释", "特征值与同形贡献矩阵", "shap_summary"),
@@ -164,3 +165,10 @@ def _recommend(data=None, *, n=None, structure=None, purpose=None, roles=None):
                 continue
         matches[chart.method] = None
     return tuple(matches)
+
+# Specialized and advanced scientific charts: metadata comes from one shared contract.
+from .advanced import METHODS as ADVANCED_METHODS
+CATALOG += tuple(
+    Chart(name, m["roles"], m["structure"], m["purpose"], m["meaning"])
+    for name, m in ADVANCED_METHODS.items()
+)

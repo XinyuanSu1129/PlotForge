@@ -14,7 +14,7 @@ p = Plotter(
         canvas=Canvas(size=(8, 4.6), gradient=None),
         x=Axis(label="时间（h）", step=2),
         y=Axis(label="相对偏差（%）", limits=(-5, 6)),
-        frame=Frame(grid_axis="y", top=False, right=False),
+        frame=Frame(grid_axis="y", top=True, right=True),
         export=Export(dpi=240),
     ),
 )

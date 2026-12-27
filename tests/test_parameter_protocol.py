@@ -13,7 +13,9 @@ from plotforge.catalog.schema import SHAPES
 
 def test_protocol_coverage_and_defaults():
     names = pf.recommend()
-    assert len(names) == len(SHAPES) == 95
+    from plotforge.catalog.advanced import METHODS as ADVANCED_METHODS
+    assert len(names) == len(SHAPES) == 95 + len(ADVANCED_METHODS)
+    assert set(ADVANCED_METHODS) <= set(names)
     assert set(names) == set(SHAPES)
     for name in names:
         s = schema(name)

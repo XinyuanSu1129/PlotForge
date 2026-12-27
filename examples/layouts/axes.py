@@ -1,28 +1,27 @@
-"""双轴与色标。运行后在 examples/images 中生成同名图，重复运行自动编号。"""
+"""散点图与连续色标。用同一坐标轴上的点表示三个测量变量。"""
 
 import sys
 from pathlib import Path
 
-here = Path(__file__).resolve().parent
-sys.path.insert(0, str(here.parents[2]))
 import matplotlib
+import numpy as np
 
 matplotlib.use("Agg")
-from plotforge import Drawing, Figure, theme
-from plotforge.annotations import *
-from plotforge.drawing import *
+here = Path(__file__).resolve().parent
+sys.path.insert(0, str(here.parents[2]))
+from plotforge import ColorbarStyle, Figure, theme
 
+# 模拟样品。横纵坐标表示两种测量值，第三个变量通过色标读取。
+rng = np.random.default_rng(26)
+moisture = rng.uniform(4, 18, 90)
+porosity = 8 + .64 * moisture + rng.normal(0, 1.6, len(moisture))
+strength = 42 - 1.3 * porosity + rng.normal(0, 2.2, len(moisture))
 
-from plotforge import ColorbarStyle, LineStyle, MarkerStyle
-
-f = Figure(cols=2, size=(10, 4))
-x = [1, 2, 3, 4]
-f.add_line(x, [1, 2, 3, 4], style=(LineStyle(), MarkerStyle()))
-right = f.secondary(0, axis="y")  # 返回可独立设置范围的右轴
-f.add_line(x, [23, 19, 24, 31], panel=right, color="#ac503c")
-points = f.add_scatter(x, [1, 3, 2, 4], panel=1, c=[4, 6, 7, 8], s=96, cmap="viridis")
-f.add_colorbar(points, panel=1, style=ColorbarStyle(label="强度"))
-
-# 导出后关闭窗口。重复运行会保留已有文件。
-f.save(here.parent / "images" / (Path(__file__).stem + ".png"), dpi=170)
-f.close()
+fig = Figure(size=(7, 4.5), style=theme("journal"))
+points = fig.add_scatter(moisture, porosity, c=strength, point_area=54, colormap="viridis",
+                         edge_color="white", line_width=.5)
+fig.set_axes(xlabel="含水率（%）", ylabel="孔隙率（%）")
+bar = fig.add_colorbar(points, style=ColorbarStyle(label="抗压强度（MPa）"))
+bar.ax.yaxis.label.set_fontfamily(fig.family)
+print(fig.save(here.parent / "images" / f"{Path(__file__).stem}.png", dpi=230))
+fig.close()

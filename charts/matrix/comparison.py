@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 
 from ...core.base import PlotBase, drawing
+from ...styles.config import restore_backend_frame
 
 
 class MatrixComparison(PlotBase):
@@ -118,6 +119,7 @@ class MatrixComparison(PlotBase):
         table = pd.crosstab(np.asarray(first), np.asarray(second), normalize=normalize, margins=margins)
         fig, ax = plt.subplots(figsize=width_height, layout="constrained")
         sns.heatmap(table, annot=annotate, cmap=cmap, fmt=".1%" if normalize else "d", ax=ax)
+        restore_backend_frame(ax, self.style.frame)
         ax.set(xlabel=self.x_label or "", ylabel=self.y_label or "")
         self._save(save_path, "plot_contingency.png", dpi)
         self._finish()

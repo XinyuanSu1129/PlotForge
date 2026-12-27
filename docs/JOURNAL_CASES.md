@@ -21,9 +21,9 @@
 |15|模块连接|[cluster_network](../examples/recipes/cluster_network.py)|[PNG](../examples/images/cluster_network.png)|按聚类结果着色，保留部分跨组关系|
 |16|聚类网络|[cluster_network](../examples/recipes/cluster_network.py)|[PNG](../examples/images/cluster_network.png)|从样品距离计算 Ward 层次聚类|
 |17|嵌套圆|[plot_nested_circles](../examples/plot_nested_circles.py)|[PNG](../examples/images/plot_nested_circles.png)|父圈表示类别，叶圆面积与数值成正比|
-|18|组合桑基|[sankey_dual](../examples/recipes/sankey_dual.py)|[PNG](../examples/images/sankey_dual.png)|同一批记录按两个维度汇总|
+|18|多阶段桑基|[plot_sankey](../examples/plot_sankey.py)|[PNG](../examples/images/plot_sankey.png)|按色层、候选矿物和检测结果追踪同一批样品|
 |19|离散热图|[discrete_heatmap](../examples/recipes/discrete_heatmap.py)|[PNG](../examples/images/discrete_heatmap.png)|四档色块共用分类图例|
-|20|距离关联热图|[mantel_heatmap](../examples/recipes/mantel_heatmap.py)|[PNG](../examples/images/mantel_heatmap.png)|Mantel 双侧置换 999 次，六个 p 值未作多重校正|
+|20|距离关联热图|[mantel_heatmap](../examples/recipes/mantel_heatmap.py)|[PNG](../examples/images/mantel_heatmap.png)|Mantel 双侧置换 999 次，线宽随 r 的绝对值 增大，橙线表示原始 p < 0.05，六次比较未作多重校正|
 |21|相关热图|[plot_correlation](../examples/plot_correlation.py)|[PNG](../examples/images/plot_correlation.png)|复用 Pearson、Spearman 与三角遮罩|
 |22|对角热图|[diagonal_heatmap](../examples/recipes/diagonal_heatmap.py)|[PNG](../examples/images/diagonal_heatmap.png)|旋转上三角矩阵，隐藏主对角线|
 |23|分组相关热图|[group_heatmap](../examples/recipes/group_heatmap.py)|[PNG](../examples/images/group_heatmap.png)|三个阶段共用色标|
@@ -37,3 +37,5 @@
 使用 `pf.plot("polar_heatmap", values=table, gap=45)` 绘制开口角为 45° 的极坐标矩阵。需要留出足够空间显示行名。嵌套圆适合少量同级子项，数值悬殊时可关掉 show_values，避免小圆的文字相互遮挡。
 
 在组合图中使用 pf.Figure 或在 PlotResult 的坐标轴添加标注。组合脚本名用于 pf.example_paths。更多说明见[回归与模型解释](JOURNAL.md)。
+
+普通与圆形 network 均支持 `edge_styles` 逐边样式（不改变权重）。示例见[逐边线型](../examples/recipes/network_edge_styles.py)与[叠图协议](OVERLAYS.md)。

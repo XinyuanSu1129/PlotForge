@@ -58,3 +58,5 @@ d.text(120,100,"样品",font_size=14)
 [示例及参数用法](JOURNAL.md) 中 point_area、max_point_area 用 pt²，marker_size、line_width 用 pt。矩阵列名用 columns，颜色变量用 color_values，色带与标题用 colormap 和 colorbar_label。三元图沿用 point_area（旧名 size），柱宽用 bar_width。双纵轴新增 left_kind="line"，默认仍为 "bar"。
 
 [网络、环形与期刊组图](JOURNAL_CASES.md) 使用 values 传矩阵或数值，groups 传分组。network 的 line_width 是最大边宽（pt），point_area 是节点面积（pt²）。polar_heatmap 的 gap 是开口角（度），别与 sankey 的无量纲间隔混用。
+
+通用 `r.add(kind, **kwargs)` 沿用 line_width、line_style、line_color、point_area、point_color、bar_width、fill_color、edge_color、font_size 等字段。详细各图层的字段与坐标含义见[叠图协议](OVERLAYS.md)。逐边 `edge_styles` 中 line_width 为独立线宽 pt。

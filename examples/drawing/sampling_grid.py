@@ -40,8 +40,7 @@ with d.group("探方", origin=(73, 61)):
             fontweight="bold",
         )
 
-d.text(73, 449, "T01    探方平面与采样点", 19, ha="left", fontweight="bold")
-d.text(613, 448, "模拟数据   /   m", 12, ha="right")
+d.text(73, 449, "T01    模拟探方与采样点（m）", 19, ha="left", fontweight="bold")
 d.text(754, 431, "N", 15)
 d.arrow((754, 328), (754, 410), "#193946", 2, size=22)
 for i, (color, name) in enumerate([("#b33724", "采样点"), ("#92b6b1", "石列"), ("#dcc199", "灰坑")]):

@@ -1,0 +1,21 @@
+"""函数型箱线图 · 整曲线深度。合成演示数据，仅说明绘图接口。"""
+import sys
+from pathlib import Path
+here=Path(__file__).resolve().parent
+sys.path.insert(0,str(here.parents[1]))
+import matplotlib
+matplotlib.use("Agg")
+import numpy as np
+import plotforge as pf
+
+cfg=pf.settings(preset="journal_inward",canvas={"gradient":None,"palette":("#397a8c","#b66c5b","#7b9164","#8b789a")},
+                font={"title":16,"label":13,"tick":11,"legend":10,"weight":"normal"},
+                frame={"grid":False},export={"dpi":240})
+rng=np.random.default_rng(34)
+x=np.linspace(0,10,140)
+samples=np.array([np.sin(x/1.55+phase)+shift+.07*np.cos(3*x+phase) 
+                  for phase,shift in zip(rng.normal(0,.19,22),rng.normal(0,.10,22))])
+samples=np.r_[samples,np.array([.7*np.sin(x/1.55)+.95,np.sin(x/1.55)-1.0])]
+result=pf.plot("functional_boxplot",x,samples,config=cfg)
+
+print(result.save(here/"images"/("plot_functional_boxplot.png")))

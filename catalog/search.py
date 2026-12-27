@@ -1,6 +1,8 @@
 """几何类型和附加能力均采用显式白名单。只在声明过的图型中匹配。"""
 
+import ast
 import inspect
+import unicodedata
 from functools import lru_cache
 from ..data.validation import CURVE_OPTIONS
 from ..data.naming import preferred_for, aliases_for
@@ -44,6 +46,10 @@ _extra = {
 
 
 def tags(method):
+    from .advanced import METHODS as ADVANCED_METHODS
+    if method in ADVANCED_METHODS:
+        item = ADVANCED_METHODS[method]
+        return item["geometry"].copy(), item["capabilities"].copy()
     k = method.removeprefix("plot_")
     geom = [g for g, v in _geometry.items() if k in v.split()]
     cap = [g for g, v in _extra.items() if k in v.split()]
@@ -74,7 +80,6 @@ def options(method, func):
         return CURVE_OPTIONS[method].copy()
     if not any(p.kind == p.VAR_KEYWORD for p in inspect.signature(func).parameters.values()):
         return []
-    import ast
     from textwrap import dedent
 
     nodes = ast.walk(ast.parse(dedent(inspect.getsource(func))))
@@ -95,6 +100,15 @@ def options(method, func):
 
 
 from .schema import SHAPES as INPUT_SHAPES, method_protocol
+
+
+def script_title(code, *, method=False):
+    """只读取文档字符串的首句，避免缺少分隔符时把脚本正文写入索引。"""
+    doc = ast.get_docstring(ast.parse(code))
+    if not doc:
+        raise ValueError("示例需要以说明文档开头")
+    title = doc.splitlines()[0].partition("。")[0]
+    return title.partition("·")[0].strip() if method else title.strip()
 
 
 def describe(method):
@@ -126,7 +140,7 @@ def describe(method):
     protocol = method_protocol(method, f, options=known_options, example=str(example), preview=f"examples/images/{method}.png", notes=notes)
     return dict(
         method=method,
-        name_cn=code.split("·")[0].strip('" '),
+        name_cn=script_title(code, method=True),
         views=views,
         geometry=geometry,
         capabilities=capabilities,
@@ -177,8 +191,19 @@ def _index():
     return json.loads(Path(__file__).with_name("index.json").read_text())
 
 
-def search(query="", *, variables=None, **filters):
-    """先按数据结构严格筛选，再按短名、中文词组及用途排序。未筛选时包含组合示例。"""
+def _normalize(text):
+    return unicodedata.normalize("NFKC", text).strip().casefold()
+
+
+def _english(text):
+    stop = {"plot", "chart", "graph", "figure", "draw", "with", "and", "of", "the", "a", "to"}
+    return set(re.findall(r"[a-z0-9]+", text)) - stop
+
+
+def search(query="", *, variables=None, kind=None, group=None, **filters):
+    """按数据结构和用途检索。kind 限定 plot 方法、example 脚本或 tool 工具，group 限定中文分类。"""
+    if kind not in (None, "plot", "example", "tool"):
+        raise ValueError("kind 应为 plot、example 或 tool")
     if isinstance(variables, str) and variables in ("I", "G", "S", "M"):
         if variables == "M":
             filters.setdefault("geometry", "矩阵")
@@ -186,38 +211,41 @@ def search(query="", *, variables=None, **filters):
             filters_group = {"I": "图像", "G": "说明图", "S": "三维渲染"}[variables]
             if filters:
                 raise ValueError("图片、说明图与渲染示例不能按观测列筛选")
-            return tuple(k for k in search(query) if _index()[k].get("group") == filters_group)
+            if group is not None and group != filters_group:
+                return ()
+            return search(query, kind=kind, group=filters_group)
         variables = None
     if isinstance(variables, (list, tuple)):
         roles = {"X": "Q", "Y": "Q", "Z": "Q", "V": "Q", "U": "Q", "GROUP": "C", "TIME": "T"}
         variables = "".join(roles.get(k.upper(), k.upper()) for k in variables)
     names = set(recommend(variables, **filters)) if variables is not None or filters else None
-    q = query.strip().lower()
-    stop = {"plot", "chart", "graph", "figure", "draw", "with", "and", "of", "the", "a", "to"}
-    def english(text):
-        return set(re.findall(r"[a-z0-9]+", text.lower())) - stop
-    words = english(q)
+    q = _normalize(query)
+    words = _english(q)
     bigrams = set(re.findall("(?=([一-鿿]{2}))", q))
     scores = {}
     for name, entry in _index().items():
         if names is not None and name not in names:
             continue
-        title = entry.get("title", entry["keywords"]).lower()
-        synonyms = entry.get("synonyms", "").lower()
-        content = (name.replace("_", " ") + " " + entry["keywords"] + " " + synonyms).lower()
-        # Generic words don't bury the matching method under every plot_* name.
-        exact = name == q or name == "plot_" + q
-        score = 1000 * exact
-        if q:
-            score += 50 * (q in title or q in synonyms) + 12 * (q in content)
-            score += 8 * len(words & english(title + " " + synonyms + " " + name))
-            score += 2 * len(words & english(content))
-            score += 3 * sum(w in title or w in synonyms for w in bigrams)
-            score += sum(w in content for w in bigrams)
-        else:
-            score = 1
+        if (kind and entry["kind"] != kind) or (group and entry["group"] != group):
+            continue
+        if not q:
+            scores[name] = 1
+            continue
+        title = _normalize(entry["title"])
+        synonyms = _normalize(entry["synonyms"])
+        terms = title + " " + synonyms + " " + name.replace("_", " ")
+        content = terms + " " + _normalize(entry["keywords"])
+        # 完整方法名优先于短名。完整图名优先于仅含同一片段的专用图型。
+        score = 1000 * (name == q) + 900 * (name == "plot_" + q)
+        score += 150 * (q == title or q in synonyms.split())
+        score += 50 * (q in title or q in synonyms) + 12 * (q in content)
+        score += 8 * len(words & _english(terms)) + 2 * len(words & _english(content))
+        score += 3 * sum(w in terms for w in bigrams) + sum(w in content for w in bigrams)
+        # 口语化请求可包含完整图名，例如“帮我画一张热图”。
+        match = max((len(t) for t in [title, *synonyms.split()]
+                     if len(t) >= 2 and t in q and re.search("[一-鿿]", t)), default=0)
         if score:
-            scores[name] = score
+            scores[name] = score + 12 * match
     return tuple(sorted(scores, key=scores.get, reverse=True))
 
 
@@ -235,7 +263,17 @@ def example_info(method):
     name = method if method in _index() else resolve(method)
     item = _index()[name]
     paths = example_paths(name)
-    return dict(name=name, availability=item.get("availability", "bundled"),
+    components = []
+    if item.get("components"):
+        from .. import Drawing
+        for key in item["components"]:
+            method = getattr(Drawing, key)
+            components.append(dict(method=f"Drawing.{key}", signature=stable(inspect.signature(method)),
+                                   description=inspect.getdoc(method)))
+    return dict(name=name, title=item["title"], kind=item["kind"], group=item["group"],
+                plot_method=name if item["kind"] == "plot" else None,
+                availability=item.get("availability", "bundled"),
                 resource_env=item.get("resource_env"), public_alternative=item.get("public_alternative"),
-                note=item.get("note"), example=str(paths["example"]), preview=str(paths["preview"]),
+                note=item.get("note"), components=components, guide=item.get("guide"),
+                example=str(paths["example"]), preview=str(paths["preview"]),
                 preview_available=paths["preview"].is_file())

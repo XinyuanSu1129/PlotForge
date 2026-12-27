@@ -1,4 +1,4 @@
-"""向已有坐标轴添加渐变。新图更推荐统一用 Canvas.gradient。"""
+"""已有图添加渐变 · change_imshow。新图可使用 Canvas.gradient。"""
 
 import sys
 from pathlib import Path
@@ -9,7 +9,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from plotforge import Canvas, Export, Plotter, Style
+from plotforge import Canvas, Export, Plotter, Style, font_context, apply_fonts
 
 # 使用单独的底图工具时，明确关闭自动渐变，避免叠色。
 p = Plotter(
@@ -41,6 +41,8 @@ i = 0
 while path.exists():
     i += 1
     path = path.with_name(f"change_imshow_{i}.png")
-fig.savefig(path, dpi=240, bbox_inches="tight")
+with font_context():
+    apply_fonts(fig)
+    fig.savefig(path, dpi=240, bbox_inches="tight")
 plt.close(fig)
 print(path)

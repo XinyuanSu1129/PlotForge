@@ -6,6 +6,7 @@ import pandas as pd
 import seaborn as sns
 
 from ...core.base import PlotBase, drawing
+from ...styles.config import restore_backend_frame
 
 
 class MatrixInference(PlotBase):
@@ -54,6 +55,7 @@ class MatrixInference(PlotBase):
             "full": None,
         }[triangle]
         sns.heatmap(corr, mask=mask, annot=annotate, fmt=fmt, cmap=cmap, square=square, vmin=-1, vmax=1, ax=ax)
+        restore_backend_frame(ax, self.style.frame)
         self._save(save_path, "plot_correlation.png", dpi)
         self._finish()
         return fig

@@ -13,6 +13,7 @@ from .images import ImageMixin
 from ..core.result import save
 from ..core.edit import Editable
 from .groups import Groups
+from .advanced import AdvancedDrawing
 from ..styles.config import Canvas, background
 from ..data.naming import keyword_aliases
 
@@ -23,7 +24,7 @@ def tone(color, k):
     return np.clip(a + (1 - a) * k if k > 0 else a * (1 + k), 0, 1)
 
 
-class Drawing(ImageMixin, Editable, Groups):
+class Drawing(AdvancedDrawing, ImageMixin, Editable, Groups):
     """宽高使用逻辑单位，units_per_inch 控制绝对物理尺寸，seed 固定颗粒纹理。"""
 
     def __init__(

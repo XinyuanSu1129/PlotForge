@@ -11,7 +11,7 @@ matplotlib.use("Agg")
 import numpy as np
 import pandas as pd
 import rasterio as rio
-from matplotlib import font_manager, patheffects, colors
+from matplotlib import patheffects, colors
 from matplotlib.patches import Rectangle
 from matplotlib.lines import Line2D
 from pyproj import Transformer
@@ -30,7 +30,7 @@ root = Path(os.getenv("PLOTFORGE_KUCHA_MAPS", str(here / "maps"))).expanduser()
 data = root / "kucha"
 required = [
     root / "xinjiang_prefectures_650000_datav.geojson",
-    *[data / name for name in ("sites.csv", "geology.geojson", "osm_sites.geojson",
+    *[data / name for name in ("sites.csv", "geology.geojson", "faults.geojson", "osm_sites.geojson",
                                "osm_paths.geojson", "dem_30m.tif", "worldcover_10m.tif")],
 ]
 missing = [str(f.relative_to(root)) for f in required if not f.is_file()]
@@ -42,6 +42,13 @@ if missing:
         "不要使用随机或示意地理数据替代真实遗址资料。"
     )
 out = Path(os.getenv("KUCHA_OUT", here.parent / "images" if here.name == "recipes" else here))
+credits = (
+    "USGS geo3al 1:5,000,000 · CAFD 2023 · © OpenStreetMap contributors (ODbL) · Wikidata · 阿里云 DataV. "
+    "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) "
+    "processed by ESA WorldCover consortium. "
+    "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH "
+    "2014-2018 provided under COPERNICUS by the European Union and ESA, all rights reserved."
+)
 crs = "EPSG:32644"
 ink = "#1b343a"
 cinnabar = "#a8331d"
@@ -56,19 +63,7 @@ green = {
     80: water,
     90: "#419990",
 }
-fonts = font_manager.get_font_names()
-font = next(
-    f
-    for f in (
-        "Hiragino Sans GB",
-        "PingFang SC",
-        "Microsoft YaHei",
-        "Noto Sans CJK SC",
-        "SimHei",
-        "Arial Unicode MS",
-    )
-    if f in fonts
-)
+font = pf.font_families()
 halo = [patheffects.withStroke(linewidth=3.5, foreground=paper)]
 geo = gpd.read_file(data / "geology.geojson").to_crs(crs)
 points = pd.read_csv(data / "sites.csv")
@@ -152,7 +147,7 @@ def surface(ax, cols, detail=False):
 
 def main():
     cfg = pf.settings(
-        canvas=dict(size=(16, 15.65), face=paper, gradient=None),
+        canvas=dict(size=(16, 13.75), face=paper, gradient=None),
         export=dict(dpi=320, tight=False),
     )
     layers = [
@@ -217,8 +212,9 @@ def main():
         for spine in view.spines.values():
             spine.set(color="#655f4e", linewidth=0.65)
 
+    width, height = fig.get_size_inches()
     w = 0.93
-    h = w * 16 / 15.65 * np.ptp(ax.get_ylim()) / np.ptp(ax.get_xlim())
+    h = w * width / height * np.ptp(ax.get_ylim()) / np.ptp(ax.get_xlim())
     ax.set_position([0.035, 0.891 - h, w, h])
     frame(ax)
     surface(ax, 4600)
@@ -354,15 +350,19 @@ def main():
             )
         text(x + 0.031, y, label, 10.8)
     rule(y - 0.021)
-    text(0.035, y - 0.046, "石窟局部图斑", 16, weight=600)
-    text(
-        0.188,
-        y - 0.046,
-        "三幅同尺度，北向上   /   红线为 OpenStreetMap 标绘面，面积仅指该图斑，不代表窟群总占地或保护范围。",
-        11,
-    )
+    legend_y = y - 0.046
+    text(0.035, legend_y, "石窟局部图斑", 16, weight=600)
+    for x, color, label in [
+        (0.50, cinnabar, "图斑边界"),
+        (0.65, "#fffdfa", "道路"),
+        (0.78, "#755130", "等高线（10 m）"),
+    ]:
+        # 详图底色衬出白色道路。
+        fig.add_artist(Rectangle((x, legend_y - 0.008), 0.032, 0.016, fc="#dfd1b6"))
+        fig.add_artist(Line2D([x, x + 0.032], [legend_y, legend_y], color=color, lw=1.5))
+        text(x + 0.04, legend_y, label, 11)
     panelw = 0.298
-    panelh = panelw * 16 / 15.65 * 400 / 650
+    panelh = panelw * width / height * 400 / 650
     for i, row in sites.iterrows():
         x = 0.035 + i * 0.316
         view = fig.add_axes([x, y - 0.071 - panelh, panelw, panelh])
@@ -412,43 +412,10 @@ def main():
             ha="right",
             weight=600,
         )
-    text(
-        0.035,
-        yy - 0.032,
-        "克孜尔世界遗产区为 1,798.48 公顷（UNESCO 1442-025）。森木塞姆石窟分布直径约 800 米，缺少可靠面界，仅标位置。",
-        10.8,
-    )
-    rule(yy - 0.054)
-    text(
-        0.035,
-        yy - 0.07,
-        "地质  USGS geo3al 1:500 万、CAFD 2023    /    地形  Copernicus DEM GLO-30    /    地表覆盖  ESA WorldCover 2021（10 m）",
-        9.3,
-    )
-    text(
-        0.035,
-        yy - 0.087,
-        "© OpenStreetMap contributors  ·  Wikidata  ·  阿里云 DataV    /    WGS 84  UTM 44N    /    详图棕线为 10 m 等高线，白线为道路。",
-        9.3,
-    )
-    fig.text(
-        0.035,
-        yy - 0.108,
-        "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
-        fontsize=8,
-        color=ink,
-    )
-    fig.text(
-        0.035,
-        yy - 0.122,
-        "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA, all rights reserved.",
-        fontsize=8,
-        color=ink,
-    )
     print(r.check_quality()["issues"])
-    print(r.save(out / "map_kucha.png"))
+    print(r.save(out / "map_kucha.png", metadata={"Description": credits}))
     prints = out.parent / "prints" if out == here.parent / "images" else out
-    print(r.save(prints / "map_kucha.pdf"))
+    print(r.save(prints / "map_kucha.pdf", metadata={"Subject": credits}))
 
 
 if __name__ == "__main__":

@@ -6,6 +6,7 @@ from matplotlib.transforms import offset_copy
 import numpy as np
 from .geometry import Mark, Stroke, Arrow, Arc, Polygon, transform
 from ..styles.config import families
+from ..styles.fonts import style_text
 
 
 @dataclass
@@ -27,7 +28,7 @@ class Text(Mark):
             kw["transform"], fig=ax.figure, x=self.offset[0], y=self.offset[1], units="points"
         )
         draw_text = ax.text2D if ax.name == "3d" else ax.text
-        return draw_text(
+        item = draw_text(
             *self.position,
             self.text,
             fontsize=self.fontsize,
@@ -41,6 +42,7 @@ class Text(Mark):
             linespacing=self.linespacing,
             **kw,
         )
+        return style_text(item, families())
 
 
 @dataclass
@@ -139,7 +141,7 @@ class Connector(Arrow):
 
 def panels(fig):
     return [a for a in fig.axes if not hasattr(a, "_colorbar") and a.get_label() != "<colorbar>"] + [
-        b for a in fig.axes for b in a.child_axes
+        b for a in fig.axes for b in a.child_axes if not getattr(b, "_plotforge_overlay_child", False)
     ]
 
 

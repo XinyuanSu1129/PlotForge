@@ -6,6 +6,7 @@ from matplotlib import pyplot as plt
 from matplotlib.ticker import MultipleLocator
 
 from ...core.base import PlotBase, drawing
+from ...styles.config import restore_backend_frame
 
 
 class MatrixDistributions(PlotBase):
@@ -123,6 +124,8 @@ class MatrixDistributions(PlotBase):
                 vmax=cbar_max,
                 **kwargs,
             )
+
+            restore_backend_frame(ax, self.style.frame)
 
             # 更改色条显示
             if show_cbar:

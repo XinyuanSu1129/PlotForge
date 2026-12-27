@@ -57,6 +57,14 @@ def test_data(tmp_path):
     assert len(p.plot_line(data={"A": df, "B": df}, show_in_one=False).figures) == 2
 
 
+def test_export_metadata(tmp_path):
+    result = Plotter(show=False, result="unified").plot_step([0, 1], [1, 2])
+    credits = "数据来源 · © Example"
+    path = result.save(tmp_path / "figure.png", dpi=72, metadata={"Description": credits})
+    with Image.open(path) as image:
+        assert image.info["Description"] == credits
+
+
 def test_tables():
     df = pd.DataFrame(dict(x=[1, 2, 1, 2], y=[1, 1, 2, 2], v=[1, 3, 2, 4]))
     assert grid(df, "x", "y", "v")[2].tolist() == [[1, 3], [2, 4]]

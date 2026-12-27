@@ -1,5 +1,6 @@
 """Opt-in geometric figure audit. Diagnostics only; no automatic repairs."""
 from numbers import Real
+from functools import wraps
 import numpy as np
 from matplotlib.backends.backend_agg import FigureCanvasAgg
 from matplotlib.collections import PathCollection
@@ -245,6 +246,21 @@ def _figure_list(source):
     raise TypeError("check_quality 需要 PlotForge 绘图结果或 Matplotlib Figure（不支持单独的位图）")
 
 
+def _font_audit(function):
+    @wraps(function)
+    def wrapper(source, **kwargs):
+        from ..styles.fonts import font_context, apply_fonts
+        figures = _figure_list(source)
+        if isinstance(source, MPLFigure) and not hasattr(source, "_plotforge_family"):
+            return function(source, **kwargs)
+        with font_context(getattr(figures[-1], "_plotforge_family", None) if figures else None):
+            for fig in figures:
+                apply_fonts(fig)
+            return function(source, **kwargs)
+    return wrapper
+
+
+@_font_audit
 def check_quality(source, *, min_font_pt=8.0, overlap_ratio=.25, tolerance_pt=1.0,
                   check_legend=True, ignore=(), ignore_codes=(), max_issues=200,
                   prepare=True, tight_export=None):

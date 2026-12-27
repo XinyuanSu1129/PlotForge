@@ -23,9 +23,9 @@ style = Style(
     title="2016–2025 年收录文献数（n = 336）",  # 整幅图标题
     canvas=Canvas(size=(10.5, 5), gradient=None, palette=palette),  # 画布与背景，size 单位为英寸
     frame=Frame(
-        direction="out",
-        top=False,
-        right=False,
+        direction="in",
+        top=True,
+        right=True,
         length=3.5,
         border=0.8,
         color="#4a6270",

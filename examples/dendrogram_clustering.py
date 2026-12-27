@@ -25,9 +25,9 @@ palette = ("#225877", "#d06a43", "#239588", "#876297", "#dca138", "#539bba")
 style = Style(
     canvas=Canvas(gradient=None, palette=palette),  # 画布与背景，size 单位为英寸
     frame=Frame(
-        direction="out",
-        top=False,
-        right=False,
+        direction="in",
+        top=True,
+        right=True,
         length=3.5,
         border=0.8,
         color="#4a6270",
@@ -50,6 +50,7 @@ p = Plotter(
 p.dendrogram_clustering(
     show_result=False,  # 是否向终端打印详细统计结果
     hide_x=True,  # 是否隐藏树叶样本编号
+    hide_top=False, hide_bottom=False, hide_right=False,  # 保留四周边框
     above_color="#52677a",
     tree_linewidth=1.6,
     method="ward",

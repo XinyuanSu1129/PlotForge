@@ -2070,7 +2070,7 @@ labels、before、after 长度相同。stages 默认为前、后，increase 与 
 |save_path|True|保存目录或开关|
 |dpi|600|保存分辨率|
 
-### [plot_sankey](examples/plot_sankey.py) · 双列桑基图
+### [plot_sankey](examples/plot_sankey.py) · 多阶段桑基图
 
 [预览](examples/images/plot_sankey.png)
 
@@ -2079,6 +2079,7 @@ labels、before、after 长度相同。stages 默认为前、后，increase 与 
 |source|必填|每条流的起点类别|
 |target|必填|每条流的终点类别|
 |values|必填|与流对应的正权重，相同路径相加|
+|via|None|中间阶段。省略时为双列图。一个阶段传长度 N 的序列或表格列名，多个阶段按顺序传入 S 个等长序列 (S,N)|
 |gap|0.035|节点间距相对于总流量高度的比例|
 |node_width|0.025|节点宽度相对于流带跨度的比例|
 |alpha|0.48|透明度参数，1 为不透明|
@@ -2162,3 +2163,524 @@ labels、before、after 长度相同。stages 默认为前、后，increase 与 
 |width_height|[7, 6]|画布英寸尺寸，别名 figure_size|
 |save_path|True|保存目录或开关|
 |dpi|600|分辨率|
+
+<!-- BEGIN ADVANCED PARAMETER TABLE -->
+## 科研专项扩展方法
+
+参数、默认值与约束来自当前源码。通用轴和画布请使用 config。
+
+### 泰勒图 · `plot_taylor`
+[完整示例](examples/plot_taylor.py) · [样图](examples/images/plot_taylor.png)
+`(self, observed, predicted, *, labels=None, normalize=False, point_area=75, width_height=(7.2, 6), save_path=True, dpi=600)`
+
+|参数|数据形状 / 单位|默认值|说明|
+|---|---|---|---|
+|observed|(N,) finite; same observations as predicted|<code>必填</code>|(N,) 同批参考观测|
+|predicted|(N,) or (M,N); row=model, column=observation|<code>必填</code>|(N,) 或 (M,N)，每行一个模型|
+|labels|(M,) or None|<code>None</code>|M 个模型名称|
+|normalize|见签名与示例|<code>False</code>|用观测标准差归一标准差和中心化 RMSE|
+|point_area|pt^2|<code>75</code>|标记面积 pt²|
+|width_height|(2,) width,height / inch|<code>[7.2, 6]</code>||
+|save_path|见签名与示例|<code>True</code>||
+|dpi|pixels/inch|<code>600</code>||
+
+- N≥2; reference/model variation nonzero; one model per row; centered RMSE uses population standard deviation; normalize=True divides displayed deviation and centered RMSE by observation SD; statistics std/centered_rmse use original units; plotted_reference_std/plotted_std/plotted_centered_rmse use display units.
+
+### 概率校准曲线 · `plot_calibration`
+[完整示例](examples/plot_calibration.py) · [样图](examples/images/plot_calibration.png)
+`(self, y_true, y_score, *, positive=1, bins=10, strategy='uniform', line_width=2, marker_size=6, width_height=(6.8, 5.6), save_path=True, dpi=600)`
+
+|参数|数据形状 / 单位|默认值|说明|
+|---|---|---|---|
+|y_true|(N,) binary labels|<code>必填</code>|真实二分类标签|
+|y_score|(N,) finite probabilities [0,1] / fraction|<code>必填</code>|正类预测概率 (N,)，范围 [0,1]|
+|positive|见签名与示例|<code>1</code>|正类标签|
+|bins|见签名与示例|<code>10</code>|目标箱数（分位数边界重合时合并）|
+|strategy|见签名与示例|<code>&#x27;uniform&#x27;</code>|uniform 等宽 / quantile 分位数|
+|line_width|pt|<code>2</code>||
+|marker_size|pt|<code>6</code>||
+|width_height|(2,) width,height / inch|<code>[6.8, 5.6]</code>||
+|save_path|见签名与示例|<code>True</code>||
+|dpi|pixels/inch|<code>600</code>||
+
+- Exactly two classes; positive must occur; probabilities in [0,1]; bins positive integer; strategy uniform/quantile; empty bins remain missing, break the plotted line and keep zero counts.
+
+### 自相关函数图 · `plot_acf`
+[完整示例](examples/plot_acf.py) · [样图](examples/images/plot_acf.png)
+`(self, values, *, max_lags=None, confidence_level=0.95, line_width=1.5, marker_size=5, width_height=(8, 4.5), save_path=True, dpi=600)`
+
+|参数|数据形状 / 单位|默认值|说明|
+|---|---|---|---|
+|values|(N,) equidistant sequence; preserve temporal order|<code>必填</code>|保留真实时间顺序的等间隔一维序列|
+|max_lags|integer or None / sample steps|<code>None</code>|最大滞后期，小于序列长度|
+|confidence_level|fraction|<code>0.95</code>|0-1；None 不显示 ±z/sqrt(N) 白噪声参考线|
+|line_width|pt|<code>1.5</code>||
+|marker_size|pt|<code>5</code>||
+|width_height|(2,) width,height / inch|<code>[8, 4.5]</code>||
+|save_path|见签名与示例|<code>True</code>||
+|dpi|pixels/inch|<code>600</code>||
+
+- Finite nonconstant ordered sequence; masked/missing observations are rejected to preserve the time grid; 1≤max_lags<N; white-noise confidence lines are only diagnostic approximations.
+
+### Kaplan–Meier 生存曲线 · `plot_kaplan_meier`
+[完整示例](examples/plot_kaplan_meier.py) · [样图](examples/images/plot_kaplan_meier.png)
+`(self, durations, events, *, confidence_level=0.95, line_width=2, marker_size=7, width_height=(7.6, 5), save_path=True, dpi=600)`
+
+|参数|数据形状 / 单位|默认值|说明|
+|---|---|---|---|
+|durations|(N,) nonnegative times / user-defined time unit|<code>必填</code>|非负持续时间（同一单位）|
+|events|(N,) binary 1=event, 0=right-censor|<code>必填</code>|1 事件，0 右删失；与 durations 同形|
+|confidence_level|fraction|<code>0.95</code>|Greenwood log-log 近似置信区间，None 不显示|
+|line_width|pt|<code>2</code>||
+|marker_size|pt|<code>7</code>||
+|width_height|(2,) width,height / inch|<code>[7.6, 5]</code>||
+|save_path|见签名与示例|<code>True</code>||
+|dpi|pixels/inch|<code>600</code>||
+
+- Same observation order and time unit; nonnegative times; event flags 0/1; same-time events precede censoring; Greenwood log-log interval is approximate.
+
+### 回归影响诊断图 · `plot_influence`
+[完整示例](examples/plot_influence.py) · [样图](examples/images/plot_influence.png)
+`(self, leverage, residuals, cooks_distance, *, labels=None, annotate_top=3, leverage_threshold=None, point_area=30, max_point_area=420, width_height=(7.6, 5), save_path=True, dpi=600)`
+
+|参数|数据形状 / 单位|默认值|说明|
+|---|---|---|---|
+|leverage|(N,) in [0,1]|<code>必填</code>|帽子矩阵对角杠杆值，[0,1]|
+|residuals|(N,) studentized residuals|<code>必填</code>|学生化残差（明确计算约定）|
+|cooks_distance|(N,) nonnegative|<code>必填</code>|非负 Cook 距离；用于气泡面积及标注选择|
+|labels|(N,) or None|<code>None</code>|每个样本的识别标签|
+|annotate_top|见签名与示例|<code>3</code>|注记最大的 Cook 距离的样本数|
+|leverage_threshold|见签名与示例|<code>None</code>|可选杠杆值参考阈值（不自动猜自由度）|
+|point_area|pt^2|<code>30</code>||
+|max_point_area|pt^2|<code>420</code>||
+|width_height|(2,) width,height / inch|<code>[7.6, 5]</code>||
+|save_path|见签名与示例|<code>True</code>||
+|dpi|pixels/inch|<code>600</code>||
+
+- Provide externally computed leverage, studentized residuals and Cook distance aligned by sample; not a fitting method; marker area encodes Cook distance.
+
+### 显著性分区漏斗图 · `plot_contour_funnel`
+[完整示例](examples/plot_contour_funnel.py) · [样图](examples/images/plot_contour_funnel.png)
+`(self, effect, standard_errors, *, null_effect=0.0, reference=None, point_area=34, width_height=(7.4, 5.4), save_path=True, dpi=600)`
+
+|参数|数据形状 / 单位|默认值|说明|
+|---|---|---|---|
+|effect|(N,) effect estimates on a common scale / user-defined common effect scale|<code>必填</code>|已计算效应量（例如 log OR）|
+|standard_errors|(N,) >0 / same effect scale|<code>必填</code>|正的标准误，非方差|
+|null_effect|见签名与示例|<code>0.0</code>|原假设的效应位置|
+|reference|见签名与示例|<code>None</code>|可选用户已计算总体效应；不自动汇总|
+|point_area|pt^2|<code>34</code>|数据点面积 pt²|
+|width_height|(2,) width,height / inch|<code>[7.4, 5.4]</code>||
+|save_path|见签名与示例|<code>True</code>||
+|dpi|pixels/inch|<code>600</code>||
+
+- Both vectors aligned; standard errors strictly positive; significance contours use two-sided normal approximation about null_effect; asymmetry does not establish publication bias.
+
+### 函数型箱线图 · `plot_functional_boxplot`
+[完整示例](examples/plot_functional_boxplot.py) · [样图](examples/images/plot_functional_boxplot.png)
+`(self, x, samples, *, central_fraction=0.5, fence_factor=1.5, line_width=2, width_height=(8, 4.8), save_path=True, dpi=600)`
+
+|参数|数据形状 / 单位|默认值|说明|
+|---|---|---|---|
+|x|(N,) strictly increasing common grid|<code>必填</code>|严格递增共同网格 (N,)，深度使用各采样点等权|
+|samples|(M,N); row=complete function|<code>必填</code>|(M,N)，每行一条完整函数|
+|central_fraction|fraction|<code>0.5</code>|中央曲线比例（0-1，向上取整）|
+|fence_factor|见签名与示例|<code>1.5</code>|中央包络膨胀系数，用于判定整条曲线离群|
+|line_width|pt|<code>2</code>||
+|width_height|(2,) width,height / inch|<code>[8, 4.8]</code>||
+|save_path|见签名与示例|<code>True</code>||
+|dpi|pixels/inch|<code>600</code>||
+
+- Complete finite curves share a strictly increasing grid; ranks use modified band depth with equally weighted sample points, not pointwise quantiles; central_fraction in (0,1).
+
+### 列联表马赛克图 · `plot_mosaic`
+[完整示例](examples/plot_mosaic.py) · [样图](examples/images/plot_mosaic.png)
+`(self, values, *, row_labels=None, column_labels=None, annotate=True, line_width=1, width_height=(8, 5), save_path=True, dpi=600)`
+
+|参数|数据形状 / 单位|默认值|说明|
+|---|---|---|---|
+|values|(R,C) nonnegative contingency frequency matrix or DataFrame / counts or frequency weights|<code>必填</code>|非负交叉频数 (R,C) 或 DataFrame|
+|row_labels|(R,) or None|<code>None</code>|R 个首类别标签，DataFrame 默认 index|
+|column_labels|(C,) or None|<code>None</code>|C 个次类别标签，DataFrame 默认 columns|
+|annotate|见签名与示例|<code>True</code>|是否在较大格内标注频数和总占比|
+|line_width|pt|<code>1</code>||
+|width_height|(2,) width,height / inch|<code>[8, 5]</code>||
+|save_path|见签名与示例|<code>True</code>||
+|dpi|pixels/inch|<code>600</code>||
+
+- Nonnegative finite frequencies; total >0; row/column labels match dimensions; zero cells are not drawn; area proportional to total frequency.
+
+### 单样本 SHAP 贡献瀑布图 · `plot_shap_waterfall`
+[完整示例](examples/plot_shap_waterfall.py) · [样图](examples/images/plot_shap_waterfall.png)
+`(self, base_value, contributions, labels, *, sort=True, max_display=None, output_label='Model output', width_height=(8, 5.2), save_path=True, dpi=600)`
+
+|参数|数据形状 / 单位|默认值|说明|
+|---|---|---|---|
+|base_value|scalar / model output scale|<code>必填</code>|该样本所在背景模型输出的基线|
+|contributions|(N,) signed contributions / model output scale|<code>必填</code>|各特征有符号 SHAP 值，与基线同一输出尺度|
+|labels|(N,) feature names|<code>必填</code>|特征名称，一个值对应一个名称|
+|sort|见签名与示例|<code>True</code>|按绝对贡献降序（不改变加性结果）|
+|max_display|见签名与示例|<code>None</code>|最多显示项数（正整数），超出的贡献合成一项保留总和；超过特征数则全部显示|
+|output_label|见签名与示例|<code>&#x27;Model output&#x27;</code>|输出尺度说明，如 log odds 或 measured units|
+|width_height|(2,) width,height / inch|<code>[8, 5.2]</code>||
+|save_path|见签名与示例|<code>True</code>||
+|dpi|pixels/inch|<code>600</code>||
+
+- Base plus sum(contributions) equals displayed output, on one consistent model-output scale; labels and contributions align; max_display is a positive integer or None, values ≥ feature count display all; no SHAP estimation or rescaling.
+
+### DET 检测错误权衡曲线 · `plot_det`
+[完整示例](examples/plot_det.py) · [样图](examples/images/plot_det.png)
+`(self, y_true, y_score, *, positive=1, line_width=2, width_height=(6.7, 5.4), save_path=True, dpi=600)`
+
+|参数|数据形状 / 单位|默认值|说明|
+|---|---|---|---|
+|y_true|(N,) binary labels|<code>必填</code>|二分类真实标签|
+|y_score|(N,) finite scores / user-defined score scale|<code>必填</code>|正类分数，越大越支持正类|
+|positive|见签名与示例|<code>1</code>|正类标签|
+|line_width|pt|<code>2</code>||
+|width_height|(2,) width,height / inch|<code>[6.7, 5.4]</code>||
+|save_path|见签名与示例|<code>True</code>||
+|dpi|pixels/inch|<code>600</code>||
+
+- Two classes, explicitly identified positive class; higher scores support that class; endpoints transformed to a finite display scale, not changed in statistics.
+
+### 遗址分区采样的欧氏 Voronoi 图 · `plot_voronoi`
+[完整示例](examples/plot_voronoi.py) · [样图](examples/images/plot_voronoi.png)
+`(self, points, *, boundary=None, values=None, labels=None, cmap='viridis', point_area=24, point_color='#223b47', line_width=0.8, edge_color='#ffffff', alpha=0.8, colorbar_label='', width_height=(7, 5), save_path=True, dpi=600)`
+
+|参数|数据形状 / 单位|默认值|说明|
+|---|---|---|---|
+|points|(N,2) distinct planar coordinates|<code>必填</code>|N×2 平面采样点；须在同一投影/长度单位坐标系内，不可直接使用经纬度|
+|boundary|(4,) xmin,xmax,ymin,ymax \| (M,2) convex polygon \| None|<code>None</code>|(xmin,xmax,ymin,ymax) 或有序凸多边形顶点 (M,2)，None 为包围盒外扩10%|
+|values|(N,) or None|<code>None</code>|与 N 点一一对应的颜色数值，不进行空间插值|
+|labels|(N,) or None|<code>None</code>|与 N 点一一对应的点标签|
+|cmap|见签名与示例|<code>&#x27;viridis&#x27;</code>|连续颜色色带|
+|point_area|pt^2|<code>24</code>|采样点面积，pt²|
+|point_color|见签名与示例|<code>&#x27;#223b47&#x27;</code>|采样点颜色|
+|line_width|pt|<code>0.8</code>|胞元边线宽，pt|
+|edge_color|见签名与示例|<code>&#x27;#ffffff&#x27;</code>|胞元边线颜色|
+|alpha|fraction|<code>0.8</code>|胞元不透明度，0–1|
+|colorbar_label|见签名与示例|<code>&#x27;&#x27;</code>|数值与单位|
+|width_height|(2,) width,height / inch|<code>[7, 5]</code>|画布宽高，英寸|
+|save_path|见签名与示例|<code>True</code>|保存目录或布尔开关|
+|dpi|pixels/inch|<code>600</code>|保存分辨率|
+
+- Use planar coordinates in a common projected or length-unit system; convex finite boundary, unique points, one label/value per point; no interpolation or inferred CRS.
+
+### 风速等级风玫瑰图 · `plot_windrose_speed`
+[完整示例](examples/plot_windrose_speed.py) · [样图](examples/images/plot_windrose_speed.png)
+`(self, directions, speed, *, speed_bins=(2.0, 5.0, 10.0), calm_threshold=0.5, speed_unit='m/s', directions_count=16, cmap='viridis', bar_width=0.86, alpha=0.86, edge_color='white', line_width=0.3, width_height=(7, 6), save_path=True, dpi=600)`
+
+|参数|数据形状 / 单位|默认值|说明|
+|---|---|---|---|
+|directions|(N,) meteorological origin direction in degree; NaN only for calm / degree|<code>必填</code>|气象来向，0/360 北，90 东，单位度；静风可为 NaN|
+|speed|(N,) nonnegative wind speed / speed_unit|<code>必填</code>|每次观测非负风速，与 directions 等长|
+|speed_bins|(K,) strictly increasing inner speed cutpoints / speed_unit|<code>[2.0, 5.0, 10.0]</code>|递增内部切点，不含静风阈值；尾箱自动到无穷|
+|calm_threshold|speed_unit|<code>0.5</code>|风速 <= 阈值计为静风，不计方位|
+|speed_unit|见签名与示例|<code>&#x27;m/s&#x27;</code>|m/s、kt 或 km/h|
+|directions_count|见签名与示例|<code>16</code>|方向扇区数，4–72|
+|cmap|见签名与示例|<code>&#x27;viridis&#x27;</code>|风速等级色带|
+|bar_width|sector fraction|<code>0.86</code>|扇区宽度比例 (0,1]|
+|alpha|fraction|<code>0.86</code>|不透明度|
+|edge_color|见签名与示例|<code>&#x27;white&#x27;</code>|扇区边线色|
+|line_width|pt|<code>0.3</code>|扇区边线宽 pt|
+|width_height|(2,) width,height / inch|<code>[7, 6]</code>|画布宽高 英寸|
+|save_path|见签名与示例|<code>True</code>|保存目录或布尔开关|
+|dpi|pixels/inch|<code>600</code>|保存分辨率|
+
+- 0/360° north, 90° east; directions and speed align; calm≤calm_threshold included in total denominator but not directional bins; speed bins above threshold and strictly increasing.
+
+### 风羽场 · `plot_wind_barbs`
+[完整示例](examples/plot_wind_barbs.py) · [样图](examples/images/plot_wind_barbs.png)
+`(self, positions, u, v, *, speed_unit='m/s', stride=1, barb_length=7, color_by_speed=True, cmap='viridis', colorbar_label=None, flip_barb=False, line_width=0.7, alpha=0.95, width_height=(8, 5), save_path=True, dpi=600)`
+
+|参数|数据形状 / 单位|默认值|说明|
+|---|---|---|---|
+|positions|(N,2) or (R,C,2) planar positions|<code>必填</code>|N×2 点位置或 M×N×2 网格，平面坐标；+x东，+y北|
+|u|(N,) or (R,C) eastward flow component / speed_unit|<code>必填</code>|东向风矢量分量（流向），shape=positions.shape[:-1]|
+|v|same shape as u / speed_unit|<code>必填</code>|北向风矢量分量（流向），与 u 同形，NaN 任一缺测则整支留空|
+|speed_unit|见签名与示例|<code>&#x27;m/s&#x27;</code>|输入 m/s、kt 或 km/h；风羽按 kt 换算，色条保持输入单位|
+|stride|grid samples|<code>1</code>|散点步长，网格中分别抽取行与列|
+|barb_length|pt|<code>7</code>|风羽长度 pt|
+|color_by_speed|见签名与示例|<code>True</code>|按输入风速着色|
+|cmap|见签名与示例|<code>&#x27;viridis&#x27;</code>|连续颜色色带|
+|colorbar_label|见签名与示例|<code>None</code>|色条标签，默认 Speed (输入单位)|
+|flip_barb|见签名与示例|<code>False</code>|是否镜像羽片（例如南半球绘图约定）|
+|line_width|pt|<code>0.7</code>|风羽线宽 pt|
+|alpha|fraction|<code>0.95</code>|不透明度|
+|width_height|(2,) width,height / inch|<code>[8, 5]</code>|画布宽高英寸|
+|save_path|见签名与示例|<code>True</code>|保存目录或布尔开关|
+|dpi|pixels/inch|<code>600</code>|保存分辨率|
+
+- u and v are vector flow components aligned to positions, +x east/+y north; NaN or masked component leaves that barb blank; no missing value is interpreted as calm; convert m/s, km/h, or kt to knots for barb glyphs.
+
+### 气象站填图 · `plot_weather_stations`
+[完整示例](examples/plot_weather_stations.py) · [样图](examples/images/plot_weather_stations.png)
+`(self, positions, *, coordinate_system, temperature=None, dewpoint=None, pressure=None, cloud_cover=None, u=None, v=None, speed_unit='m/s', station_ids=None, boundary=None, min_distance=0.0, barb_length=7, point_area=50, color='#244a56', width_height=(8, 5.5), save_path=True, dpi=600)`
+
+|参数|数据形状 / 单位|默认值|说明|
+|---|---|---|---|
+|positions|(N,2) planar east/north or regional WGS84 lon/lat|<code>必填</code>|N×2 坐标，+x 东、+y 北|
+|coordinate_system|见签名与示例|<code>必填</code>|cartesian（同单位平面坐标）或 lonlat（区域 WGS84 经度、纬度，单位度）|
+|temperature|(N,) or None / °C|<code>None</code>|摄氏温度，逐站对应；NaN 留空，左上|
+|dewpoint|(N,) or None / °C|<code>None</code>|摄氏露点，逐站对应；NaN 留空，左下|
+|pressure|(N,) or None / hPa|<code>None</code>|完整 hPa 数值与位置对应；NaN 留空，右上|
+|cloud_cover|(N,) integer oktas 0–8 or None / oktas|<code>None</code>|0–8 整数八分量；NaN 未知用点线空圆|
+|u|(N,) or None / speed_unit|<code>None</code>|东向风分量（流向），逐站对应；缺任一分量则不绘风羽|
+|v|(N,) or None / speed_unit|<code>None</code>|北向风分量（流向）|
+|speed_unit|见签名与示例|<code>&#x27;m/s&#x27;</code>|m/s、kt、km/h；羽片始终按 kt|
+|station_ids|(N,) or None|<code>None</code>|逐站标签，显示在右下|
+|boundary|(M,2) or None|<code>None</code>|可选同坐标系局地边界多边形，不做地图投影|
+|min_distance|coordinate units or km (regional lonlat)|<code>0.0</code>|按原始输入顺序保留相隔至少此距离的站；平面坐标单位或 lonlat 局地近似 km|
+|barb_length|pt|<code>7</code>|风羽长度 pt|
+|point_area|pt^2|<code>50</code>|站点圆面积 pt²|
+|color|见签名与示例|<code>&#x27;#244a56&#x27;</code>|风羽及站点符号颜色|
+|width_height|(2,) width,height / inch|<code>[8, 5.5]</code>|画布宽高英寸|
+|save_path|见签名与示例|<code>True</code>|保存目录或布尔开关|
+|dpi|pixels/inch|<code>600</code>|保存分辨率|
+
+- Declare coordinate_system=cartesian or lonlat; align station arrays and station labels by row position, not pandas indexes; missing/masked observations remain missing; cloud cover integer 0–8; regional lonlat display is not a map projection and cloud symbols are schematic, not complete WMO coding.
+
+### 多孔材料三维体素（示意掩码，不是显微 CT 实测或形貌重建） · `plot_voxels`
+[完整示例](examples/plot_voxels.py) · [样图](examples/images/plot_voxels.png)
+`(self, occupied, *, spacing=(1.0, 1.0, 1.0), origin=(0.0, 0.0, 0.0), values=None, cmap='viridis', color=None, edge_color='#ffffff70', line_width=0.35, alpha=1.0, elevation=24, azimuth=-55, z_label='', colorbar_label='', width_height=(7, 6), save_path=True, dpi=600)`
+
+|参数|数据形状 / 单位|默认值|说明|
+|---|---|---|---|
+|occupied|(X,Y,Z) boolean or 0/1 occupancy grid|<code>必填</code>|三维 0/1 掩码，shape=(Nx,Ny,Nz)，True 表示占据|
+|spacing|(3,) positive voxel edge lengths / user-defined physical length unit|<code>[1.0, 1.0, 1.0]</code>|x/y/z 体素间距，物理单位（3正值）|
+|origin|(3,) grid edge origin / same length unit|<code>[0.0, 0.0, 0.0]</code>|x/y/z 起始格边坐标|
+|values|same shape as occupied or None|<code>None</code>|同形标量场，仅占据位置要求有限值，颜色编码数值|
+|cmap|见签名与示例|<code>&#x27;viridis&#x27;</code>|连续色带|
+|color|见签名与示例|<code>None</code>|无 values 时的实体颜色|
+|edge_color|见签名与示例|<code>&#x27;#ffffff70&#x27;</code>|体素描边颜色|
+|line_width|pt|<code>0.35</code>|描边线宽 pt|
+|alpha|fraction|<code>1.0</code>|体素不透明度|
+|elevation|degree|<code>24</code>|观察仰角，单位度|
+|azimuth|degree|<code>-55</code>|水平方位角，单位度|
+|z_label|见签名与示例|<code>&#x27;&#x27;</code>|z 坐标量和单位|
+|colorbar_label|见签名与示例|<code>&#x27;&#x27;</code>|色条量名及单位|
+|width_height|(2,) width,height / inch|<code>[7, 6]</code>|画布宽高英寸|
+|save_path|见签名与示例|<code>True</code>|保存目录或布尔开关|
+|dpi|pixels/inch|<code>600</code>|保存分辨率|
+
+- Three-dimensional occupancy only; masked/unknown occupied cells are rejected; spacing positive; values finite where occupied; scalar colors and colorbar share one normalization even for constant data; only exposed faces drawn; physical volume based on provided spacing.
+
+### 不规则采样三角曲面 · `plot_trisurface`
+[完整示例](examples/plot_trisurface.py) · [样图](examples/images/plot_trisurface.png)
+`(self, x, y, z, *, triangles=None, mask=None, cmap='viridis', line_width=0.15, edge_color='#ffffff80', alpha=0.94, elevation=28, azimuth=-55, z_label='', colorbar_label='', width_height=(7, 6), save_path=True, dpi=600)`
+
+|参数|数据形状 / 单位|默认值|说明|
+|---|---|---|---|
+|x|(N,) unique planar point coordinate x / user-defined coordinate unit|<code>必填</code>|一维 x 坐标，每个点有唯一平面坐标|
+|y|(N,) aligned y / same coordinate unit|<code>必填</code>|一维 y 坐标，与 x 等长|
+|z|(N,) aligned height / user-defined height unit|<code>必填</code>|一维高度，与 x、y 等长|
+|triangles|(M,3) integer 0-based vertex indices or None|<code>None</code>|可选 M×3 零基顶点索引，否则 Delaunay 三角化（覆盖凸包）|
+|mask|(M,) boolean triangle mask or None|<code>None</code>|可选逐三角 0/1，True 遮挡；必须给出 triangles|
+|cmap|见签名与示例|<code>&#x27;viridis&#x27;</code>|连续数值色带|
+|line_width|pt|<code>0.15</code>|三角网线宽 pt|
+|edge_color|见签名与示例|<code>&#x27;#ffffff80&#x27;</code>|三角网线颜色|
+|alpha|fraction|<code>0.94</code>|曲面不透明度|
+|elevation|degree|<code>28</code>|观察仰角 度|
+|azimuth|degree|<code>-55</code>|水平观察方位角 度|
+|z_label|见签名与示例|<code>&#x27;&#x27;</code>|高度轴量名及单位|
+|colorbar_label|见签名与示例|<code>&#x27;&#x27;</code>|色条量名及单位|
+|width_height|(2,) width,height / inch|<code>[7, 6]</code>|画布宽高英寸|
+|save_path|见签名与示例|<code>True</code>|保存目录或布尔开关|
+|dpi|pixels/inch|<code>600</code>|保存分辨率|
+
+- x/y/z equal length, point coordinates unique; supply explicit triangles/mask for holes and concave boundaries; defaults for display limits use vertices of retained triangles only; default Delaunay covers convex hull only; not for folded or vertical surfaces.
+
+### 颜料 xy 色度位置比较（合成示例），底图取自 CIE 标准色度轨迹 · `plot_chromaticity`
+[完整示例](examples/plot_chromaticity.py) · [样图](examples/images/plot_chromaticity.png)
+`(self, x, y, *, groups=None, spectral_locus=None, gamut=None, white_point=None, wavelength_labels=None, color_background=True, point_area=55, line_width=1.35, width_height=(7.2, 6.4), save_path=True, dpi=600)`
+
+|参数|数据形状 / 单位|默认值|说明|
+|---|---|---|---|
+|x|(N,) dimensionless x chromaticity / dimensionless|<code>必填</code>|色度横坐标，(N,)，无量纲|
+|y|(N,) dimensionless y chromaticity / dimensionless|<code>必填</code>|色度纵坐标，(N,)，无量纲；不等于亮度 Y|
+|groups|(N,) or None|<code>None</code>|可选组标签，与 x、y 等长|
+|spectral_locus|(K,3) or (K,4) wavelength[nm],x,y[,z] \| None|<code>None</code>|严格按波长升序的 (K,3) 或 (K,4) 表：[λ(nm), x, y, (z)]；None 使用 CIE 2019 官方标准|
+|gamut|(M,2) chromaticity polygon or None|<code>None</code>|可选已知色域的 xy 多边形顶点 (M,2)|
+|white_point|(2,) xy or None|<code>None</code>|可选明确观察者与光源条件的白点 (2,)|
+|wavelength_labels|(L,) existing wavelengths nm or None / nm|<code>None</code>|要标注且在轨迹中实际存在的波长（nm）；None 自动标常见波长（仅默认轨迹）|
+|color_background|见签名与示例|<code>True</code>|显示近似 sRGB 色域内着色；仅视觉辅助，不用于真实色差计算|
+|point_area|pt^2|<code>55</code>|散点面积 pt²|
+|line_width|pt|<code>1.35</code>|线宽 pt|
+|width_height|(2,) width,height / inch|<code>[7.2, 6.4]</code>||
+|save_path|见签名与示例|<code>True</code>||
+|dpi|pixels/inch|<code>600</code>||
+
+- CIE 1931 2° observer: x≥0, y≥0, x+y≤1; input precomputed chromaticity rather than RGB or luminance Y. Default spectral locus is CIE standard data; colored background only approximate sRGB visual guide, not a color difference computation.
+
+### Harris 地层关系：年轻地层在上、早期地层在下 · `plot_harris`
+[完整示例](examples/plot_harris.py) · [样图](examples/images/plot_harris.png)
+`(self, younger, older, *, nodes=None, node_groups=None, transitive_reduction=True, arrows=False, node_width=0.8, node_height=0.48, line_width=1.1, width_height=(9, 6.0), save_path=True, dpi=600)`
+
+|参数|数据形状 / 单位|默认值|说明|
+|---|---|---|---|
+|younger|(N,) younger stratigraphic unit labels|<code>必填</code>|年轻地层单元名称序列（每条边的上端），允许无边时为空|
+|older|(N,) matched older labels|<code>必填</code>|较早地层单元名称序列，与 younger 等长|
+|nodes|(K,) unique unit labels or None|<code>None</code>|全部唯一节点名称（可含孤立节点）；None 由边推导|
+|node_groups|mapping[node, group] or None|<code>None</code>|可选 {节点名称: 色组名} 映射；不声明组间年代关系|
+|transitive_reduction|见签名与示例|<code>True</code>|删除由其他路径已推导的边；False 保留直接输入关系|
+|arrows|见签名与示例|<code>False</code>|是否画向较早地层的箭头|
+|node_width|layout data coordinates|<code>0.8</code>|节点框的数据坐标宽度|
+|node_height|layout data coordinates|<code>0.48</code>|节点框的数据坐标高度|
+|line_width|pt|<code>1.1</code>|边线宽 pt|
+|width_height|(2,) width,height / inch|<code>[9, 6.0]</code>||
+|save_path|见签名与示例|<code>True</code>||
+|dpi|pixels/inch|<code>600</code>||
+
+- Each directed younger→older edge is a stated stratigraphic relation; equal lengths; nonempty nonmissing node labels; no self edges/cycles. Isolated units may be included. Transitive reduction removes redundant inferred edges, not archaeological events.
+
+### 同一单位下，矿源参照和模拟样品的元素相对浓度曲线 · `plot_geochemical_spider`
+[完整示例](examples/plot_geochemical_spider.py) · [样图](examples/images/plot_geochemical_spider.png)
+`(self, elements, values, reference, *, labels=None, below_detection=None, reference_label='参考组成', line_width=1.5, marker='o', marker_size=5, width_height=(10, 5.6), save_path=True, dpi=600)`
+
+|参数|数据形状 / 单位|默认值|说明|
+|---|---|---|---|
+|elements|(P,) unique ordered element labels|<code>必填</code>|唯一元素名称序列 (P,)|
+|values|(P,) or (S,P); row=sample / user-defined common concentration units|<code>必填</code>|样本浓度 (P,) 或 (S,P)，每行一套元素，未屏蔽值必须为正|
+|reference|(P,) or mapping[element, positive reference value] / same concentration unit|<code>必填</code>|同量纲正参考浓度 (P,) 或 {元素名: 浓度}，不会自动假定地球化学基准|
+|labels|(S,) or None|<code>None</code>|系列名称 (S,)；None 生成编号|
+|below_detection|same shape as values; bool mask or None|<code>None</code>|values 同形的布尔掩码；True 表示不绘制该点并中断曲线|
+|reference_label|见签名与示例|<code>&#x27;参考组成&#x27;</code>|参考浓度来源名称|
+|line_width|pt|<code>1.5</code>|线宽 pt|
+|marker|见签名与示例|<code>&#x27;o&#x27;</code>|标记样式|
+|marker_size|pt|<code>5</code>|标记大小 pt（直径）|
+|width_height|(2,) width,height / inch|<code>[10, 5.6]</code>||
+|save_path|见签名与示例|<code>True</code>||
+|dpi|pixels/inch|<code>600</code>||
+
+- Reference and samples share units and element order; sample labels follow row positions, not pandas indexes; positive concentrations for unmasked values; reference strictly positive. Masked below-detection values break the plotted curve; no silent substitution or automatic source discrimination.
+
+### TAS 风格通用分区图 · `plot_classification`
+[完整示例](examples/plot_classification.py) · [样图](examples/images/plot_classification.png)
+`(self, x, y, regions, scheme, *, groups=None, point_area=45, line_width=1.15, label_regions=True, width_height=(8, 6), save_path=True, dpi=600)`
+
+|参数|数据形状 / 单位|默认值|说明|
+|---|---|---|---|
+|x|(N,) numeric x / declared composition/coordinate unit|<code>必填</code>|(N,) 数值坐标，例如 SiO₂ 的无水基准质量百分数|
+|y|(N,) numeric y / declared composition/coordinate unit|<code>必填</code>|(N,) 数值坐标，例如 Na₂O+K₂O 的同基准质量百分数|
+|regions|mapping[region name, array(K,2)] polygons|<code>必填</code>|{分区名: (K,2) 多边形顶点}；不自动推断正式分类边界|
+|scheme|nonempty classification scheme/source description|<code>必填</code>|分类方案及来源说明，例如标准编号；示意必须明确声明|
+|groups|(N,) or None|<code>None</code>|与 x、y 对应的组标签；不按分区自动分类样本|
+|point_area|pt^2|<code>45</code>|散点面积 pt²|
+|line_width|pt|<code>1.15</code>|边界线宽 pt|
+|label_regions|见签名与示例|<code>True</code>|显示分区名|
+|width_height|(2,) width,height / inch|<code>[8, 6]</code>||
+|save_path|见签名与示例|<code>True</code>||
+|dpi|pixels/inch|<code>600</code>||
+
+- Explicit regions and scheme required; e.g. TAS boundaries from chosen verified standard with compatible composition basis. No default authoritative classification or automatic assignment; synthetic boundaries must be disclosed.
+
+### 下半球等面积极点密度，演示模拟构造面产状的双峰方向 · `plot_stereonet`
+[完整示例](examples/plot_stereonet.py) · [样图](examples/images/plot_stereonet.png)
+`(self, strike, dip, *, projection='equal_area', bandwidth=15, levels=8, show_poles=True, cmap='viridis', colorbar_label='相对极点密度（最大值归一）', point_area=24, width_height=(7.5, 6.4), save_path=True, dpi=600)`
+
+|参数|数据形状 / 单位|默认值|说明|
+|---|---|---|---|
+|strike|(N,) right-hand-rule strike / degree|<code>必填</code>|右手规则走向 (N,)，[0,360) 度，倾向为走向+90°|
+|dip|(N,) aligned dip / degree|<code>必填</code>|对应倾角 (N,)，[0,90] 度|
+|projection|见签名与示例|<code>&#x27;equal_area&#x27;</code>|equal_area（等面积 Schmidt）或 equal_angle（等角 Wulff）|
+|bandwidth|degree|<code>15</code>|球面核角带宽（度，1–90）；密度采用轴向核而非平面距离核|
+|levels|见签名与示例|<code>8</code>|等值色带级数（整数）|
+|show_poles|见签名与示例|<code>True</code>|是否显示输入极点|
+|cmap|见签名与示例|<code>&#x27;viridis&#x27;</code>|色图名称|
+|colorbar_label|见签名与示例|<code>&#x27;相对极点密度（最大值归一）&#x27;</code>|色条标题；相对密度最大值归一为1，不是百分比或计数|
+|point_area|pt^2|<code>24</code>|极点标记面积 pt²|
+|width_height|(2,) width,height / inch|<code>[7.5, 6.4]</code>||
+|save_path|见签名与示例|<code>True</code>||
+|dpi|pixels/inch|<code>600</code>||
+
+- Right-hand-rule strike [0,360)°, dip [0,90]°; equal_area or equal_angle lower hemisphere; axial spherical kernel bandwidth in degrees, relative density normalized to max, not percentage or count.
+
+### 外部定义晶向色键渲染示例：演示三角网与逐面颜色输入，非标准晶体 IPF 色键 · `plot_ipf_key`
+[完整示例](examples/plot_ipf_key.py) · [样图](examples/images/plot_ipf_key.png)
+`(self, x, y, colors, symmetry, *, triangles=None, boundary=None, vertex_labels=None, point_area=35, line_width=1.1, width_height=(6.3, 6), save_path=True, dpi=600)`
+
+|参数|数据形状 / 单位|默认值|说明|
+|---|---|---|---|
+|x|(N,) externally symmetry-reduced projected x|<code>必填</code>|外部对称性处理后的二维投影横坐标 (N,)|
+|y|(N,) aligned y|<code>必填</code>|对应纵坐标 (N,)|
+|colors|(N,) point colors or (M,) face colors; RGB(A) or color strings|<code>必填</code>|triangles 为 None 时每点一个颜色，否则每面一个已算颜色；RGB(A) 0–1 或色号|
+|symmetry|external point group, projection and color convention|<code>必填</code>|外部采用的晶体点群、投影及颜色约定说明|
+|triangles|(M,3) externally computed 0-based face indices or None|<code>None</code>|外部给出的三角面索引 (M,3)，整数、0基；不自动生成三角网|
+|boundary|(K,2) basic domain polygon or None|<code>None</code>|基本区的边界顶点 (K,2)|
+|vertex_labels|mapping[0-based vertex index, crystallographic direction] or None|<code>None</code>|{0基节点索引: 晶向标签}，仅标注已知位置|
+|point_area|pt^2|<code>35</code>|点面积 pt²（点式色键）|
+|line_width|pt|<code>1.1</code>|边界线宽 pt|
+|width_height|(2,) width,height / inch|<code>[6.3, 6]</code>||
+|save_path|见签名与示例|<code>True</code>||
+|dpi|pixels/inch|<code>600</code>||
+
+- All coordinates, symmetry convention, colors and (if used) triangle index data are supplied by user or a trusted crystallographic computation; no RGB→orientation inference or invented crystallographic domain.
+
+### 岩盐型理想结构示意：显式晶胞基矢、分数坐标与球面半径，非实测结构参数 · `plot_crystal_cell`
+[完整示例](examples/plot_crystal_cell.py) · [样图](examples/images/plot_crystal_cell.png)
+`(self, cell, fractional, species, *, repeats=(1, 1, 1), bonds=None, radii=None, point_area=145, line_width=1.1, elevation=24, azimuth=-55, width_height=(7.5, 6.3), save_path=True, dpi=600)`
+
+|参数|数据形状 / 单位|默认值|说明|
+|---|---|---|---|
+|cell|(3,3) row=a,b,c lattice vectors / explicit user-defined length unit|<code>必填</code>|(3,3) 晶胞矩阵，每行分别为 a、b、c 矢量，其单位由用户明确|
+|fractional|(N,3) fractional atom coordinates in [0,1) / fraction|<code>必填</code>|(N,3) 每行唯一原子的分数坐标，半开区间 [0,1)|
+|species|(N,) aligned species labels|<code>必填</code>|(N,) 元素或占位种类标签|
+|repeats|(3,) positive integer repetition counts|<code>[1, 1, 1]</code>|三个正整数，沿晶格矢量复制；保留半开晶胞避免重复原子|
+|bonds|(K,2) 0-based in-cell atom index pairs or None|<code>None</code>|可选 (K,2) 零基索引，在每个复制晶胞内绘制；不推断或自动补跨周期化学键|
+|radii|mapping[species, positive radius] or None / cell length unit|<code>None</code>|可选 {species: 半径} 映射，与 cell 同单位；绘制真实尺度球面；不是内置原子半径标准|
+|point_area|pt^2|<code>145</code>|未给定 radii 时散点面积 pt²，不代表物理原子半径|
+|line_width|pt|<code>1.1</code>|晶胞边和键线宽 pt|
+|elevation|degree|<code>24</code>|仰角（度）|
+|azimuth|degree|<code>-55</code>|方位角（度）|
+|width_height|(2,) width,height / inch|<code>[7.5, 6.3]</code>||
+|save_path|见签名与示例|<code>True</code>||
+|dpi|pixels/inch|<code>600</code>||
+
+- Non-degenerate cell and unique fractional positions in [0,1); repeated half-open copies avoid boundary duplicates; bonds supplied explicitly, no automatic periodic chemistry; radii actual cell units only if supplied and must be finite positive real numbers; convert numeric strings before calling.
+
+### 外部网格可视化：基底上的模拟八边形晶体，不作 Wulff 平衡形貌计算 · `plot_crystal_morphology`
+[完整示例](examples/plot_crystal_morphology.py) · [样图](examples/images/plot_crystal_morphology.png)
+`(self, vertices, faces, *, substrate_z=None, face_labels=None, face_colors=None, alpha=0.85, line_width=1.1, elevation=25, azimuth=-55, width_height=(7.6, 6.2), save_path=True, dpi=600)`
+
+|参数|数据形状 / 单位|默认值|说明|
+|---|---|---|---|
+|vertices|(N,3) Cartesian vertices / common explicit spatial unit|<code>必填</code>|(N,3) 同量纲笛卡尔顶点|
+|faces|ragged list of polygon vertex indices, 0 based (≥3 per face)|<code>必填</code>|多边形顶点索引序列（0基，每面至少3个共面顶点）|
+|substrate_z|scalar or None / vertex coordinate unit|<code>None</code>|已定义的水平基底高度；不得穿过晶体内部|
+|face_labels|(M,) or None|<code>None</code>|(M,) 外部晶面名称或索引；不推断 Miller 指数|
+|face_colors|(M,) or None|<code>None</code>|(M,) 各面有效颜色|
+|alpha|fraction|<code>0.85</code>|面片透明度|
+|line_width|pt|<code>1.1</code>|棱线宽 pt|
+|elevation|degree|<code>25</code>|仰角（度）|
+|azimuth|degree|<code>-55</code>|方位角（度）|
+|width_height|(2,) width,height / inch|<code>[7.6, 6.2]</code>||
+|save_path|见签名与示例|<code>True</code>||
+|dpi|pixels/inch|<code>600</code>||
+
+- Input externally computed polygon faces with same-unit vertices, each face planar. Optional horizontal substrate must not cut through interior. No equilibrium-shape or Miller-index inference.
+
+### 阻抗谱 Nyquist 示例：合成 RC 响应和理想参考曲线，明确 -Im(Z) 轴 · `plot_nyquist`
+[完整示例](examples/plot_nyquist.py) · [样图](examples/images/plot_nyquist.png)
+`(self, impedance, *, frequency=None, fit=None, label_indices=None, unit='Ω', point_area=38, line_width=1.6, connect=False, equal_aspect=True, width_height=(7.6, 5.7), save_path=True, dpi=600)`
+
+|参数|数据形状 / 单位|默认值|说明|
+|---|---|---|---|
+|impedance|(N,) complex or (N,2) [Re(Z), Im(Z)] / unit parameter|<code>必填</code>|复阻抗数组 (N,) 或原始 [Re(Z), Im(Z)] 数值矩阵 (N,2)，统一阻抗单位|
+|frequency|(N,) positive Hz or None / Hz|<code>None</code>|可选 (N,) 正频率（Hz），与阻抗原始顺序一致|
+|fit|(M,) complex or (M,2) independent computed fit \| None / same impedance unit|<code>None</code>|可选独立网格上的拟合/理论复阻抗 (M,) 或 (M,2)，不会自动拟合|
+|label_indices|(K,) integer 0-based indices or None|<code>None</code>|频率标记用观测索引序列（0基）；必须传 frequency|
+|unit|见签名与示例|<code>&#x27;Ω&#x27;</code>|Re/Im 轴使用的阻抗单位，默认 Ω；不进行单位转换|
+|point_area|pt^2|<code>38</code>|测点面积 pt²|
+|line_width|pt|<code>1.6</code>|连接线/拟合线宽 pt|
+|connect|见签名与示例|<code>False</code>|是否按输入顺序连接实测点，默认不排序不连线|
+|equal_aspect|见签名与示例|<code>True</code>|是否保持实部与负虚部轴的比例一致|
+|width_height|(2,) width,height / inch|<code>[7.6, 5.7]</code>||
+|save_path|见签名与示例|<code>True</code>||
+|dpi|pixels/inch|<code>600</code>||
+
+- Plot Re(Z) and -Im(Z), not magnitude or phase; preserve original frequencies/order; fit is independently computed and may use different sample count; label_indices requires frequency; use equal aspect by default.
+<!-- END ADVANCED PARAMETER TABLE -->
+
+## 通用叠图参数
+`overlays` 是所有生成图形的 pf.plot 方法共享的可选关键字，`r.add(kind, **kwargs)` 用于绘制后追加。详见[通用叠图参数与验证](docs/OVERLAYS.md)及 `pf.overlay_schema()`。network 的 `edge_styles` 独立覆盖已有边样式。

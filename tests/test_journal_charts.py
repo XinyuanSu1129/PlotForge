@@ -36,6 +36,37 @@ def test_matrix_and_flows():
     np.testing.assert_allclose([p.get_height() for p in ax.patches], [.75, .25, .75, .25])
 
 
+def test_sankey_intermediate_flows():
+    table = pd.DataFrame(dict(start=["A", "A", "A", "B"], mid=["M"] * 4,
+                              end=["X", "X", "Y", "X"], count=[1, 2, 3, 4]))
+    result = pf.plot("sankey", data=table, source="start", via="mid", target="end", values="count")
+    assert len(result.axes) == 1
+    ax = result.axes[0]
+    np.testing.assert_allclose([p.get_height() for p in ax.patches], [.6, .4, 1, .7, .3])
+    # 同一来源的重复路径合并。经过同一中间节点后，颜色与带宽仍可追溯。
+    assert len(ax.collections) == 5
+    for band, fraction, origin in zip(ax.collections, [.6, .4, .3, .3, .4], [0, 1, 0, 0, 1]):
+        vertices = band.get_paths()[0].vertices
+        for x in (vertices[:, 0].min(), vertices[:, 0].max()):
+            assert np.ptp(vertices[vertices[:, 0] == x, 1]) == pytest.approx(fraction)
+        np.testing.assert_allclose(band.get_facecolor()[0, :3], ax.patches[origin].get_facecolor()[:3])
+    assert "plot_sankey" in pf.recommend("CCCQ")
+
+
+def test_sankey_multiple_stages():
+    result = pf.plot("sankey", ["A", "B"], ["A", "A"], [3, 1],
+                     via=[["A", "A"], ["C", "D"]], show_values=False)
+    ax = result.axes[0]
+    assert [t.get_text() for t in ax.texts] == ["A", "B", "A", "C", "D", "A"]
+    np.testing.assert_allclose([p.get_height() for p in ax.patches], [.75, .25, 1, .75, .25, 1])
+
+
+@pytest.mark.parametrize("via", [[], ["A"], ["A", None], [["A"], ["A", "B"]], "A"])
+def test_invalid_sankey_stage(via):
+    with pytest.raises(ValueError, match="via"):
+        pf.validate("sankey", ["A", "B"], ["X", "Y"], [1, 2], via=via)
+
+
 def test_volcano_and_dependence():
     ax = pf.plot("volcano", [0, -1, 2], [.01, .05, .15]).axes[0]
     assert [len(c.get_offsets()) for c in ax.collections] == [2, 1, 0]

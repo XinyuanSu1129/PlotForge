@@ -3,8 +3,8 @@
 from dataclasses import dataclass, field
 
 import numpy as np
-from matplotlib import colors, text, ticker
-from matplotlib.font_manager import get_font_names
+from matplotlib import colors, ticker
+from .fonts import families, apply_fonts
 from matplotlib.image import BboxImage
 
 # 从下到上排列色标。Foreground and background use different hues.
@@ -84,6 +84,20 @@ class Frame:
     grid_style: str = "-"
 
 
+def restore_backend_frame(ax, frame: Frame):
+    """Restore a Cartesian frame intentionally removed by a plotting backend.
+
+    Only call after a backend that despines a regular data axes (e.g. seaborn).
+    Respect the selected frame and avoid changing special projections, hidden
+    axes, broken-axis joins or caller-defined annotation axes.
+    """
+    if ax.name != "rectilinear" or not ax.axison:
+        return
+    for side, visible in (("left", True), ("bottom", True),
+                          ("right", frame.right), ("top", frame.top)):
+        ax.spines[side].set_visible(visible)
+
+
 @dataclass(frozen=True)
 class Type:
     title: float = 18
@@ -153,20 +167,6 @@ class Style:
     export: Export = field(default_factory=Export)
     title: str | None = None  # 单图标题或整组图总标题
     annotations: tuple = ()  # 标注列表，在初次保存前统一绘制
-
-
-def families(english, chinese):
-    """只用本机 Times New Roman 与宋体，缺字库时明确提示。"""
-    names = set(get_font_names())
-    song = ("SimSun", "Songti SC", "SimSong", "STSong", "宋体")
-    chinese = chinese or next((s for s in song if s in names), None)
-    if (
-        english not in (None, "Times New Roman")
-        or chinese not in song
-        or not {"Times New Roman", chinese} <= names
-    ):
-        raise ValueError("请安装 Times New Roman 和宋体（SimSun 或 Songti SC）并刷新 Matplotlib 字体缓存")
-    return ["Times New Roman", chinese]
 
 
 def background(ax, c):
@@ -359,5 +359,4 @@ def decorate(fig, s, family):
         from ..annotations import annotate
 
         annotate(fig, *s.annotations)
-    for item in fig.findobj(text.Text):
-        item.set_fontfamily(family)
+    apply_fonts(fig, family)

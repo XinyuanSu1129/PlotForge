@@ -23,7 +23,7 @@ def height(depth):
     return 450 - depth * 2.5
 
 
-for x, title in [(90, "深度 / cm"), (241, "岩芯"), (426, "岩性"), (662, "中值粒径 / μm")]:
+for x, title in [(90, "深度 / cm"), (241, "模拟岩芯 ZK01"), (426, "岩性"), (662, "中值粒径 / μm")]:
     d.text(x, 505, title, 15, fontweight="bold")
 for i in range(0, 161, 20):
     d.text(99, height(i), str(i), 11, ha="right")
@@ -43,7 +43,6 @@ for a, b in zip(points, points[1:]):
     d.line(a, b, "#1b6970", 2)
 for x, y in points:
     d.oval(x, y, 10, 10, "white", "#1b6970", 1.6)
-d.text(784, 19, "模拟钻孔  ZK01", 10, ha="right")
 
 for fmt in ("svg", "pdf", "png"):
     d.save(here.parent / "images" / f"{Path(__file__).stem}.{fmt}", dpi=280, transparent=False)

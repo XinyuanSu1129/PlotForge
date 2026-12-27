@@ -4,11 +4,11 @@ from dataclasses import dataclass
 from pathlib import Path
 from .edit import ChartEdit
 from itertools import count
-import matplotlib.pyplot as plt
+from ..styles.fonts import font_context, apply_fonts
 
 
-def save(fig, path, *, dpi=300, transparent=False, tight=True, padding=0.1):
-    """保留已有文件。Exclusive create before rendering."""
+def save(fig, path, *, dpi=300, transparent=False, tight=True, padding=0.1, metadata=None):
+    """保留已有文件。metadata 按目标格式传给 Matplotlib，例如 PNG 的 Description。"""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     fmt = path.suffix[1:].lower()
@@ -21,7 +21,8 @@ def save(fig, path, *, dpi=300, transparent=False, tight=True, padding=0.1):
         except FileExistsError:
             continue
         try:
-            with stream, plt.rc_context({"pdf.fonttype": 42, "svg.fonttype": "path"}):
+            with stream, font_context(getattr(fig, "_plotforge_family", None)):
+                apply_fonts(fig)
                 fig.savefig(
                     stream,
                     format=fmt,
@@ -29,6 +30,7 @@ def save(fig, path, *, dpi=300, transparent=False, tight=True, padding=0.1):
                     transparent=transparent,
                     bbox_inches="tight" if tight else None,
                     pad_inches=padding,
+                    metadata=metadata,
                 )
         except Exception:
             dst.unlink(missing_ok=True)
