@@ -112,4 +112,4 @@ print([(r.method, r.meaning) for r in CATALOG if r.purpose=="拟合"])
 
 字体默认统一：中文宋体，英文/数字/公式 Times New Roman；预览、导出与后加标注均适用。自定义 Matplotlib 组合使用 pf.font_context() 和 pf.apply_fonts(fig)，参见[字体规范](docs/STYLES.md)。
 
-**专业机制插画与视觉审阅**：[实例流程与参数](docs/MECHANISM_REVIEW.md) · [效果](examples/images/interface_mechanism_review.png)。
+**专业机制插画、文字交叠诊断与视觉审阅**：[实例流程与参数](docs/MECHANISM_REVIEW.md) · [效果](examples/images/interface_mechanism_review.png)。

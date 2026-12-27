@@ -109,7 +109,7 @@ def draw():
     d.oval(590,413,57,57,"none","#367d8e",1.4,linestyle="--")
     d.oval(559,355,47,47,"none","#367d8e",1.15,linestyle="--")
     d.text(617,448,"A",11,teal,fontweight="bold")
-    d.text(582,368,"B",11,teal,fontweight="bold")
+    d.text(600,378,"B",11,teal,fontweight="bold")
 
     # Inset callout guides are behind the inset panel; they point to the
     # actual source regions without pretending the illustration is a micrograph.
@@ -170,6 +170,7 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out",type=Path,default=here.parent/"images")
     ap.add_argument("--review-dir",type=Path,help="可选：最终渲染像素审阅输出目录")
+    ap.add_argument("--text-review-dir",type=Path,help="可选：标注文字几何审阅输出目录")
     args=ap.parse_args()
     args.out.mkdir(parents=True,exist_ok=True)
     d=draw()
@@ -177,6 +178,12 @@ def main():
     paths={ext:d.save(args.out/f"{stem}.{ext}",dpi=360) for ext in ("png","svg","pdf")}
     print(paths)
     print("geometry audit:",pf.check_quality(d)["counts"])
+    if args.text_review_dir:
+        # Drawing.save 已应用 PlotForge 字体；按 PNG 的 DPI 测量真实文本框。
+        text_report=pf.review_text_layout(d,args.text_review_dir,dpi=360)
+        print("text audit:",text_report["counts"],text_report["marked_preview"])
+        for issue in text_report["issues"]:
+            print(issue["code"],issue["text_ids"],issue.get("texts",issue.get("text")))
     if args.review_dir:
         result=review_image(paths["png"],args.review_dir,regions={
             "层间材料与润湿界面":(.05,.26,.61,.80),

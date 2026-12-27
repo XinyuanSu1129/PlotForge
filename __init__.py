@@ -60,6 +60,7 @@ __version__ = "2.4.0"
 from .core.api import plot, line, scatter, settings, validate, diagnose, parameters, defaults, schema
 from .core.quality import check_quality
 from .review import review_image, compare_images
+from .text_review import review_text_layout
 from .core.overlays import overlay_schema
 from .styles.fonts import families as font_families, font_context, apply_fonts
 from .data.errors import ParameterError, ParameterTypeError
@@ -77,6 +78,6 @@ __all__ = [
     "theme", "LineStyle", "MarkerStyle", "ScatterStyle", "FillStyle", "BarStyle", "ErrorbarStyle",
     "FitStyle", "ColorbarStyle", "PlotResult", "Figure", "Drawing", "Layer", "describe",
     "plot", "line", "scatter", "settings", "validate", "diagnose", "ParameterError", "ParameterTypeError", "parameters", "defaults", "schema", "check_quality",
-    "search", "example_paths", "example_info", "overlay_schema", "review_image", "compare_images", "font_families", "font_context", "apply_fonts", "use_style", "contrast_gradient", "Layout", "Photo",
+    "search", "example_paths", "example_info", "overlay_schema", "review_image", "compare_images", "review_text_layout", "font_families", "font_context", "apply_fonts", "use_style", "contrast_gradient", "Layout", "Photo",
 ]
 # fmt: on

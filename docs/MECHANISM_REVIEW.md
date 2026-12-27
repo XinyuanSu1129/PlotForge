@@ -68,3 +68,57 @@ python plotforge/examples/recipes/interface_mechanism_review.py --out figures --
 ```
 
 推荐审阅顺序：整张图叙事是否明确 → 局部字、路径和层位是否可辨 → 是否有误导性的实测暗示 → 在投影尺寸实际检查 → 导出并核对文件。如要用在 PPT，将像素完整的原 PNG 或矢量文件插入，不对图片本体施加会导致渲染降质的特效。
+
+
+## 三、文字布局专项反馈
+
+对绘制脚本可访问的实际 Matplotlib/PlotForge 图形，渲染前先确保字体、字号及导出方式已确定，然后按目标 DPI 做文字专项审阅。该功能不会自动挪动图元；不需要检查所有文字时保持可选调用。
+
+```python
+import plotforge as pf
+
+# d 为 Drawing、fig 为原生 Figure，也可以使用一张图的 PlotResult。
+# 如果尚未通过 PlotForge save/preview 应用字体，先 pf.apply_fonts(d.figure)。
+report = pf.review_text_layout(
+    d, "review_text", dpi=300,
+    overlap_ratio=.08, tolerance_pt=1,
+    include_ticks=False, check_axes=False,
+    # 仅明确知道为有意叠印的两段文字才进行排除；不能为了让报告为零而忽略问题。
+    ignore_pairs=[("有意阴影", "有意前景")],
+)
+lookup = {entry["id"]: entry for entry in report["texts"]}
+for issue in report["issues"]:
+    print(issue["code"], issue["severity"], issue["bbox_px"], issue["suggestion"])
+    for text_id in issue["text_ids"]:
+        print(lookup[text_id])
+print(report["marked_preview"])
+# 实际打开标记预览，查看重叠位置。调整脚本完成后再次审阅。
+# 正式保存后，pf.review_image() 查看原像素局部，pf.compare_images() 核对前后区别。
+```
+
+| 参数 | 默认 | 说明 |
+|---|---|---|
+| `source` | 必填 | 单个 Matplotlib Figure、Drawing、Layout 或单图 PlotResult；多图结果逐个传 `source.figures[i]`。 |
+| `output_dir` | `None` | 只返回报告；给目录后保存 JSON、干净与标记 PNG（不同于正式导出）。 |
+| `dpi` | 当前图 dpi | 按目标像素密度实际 Agg draw。不会保留诊断用 dpi 或替换原 canvas。绘图后端正常布局计算会执行。 |
+| `include_ticks` | `False` | 检查刻度文字和轴偏移文字（默认检查标题、图例、轴标题、独立标注和表格文字）。 |
+| `check_axes` | `False` | 额外检查所属轴之外的标注/表格文字。正常的轴标题、图例、刻度不按轴边界检查。 |
+| `tight_export` | `False` | 固定画布超界为几何 error；明确将采用 bbox_inches='tight' 时只提示 warning。实际导出仍须查看。 |
+| `ignore` | `()` | 与 check_quality 一样，明确的 Artist 或图元注册名称，可忽略意图明确的特定对象。 |
+| `ignore_texts` | `()` | 匹配完整字符串并排除该文字；若同字符串多次出现，全部匹配。 |
+| `ignore_pairs` | `()` | 两个精确字符串组成的无序对，只排除该对的交叠检查，不排除其他边界问题。 |
+| `overlap_ratio` | `.08` | 交叠面积除以较小可见文字矩形面积；候选项需超过该比例。 |
+| `min_overlap_area_px` | `4` | 交叠面积像素平方下限；实际计算使用当前 renderer。 |
+| `tolerance_pt` | `1` | 物理 pt 容差（随 dpi 换算），忽略轻微边界接触。 |
+| `preview_max_px` | `2200` | 标记/干净预览最长边，不改变报告原始像素坐标；细节检查以最终输出原像素为准。 |
+| `max_issues` | `500` | 返回报告最多列出问题数，仍统计总数；截断时 `truncated=True`。 |
+| `max_pixels` | `100000000` | 渲染像素安全上限，避免高 DPI 无必要耗费内存。 |
+| `overwrite` | `False` | 只允许显式覆盖同名诊断输出，不接触正式图。 |
+
+`text_layout.json` 中 `texts` 是每个检测到的文字（ID、文本、角色、轴编号、位置、渲染矩形、字号、旋转、对齐）；`issues` 含 ID、类型、严重度、相关文字 ID、交叠或超界区域、交叠面积/比例及建议；坐标统一为**左上原点像素**，不是数据坐标。`text_layout_preview.png` 是干净实际渲染缩略图，`text_layout_marked.png` 以棕黄框标候选警告、红框标几何错误。文字矩形的交叠并不证明实际墨迹被遮挡，旋转字和刻意重合均可能误报。也不能理解引线是否指向正确信息、图示化学原理是否真实、嵌入位图的文字是否清晰；`automatic_verdict=None` 始终表示未作这些判断。
+
+在本页完整机制图示例中同步演练：
+
+```bash
+python plotforge/examples/recipes/interface_mechanism_review.py --out figures --text-review-dir figures_text_review --review-dir figures_image_review
+```

@@ -4,6 +4,7 @@
 
 ## 专业机制插画与视觉复核
 - 科研机制图不要只堆积平面方框：优先画整体材料截面、关键界面及前后状态，分色表达颗粒、胶结、液相和路径，配真实证据或明确假设。使用 `Drawing` 原有材料、照片及纹理，必要时 `plotforge.rendering.Scene` 绘真实光影；独立轻量矢量组件见 [机制插画与审阅](docs/MECHANISM_REVIEW.md)。
+- 高密度机理图、Circos、流程图导出前使用 `pf.review_text_layout(drawing_or_fig, "review_text", dpi=300)`；先看 `issues`、`text_ids`、`texts`、`bbox_px` 与 `text_layout_marked.png`。文本交叠是候选警告；固定画布/明确裁剪越界是几何错误。按标记定位原脚本文字，调整间距、对齐或锚点；修改后重新审查。刻意重叠用 `ignore_pairs`，刻度默认不检查；不自动改变图，也不判断引线/语义、嵌入位图文字。
 - 正式导出 PNG 后调用 `pf.review_image(path, out, regions={...})`，模型应**实际打开**总览和原像素局部裁片，结合 `pf.check_quality` 结果修改绘图脚本；`pf.compare_images(before, after, out)` 对照两个版本。审阅工具不判定美学、化学或证据真实性。优秀可运行示例见 [interface_mechanism_review.py](examples/recipes/interface_mechanism_review.py)。
 
 ## 五步工作流

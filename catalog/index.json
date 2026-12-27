@@ -1507,7 +1507,7 @@
     "example": "examples/recipes/interface_mechanism_review.py",
     "preview": "examples/images/interface_mechanism_review.png",
     "title": "多层材料界面、胶结网络与湿润迁移机制插画及高清审阅",
-    "synonyms": "材料机理示意图 壁画剖面 颗粒 胶结 网络 水膜 组分迁移 局部放大 像素审阅 contact sheet visual review mechanism schematic",
+    "synonyms": "材料机理示意图 壁画剖面 颗粒 胶结 网络 水膜 组分迁移 局部放大 像素审阅 contact sheet visual review mechanism schematic 文字重叠 文字布局 文字越界 文本审阅 text overlap text layout bounding box",
     "keywords": "多层材料界面、胶结网络与湿润迁移机制插画及高清审阅 模型工作流 recipes"
   },
   "layer_structure": {

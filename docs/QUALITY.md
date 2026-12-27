@@ -51,3 +51,8 @@ r.preview(dpi=120)
 ## 实际像素审阅
 
 检查最终位图整体和局部细节、对照迭代导出，见 [机制插画与审阅](MECHANISM_REVIEW.md) 的 `pf.review_image`、`pf.compare_images`。这与上述自动几何检查互补，不自动判定美学或科研事实。
+
+
+### 专项文字布局审阅
+
+复杂机理图、流程图和高密度环图可另用 `pf.review_text_layout(fig, "text_review", dpi=300)`。该工具从实际 Agg 渲染提取每个文字图元的像素框和锚点，记录交叠面积、比例、文本及校对建议；输出独立的原始/标记预览和 JSON。默认忽略刻度；可排除有意交叠、检查轴外注释。`text_overlap` 与 `axes_overflow` 均是候选警告，固定画布/显式裁剪的包络越界是几何错误。不会自动改图、不把报告当成字形墨迹检测。详见[机制插画与审阅](MECHANISM_REVIEW.md#三文字布局专项反馈)。

@@ -136,7 +136,7 @@ METHOD_TERMS = {
 }
 
 EXAMPLE_TERMS = {
-    "interface_mechanism_review": "材料机理示意图 壁画剖面 颗粒 胶结 网络 水膜 组分迁移 局部放大 像素审阅 contact sheet visual review mechanism schematic",
+    "interface_mechanism_review": "材料机理示意图 壁画剖面 颗粒 胶结 网络 水膜 组分迁移 局部放大 像素审阅 contact sheet visual review mechanism schematic 文字重叠 文字布局 文字越界 文本审阅 text overlap text layout bounding box",
     "annotated_heatmap": "综合类热图 注释条",
     "anova_groups": "多组别方差分析图 ANOVA",
     "area_rank": "个性化面积图 面积排名",
